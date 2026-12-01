@@ -212,12 +212,12 @@
             <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white shadow-sm shrink-0">
               <i data-lucide="layers" class="w-4 h-4"></i>
             </div>
-            <span class="hidden xl:inline font-extrabold text-base tracking-tight text-slate-900 dark:text-white whitespace-nowrap">MemoCraft</span>
+            <span class="inline md:hidden xl:inline font-extrabold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white whitespace-nowrap">MemoCraft</span>
           </div>
         </div>
 
-        <!-- Center Nav Tabs -->
-        <nav class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl overflow-x-auto min-w-0 shrink" aria-label="주요 메뉴">
+        <!-- Center Nav Tabs (Tablet / Desktop) -->
+        <nav class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl min-w-0 shrink" aria-label="주요 메뉴">
           <button type="button" data-tab="library" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
             <i data-lucide="library" class="w-4 h-4"></i>
             <span>내 카드</span>
@@ -260,6 +260,24 @@
           </button>
         </div>
       </div>
+      <!-- Mobile 3-Column Segmented Nav Bar -->
+      <div class="md:hidden px-3 pb-2">
+        <nav class="grid grid-cols-3 gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl" aria-label="모바일 메뉴">
+          <button type="button" data-tab="library" class="nav-tab flex items-center justify-center gap-1 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition">
+            <i data-lucide="library" class="w-3.5 h-3.5"></i>
+            <span>내 카드</span>
+          </button>
+          <button type="button" data-tab="study" class="nav-tab flex items-center justify-center gap-1 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition">
+            <i data-lucide="brain" class="w-3.5 h-3.5"></i>
+            <span>학습하기</span>
+            <span id="nav-due-badge-mobile" class="px-1.5 rounded-full text-[10px] bg-rose-500 text-white font-bold">0</span>
+          </button>
+          <button type="button" data-tab="studygroup" class="nav-tab flex items-center justify-center gap-1 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition">
+            <i data-lucide="users" class="w-3.5 h-3.5"></i>
+            <span>스터디 공유</span>
+          </button>
+        </nav>
+      </div>
     </header>
 
     <!-- Main Body -->
@@ -268,14 +286,19 @@
       <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-950/40 backdrop-blur-[1px] z-30 hidden lg:hidden"></div>
 
       <!-- Left Hierarchy Sidebar (Subject -> Professor -> Chapter) -->
-      <aside id="hierarchy-sidebar" class="fixed lg:static top-14 lg:top-0 left-0 z-40 lg:z-10 w-72 shrink-0 h-[calc(100dvh-3.5rem)] lg:h-full bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <aside id="hierarchy-sidebar" class="fixed lg:static inset-y-0 lg:inset-y-auto left-0 z-50 lg:z-10 w-[82vw] max-w-[300px] lg:w-72 shrink-0 h-full bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
         <div class="px-3.5 pt-3 pb-2.5 border-b border-slate-200 dark:border-slate-800 space-y-1">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">과목 · 교수 · 단원 분류</span>
-            <button id="btn-manage-taxonomy" type="button" class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
-              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-              <span>분류 설정</span>
-            </button>
+            <div class="flex items-center gap-2">
+              <button id="btn-manage-taxonomy" type="button" class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                <span>분류 설정</span>
+              </button>
+              <button id="btn-close-mobile-sidebar" type="button" class="lg:hidden p-1 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="사이드바 닫기">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
           </div>
           <p class="text-[10px] text-slate-400">항목을 꾹 누르면(PC 우클릭) 추가·이름변경·이동·삭제</p>
         </div>
@@ -366,27 +389,29 @@
           </div>
 
           <!-- Multi-Dimensional Filter & Search Bar -->
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 flex flex-col xl:flex-row gap-2.5 items-stretch xl:items-center justify-between">
-            <div class="flex flex-wrap items-center gap-2 flex-1">
-              <div class="relative flex-1 min-w-[200px]">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-2.5 sm:p-3 flex flex-col xl:flex-row gap-2 items-stretch xl:items-center justify-between">
+            <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 flex-1 min-w-0">
+              <div class="relative w-full sm:flex-1 sm:min-w-[200px]">
                 <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
                 <input id="search-input" type="text" placeholder="키워드, 교수님, 단원, 태그 검색..." class="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
-              <select id="filter-subject" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
-                <option value="all">모든 과목</option>
-              </select>
-              <select id="filter-prof" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
-                <option value="all">모든 교수님</option>
-              </select>
-              <select id="filter-chapter" class="max-w-[175px] truncate rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
-                <option value="all">모든 단원</option>
-              </select>
-              <select id="filter-status" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
-                <option value="all">모든 상태</option>
+              <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2">
+                <select id="filter-subject" class="w-full sm:w-auto truncate rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <option value="all">모든 과목</option>
+                </select>
+                <select id="filter-prof" class="w-full sm:w-auto truncate rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <option value="all">모든 교수님</option>
+                </select>
+                <select id="filter-chapter" class="w-full sm:w-auto sm:max-w-[175px] truncate rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <option value="all">모든 단원</option>
+                </select>
+                <select id="filter-status" class="w-full sm:w-auto truncate rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <option value="all">모든 상태</option>
                 <option value="due">복습 필요</option>
                 <option value="new">새 카드</option>
                 <option value="mastered">숙달 완료</option>
-              </select>
+                </select>
+              </div>
               <button id="btn-reset-filters" type="button" class="text-xs font-semibold text-slate-500 hover:text-indigo-600 px-2 py-1">초기화</button>
             </div>
             <div class="flex items-center justify-between xl:justify-end gap-2 border-t xl:border-t-0 pt-2 xl:pt-0 border-slate-100 dark:border-slate-800">
@@ -432,10 +457,10 @@
         <!-- VIEW 2: STUDY MODE -->
         <section id="view-study" class="hidden max-w-3xl mx-auto space-y-5">
           <!-- Study Session Header -->
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-xs font-bold text-slate-500 dark:text-slate-400">학습 범위:</span>
-              <select id="study-scope-select" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-bold text-slate-800 dark:text-slate-100">
+              <select id="study-scope-select" class="flex-1 min-w-0 max-w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-bold text-slate-800 dark:text-slate-100">
                 <option value="due">현재 필터 중 미학습 · 남은 카드 (이어하기)</option>
                 <option value="filtered">현재 필터링된 카드 전체</option>
                 <option value="starred">시험 출제 예상(⭐) 집중 복습</option>
@@ -464,7 +489,7 @@
 
           <!-- Active Flashcard Stage (Clean Split Reveal: Question Top -> Divider -> Answer Bottom) -->
           <div id="study-stage">
-            <div id="study-card-inner" class="w-full min-h-[380px] sm:min-h-[430px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between cursor-pointer select-text transition-colors hover:border-indigo-300 dark:hover:border-indigo-700">
+            <div id="study-card-inner" class="w-full min-h-[265px] sm:min-h-[420px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-8 shadow-sm flex flex-col justify-between cursor-pointer select-text transition-colors hover:border-indigo-300 dark:hover:border-indigo-700">
               <!-- Card Header -->
               <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800/80">
                 <div id="study-card-meta-front" class="flex flex-wrap items-center gap-1.5 text-xs"></div>
@@ -495,27 +520,27 @@
               <!-- Card Footer -->
               <div class="flex items-center justify-between text-xs text-slate-400 pt-3 border-t border-slate-100 dark:border-slate-800/80">
                 <span id="study-author-front"></span>
-                <span id="study-footer-hint" class="font-medium text-indigo-500">카드를 누르거나 Space 키로 정답 보기</span>
+                <span id="study-footer-hint" class="hidden sm:inline font-medium text-indigo-500">카드를 누르거나 Space 키로 정답 보기</span>
               </div>
             </div>
 
             <!-- Action Controls (Rating Buttons appear only after answer is revealed) -->
             <div class="mt-4">
-              <div id="study-rating-wrap" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2.5 animate-fade-up">
-                <button type="button" data-rate="1" class="rate-btn flex flex-col items-center py-3 px-2 rounded-2xl border border-rose-200 dark:border-rose-900 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 transition">
-                  <span class="font-extrabold text-sm">다시 (1)</span>
+              <div id="study-rating-wrap" class="hidden grid grid-cols-4 gap-1.5 sm:gap-2.5 animate-fade-up">
+                <button type="button" data-rate="1" class="rate-btn flex flex-col items-center py-2.5 px-1 sm:py-3 sm:px-2 rounded-xl sm:rounded-2xl border border-rose-200 dark:border-rose-900 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 transition">
+                  <span class="font-extrabold text-xs sm:text-sm">다시</span>
                   <span id="interval-1" class="text-[11px] opacity-80 mt-0.5">1분 후</span>
                 </button>
-                <button type="button" data-rate="2" class="rate-btn flex flex-col items-center py-3 px-2 rounded-2xl border border-amber-200 dark:border-amber-900 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 dark:hover:bg-amber-900/60 text-amber-700 dark:text-amber-300 transition">
-                  <span class="font-extrabold text-sm">어려움 (2)</span>
+                <button type="button" data-rate="2" class="rate-btn flex flex-col items-center py-2.5 px-1 sm:py-3 sm:px-2 rounded-xl sm:rounded-2xl border border-amber-200 dark:border-amber-900 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 dark:hover:bg-amber-900/60 text-amber-700 dark:text-amber-300 transition">
+                  <span class="font-extrabold text-xs sm:text-sm">어려움</span>
                   <span id="interval-2" class="text-[11px] opacity-80 mt-0.5">5분 후</span>
                 </button>
-                <button type="button" data-rate="3" class="rate-btn flex flex-col items-center py-3 px-2 rounded-2xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 transition">
-                  <span class="font-extrabold text-sm">보통 (3)</span>
+                <button type="button" data-rate="3" class="rate-btn flex flex-col items-center py-2.5 px-1 sm:py-3 sm:px-2 rounded-xl sm:rounded-2xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 transition">
+                  <span class="font-extrabold text-xs sm:text-sm">보통</span>
                   <span id="interval-3" class="text-[11px] opacity-80 mt-0.5">10분 후</span>
                 </button>
-                <button type="button" data-rate="4" class="rate-btn flex flex-col items-center py-3 px-2 rounded-2xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 transition">
-                  <span class="font-extrabold text-sm">쉬움 (4)</span>
+                <button type="button" data-rate="4" class="rate-btn flex flex-col items-center py-2.5 px-1 sm:py-3 sm:px-2 rounded-xl sm:rounded-2xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 transition">
+                  <span class="font-extrabold text-xs sm:text-sm">쉬움</span>
                   <span id="interval-4" class="text-[11px] opacity-80 mt-0.5">1일 후</span>
                 </button>
               </div>
@@ -753,7 +778,7 @@
     </div>
 
     <!-- Persistent Global Footer: Copyright Notice & Anonymous Feedback Button -->
-    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 px-4 py-2.5">
+    <footer class="shrink-0 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 sm:px-4 py-2" style="padding-bottom: max(env(safe-area-inset-bottom), 8px);">
       <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400 dark:text-slate-500">
         <p class="text-center sm:text-left">본 앱에 등록되는 모든 문제, 텍스트, 사진 등 학습 자료의 저작권은 원 제작자에게 있습니다.</p>
         <button id="btn-open-feedback" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-bold transition shrink-0">
@@ -1742,6 +1767,7 @@
       function renderNav() {
         const dueCount = state.cards.filter(c => !c.studyOnly && isDue(c)).length;
         document.getElementById('nav-due-badge').textContent = dueCount;
+        const mobDue = document.getElementById('nav-due-badge-mobile'); if (mobDue) mobDue.textContent = dueCount;
 
         document.querySelectorAll('.nav-tab').forEach(btn => {
           const isActive = btn.dataset.tab === ui.activeTab;
