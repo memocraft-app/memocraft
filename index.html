@@ -924,7 +924,7 @@
       <div class="max-w-[1600px] mx-auto flex flex-row items-center justify-between gap-2 text-[9px] sm:text-[11px] text-slate-400 dark:text-slate-500 leading-none">
         <p class="truncate min-w-0">
           <span class="sm:hidden">모든 학습 자료의 저작권은 원 제작자에게 있습니다.</span>
-          <span class="hidden sm:inline">본 앱에 등록되는 모든 문제, 텍스트, 사진 등 학습 자료의 저작권은 원 제작자에게 있습니다. <span class="opacity-60 ml-1">· v2026.1.1-r2</span></span>
+          <span class="hidden sm:inline">본 앱에 등록되는 모든 문제, 텍스트, 사진 등 학습 자료의 저작권은 원 제작자에게 있습니다. <span class="opacity-60 ml-1">· v2026.1.1-r3</span></span>
         </p>
         <button id="btn-open-feedback" type="button" class="inline-flex items-center gap-1 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950 text-slate-500 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-bold transition shrink-0 whitespace-nowrap">
           <i data-lucide="message-circle-warning" class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5"></i>
@@ -1633,21 +1633,26 @@
   </div>
 
   <!-- MODAL 13: ANNOUNCEMENTS & PATCH NOTES POPUP -->
-  <div id="modal-notice" class="fixed inset-0 z-[72] hidden items-center justify-center p-4 bg-slate-950/55 backdrop-blur-xs">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-md max-h-[82vh] flex flex-col shadow-2xl overflow-hidden animate-fade-up">
-      <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
-        <h3 class="text-sm sm:text-base font-extrabold flex items-center gap-2 text-slate-900 dark:text-white">
-          <i data-lucide="megaphone" class="w-4 h-4 text-indigo-600"></i>
-          <span>공지사항 · 패치노트</span>
-        </h3>
-        <button id="btn-notice-close" type="button" class="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200" aria-label="닫기">
-          <i data-lucide="x" class="w-5 h-5"></i>
+  <div id="modal-notice" class="fixed inset-0 z-[72] hidden items-center justify-center p-3.5 sm:p-5 bg-slate-950/60 backdrop-blur-sm">
+    <div class="bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 rounded-[26px] w-full max-w-lg max-h-[86vh] flex flex-col shadow-2xl overflow-hidden animate-fade-up">
+      <div class="relative px-5 sm:px-6 py-4 bg-gradient-to-br from-indigo-600 via-indigo-600 to-violet-600 text-white flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
+            <i data-lucide="sparkles" class="w-4.5 h-4.5 text-white"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-[15px] sm:text-base font-extrabold tracking-tight leading-tight">공지사항 · 패치노트</h3>
+            <p class="text-[11px] text-indigo-100/90 mt-0.5 truncate">MemoCraft 최신 업데이트 및 안내</p>
+          </div>
+        </div>
+        <button id="btn-notice-close" type="button" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/90 hover:text-white transition shrink-0" aria-label="닫기">
+          <i data-lucide="x" class="w-4.5 h-4.5"></i>
         </button>
       </div>
-      <div id="notice-modal-body" class="flex-1 overflow-y-auto custom-scroll p-5 space-y-3.5"></div>
-      <div class="px-5 py-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0 bg-slate-50/70 dark:bg-slate-950/60">
-        <span class="text-[11px] text-slate-400">닫은 뒤에도 [내 계정 → 알림]에서 다시 볼 수 있어요.</span>
-        <button id="btn-notice-ok" type="button" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition shrink-0">확인</button>
+      <div id="notice-modal-body" class="flex-1 overflow-y-auto custom-scroll p-4 sm:p-5 space-y-4" style="word-break: keep-all;"></div>
+      <div class="px-5 py-3.5 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0 bg-white dark:bg-slate-900">
+        <span class="text-[11px] text-slate-400 dark:text-slate-500 leading-snug">닫아도 <strong>[내 계정 → 알림]</strong>에서 다시 볼 수 있어요.</span>
+        <button id="btn-notice-ok" type="button" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-xs font-extrabold shadow-sm shadow-indigo-500/25 transition shrink-0">확인</button>
       </div>
     </div>
   </div>
@@ -6025,6 +6030,86 @@
         if (badgeEl) badgeEl.classList.toggle('hidden', !isUnread);
       }
 
+      function formatNoticeInline(str) {
+        let s = escapeHtml(str || '');
+        s = s.replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-slate-900 dark:text-white">$1</strong>');
+        s = s.replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 font-mono text-[11px] font-bold">$1</code>');
+        return s;
+      }
+
+      function formatNoticeBodyHtml(rawText) {
+        const lines = String(rawText || '').replace(/\r\n/g, '\n').split('\n');
+        const out = [];
+        let sectionOpen = false;
+        let bulletList = [];
+        let paraBuf = [];
+
+        const flushPara = () => {
+          if (!paraBuf.length) return;
+          const joined = paraBuf.map(l => formatNoticeInline(l)).join('<br>');
+          const isHighlight = /^[⭐★💡📌🎉✨]/.test(paraBuf[0]) || /익명 제보/.test(paraBuf.join(' '));
+          if (isHighlight) {
+            out.push(`<div class="mt-3 px-3.5 py-2.5 rounded-xl bg-indigo-50/75 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60 text-[12px] text-indigo-900 dark:text-indigo-200 leading-relaxed">${joined}</div>`);
+          } else {
+            out.push(`<p class="text-[12.5px] text-slate-600 dark:text-slate-300 leading-[1.7]">${joined}</p>`);
+          }
+          paraBuf = [];
+        };
+
+        const flushBullets = () => {
+          if (!bulletList.length) return;
+          const items = bulletList.map(b => `
+            <li class="flex items-start gap-2 text-[12.5px] text-slate-600 dark:text-slate-300 leading-[1.65]">
+              <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 dark:bg-indigo-400 shrink-0 mt-[8px]"></span>
+              <span class="flex-1 min-w-0">${formatNoticeInline(b)}</span>
+            </li>
+          `).join('');
+          out.push(`<ul class="space-y-1.5">${items}</ul>`);
+          bulletList = [];
+        };
+
+        const closeSection = () => {
+          flushBullets();
+          if (sectionOpen) {
+            out.push('</div>');
+            sectionOpen = false;
+          }
+        };
+
+        lines.forEach(raw => {
+          const t = raw.trim();
+          if (!t) {
+            flushPara();
+            flushBullets();
+            return;
+          }
+          const numMatch = t.match(/^(\d+)\.\s+(.+)$/);
+          const bulletMatch = t.match(/^[•\-\*]\s+(.+)$/);
+          if (numMatch) {
+            flushPara();
+            closeSection();
+            out.push(`
+              <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/45 border border-slate-200/70 dark:border-slate-800 space-y-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-lg bg-indigo-600 text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">${numMatch[1]}</span>
+                  <h5 class="text-[13px] font-extrabold text-slate-900 dark:text-white leading-snug">${formatNoticeInline(numMatch[2])}</h5>
+                </div>
+            `);
+            sectionOpen = true;
+          } else if (bulletMatch) {
+            flushPara();
+            bulletList.push(bulletMatch[1]);
+          } else {
+            flushBullets();
+            if (sectionOpen) closeSection();
+            paraBuf.push(t);
+          }
+        });
+        flushPara();
+        closeSection();
+        return out.join('');
+      }
+
       function openNoticeModal() {
         const bodyEl = document.getElementById('notice-modal-body');
         if (!bodyEl) return;
@@ -6033,36 +6118,44 @@
         // 1. Server admin notices (if any)
         cachedNotices.forEach((row, idx) => {
           const n = parseNoticeRow(row);
+          const verMatch = String(n.title || '').match(/v\d{4}\.\d+(?:\.\d+)?/i);
+          const badgeLabel = verMatch ? verMatch[0] : (idx === 0 ? 'NEW 공지' : '공지');
+          const cleanTitle = String(n.title || '')
+            .replace(/^\[?MemoCraft\s*/i, '')
+            .replace(/v\d{4}\.\d+(?:\.\d+)?\s*/i, '')
+            .replace(/\]\s*/g, ' ')
+            .replace(/\(\d{4}\.\d{2}\.\d{2}\)/g, '')
+            .trim() || n.title;
           blocks.push(`
-            <div class="p-4 rounded-2xl border border-amber-200 dark:border-amber-800/80 bg-amber-50/50 dark:bg-amber-950/25 space-y-2">
-              <div class="flex items-start justify-between gap-2">
-                <div class="flex items-center gap-1.5 min-w-0">
-                  <span class="px-1.5 py-0.5 rounded-md bg-amber-500 text-white text-[10px] font-extrabold shrink-0">공지</span>
-                  <h4 class="text-sm font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(n.title)}</h4>
+            <article class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/85 dark:border-slate-800 shadow-xs space-y-3.5">
+              <div class="space-y-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[10.5px] font-extrabold tracking-tight shadow-xs">${escapeHtml(badgeLabel)}</span>
+                  <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500">${formatShortTime(n.createdAt)}</span>
                 </div>
-                <span class="text-[10px] font-semibold text-slate-400 shrink-0 mt-0.5">${formatShortTime(n.createdAt)}</span>
+                <h4 class="text-[15.5px] sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight leading-snug">${escapeHtml(cleanTitle)}</h4>
               </div>
-              <p class="text-xs text-slate-700 dark:text-slate-200 whitespace-pre-wrap leading-relaxed">${escapeHtml(n.body)}</p>
-            </div>
+              <div class="space-y-2.5">${formatNoticeBodyHtml(n.body)}</div>
+            </article>
           `);
         });
 
         // 2. HTML file-managed Patch Notes (./patchnotes.html)
         cachedPatchNotes.forEach((pn, idx) => {
           blocks.push(`
-            <div class="p-4 rounded-2xl border ${idx === 0 ? 'border-indigo-200 dark:border-indigo-800 bg-indigo-50/45 dark:bg-indigo-950/30' : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50'} space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-extrabold">v${escapeHtml(pn.version)}</span>
-                <span class="text-[10px] font-semibold text-slate-400">${escapeHtml(pn.date || '')}</span>
+            <article class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border ${idx === 0 ? 'border-indigo-200/90 dark:border-indigo-800/80' : 'border-slate-200/85 dark:border-slate-800'} shadow-xs space-y-3">
+              <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800">
+                <span class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[10.5px] font-extrabold">v${escapeHtml(pn.version)}</span>
+                <span class="text-[11px] font-medium text-slate-400">${escapeHtml(pn.date || '')}</span>
               </div>
-              <div class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed space-y-2 [&_h4]:text-sm [&_h4]:font-extrabold [&_h4]:text-slate-900 dark:[&_h4]:text-white [&_ul]:list-disc [&_ul]:pl-4 [&_ul]:space-y-1.5 [&_code]:px-1 [&_code]:py-0.2 [&_code]:rounded [&_code]:bg-slate-200/70 dark:[&_code]:bg-slate-800 [&_code]:font-mono [&_p]:text-[11px] [&_p]:text-slate-500">${pn.innerHtml}</div>
-            </div>
+              <div class="text-[12.5px] text-slate-600 dark:text-slate-300 leading-[1.7] space-y-2.5 [&_h4]:text-[15px] [&_h4]:font-extrabold [&_h4]:text-slate-900 dark:[&_h4]:text-white [&_ul]:list-disc [&_ul]:pl-4 [&_ul]:space-y-1.5 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded-md [&_code]:bg-indigo-50 dark:[&_code]:bg-indigo-950/80 [&_code]:text-indigo-700 dark:[&_code]:text-indigo-300 [&_code]:font-mono [&_code]:text-[11px] [&_p]:text-[12px] [&_p]:text-slate-500">${pn.innerHtml}</div>
+            </article>
           `);
         });
 
         bodyEl.innerHTML = blocks.length
           ? blocks.join('')
-          : '<div class="py-10 text-center text-xs text-slate-400">등록된 공지사항이나 패치노트가 아직 없습니다.</div>';
+          : '<div class="py-12 text-center text-xs text-slate-400">등록된 공지사항이나 패치노트가 아직 없습니다.</div>';
 
         const m = document.getElementById('modal-notice');
         m.classList.remove('hidden'); m.classList.add('flex');
