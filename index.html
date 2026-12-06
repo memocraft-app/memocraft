@@ -121,6 +121,38 @@
     @media (display-mode: standalone) {
       #app-top-header { padding-top: max(env(safe-area-inset-top), 32px) !important; }
     }
+    /* Study Focus Fullscreen Mode (works on iPad, iPhone & PC) */
+    body.study-fs #app-top-header,
+    body.study-fs #hierarchy-sidebar,
+    body.study-fs #sidebar-backdrop,
+    body.study-fs footer { display: none !important; }
+    body.study-fs main {
+      padding: max(env(safe-area-inset-top), 14px) 16px max(env(safe-area-inset-bottom), 14px) 16px !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    body.study-fs #view-study {
+      max-width: 1120px !important;
+      width: 100% !important;
+      margin: 0 auto !important;
+      flex: 1 !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    body.study-fs #study-session-header { display: none !important; }
+    body.study-fs #study-stage {
+      flex: 1 !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    body.study-fs #study-card-inner {
+      flex: 1 !important;
+      min-height: 0 !important;
+    }
+    body.study-fs #study-front-content,
+    body.study-fs #study-back-content {
+      max-height: 38vh !important;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen antialiased selection:bg-indigo-200 dark:selection:bg-indigo-800">
@@ -457,7 +489,7 @@
         <!-- VIEW 2: STUDY MODE -->
         <section id="view-study" class="hidden max-w-3xl mx-auto space-y-5">
           <!-- Study Session Header -->
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div id="study-session-header" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-xs font-bold text-slate-500 dark:text-slate-400">학습 범위:</span>
               <select id="study-scope-select" class="flex-1 min-w-0 max-w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-bold text-slate-800 dark:text-slate-100">
@@ -494,6 +526,9 @@
               <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800/80">
                 <div id="study-card-meta-front" class="flex flex-wrap items-center gap-1.5 text-xs"></div>
                 <div class="flex items-center gap-1.5">
+                  <button id="btn-study-fullscreen" type="button" class="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-indigo-600 transition" title="전체화면 전환 (F)" aria-label="전체화면 전환">
+                    <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                  </button>
                   <button id="btn-study-star" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="별표 (S)">
                     <i data-lucide="star" class="w-4 h-4"></i>
                   </button>
@@ -720,12 +755,43 @@
               <div id="admin-stat-rooms" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">0개</div>
             </div>
             <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
-              <span class="text-xs font-semibold text-slate-500">서버 공유 카드 총합</span>
+              <span class="text-xs font-semibold text-slate-500">서버 전체 카드 총합</span>
               <div id="admin-stat-cards" class="text-2xl font-extrabold mt-1">0장</div>
+              <div id="admin-stat-cards-sub" class="text-[10px] font-semibold text-slate-400 mt-0.5">스터디 0장 · 개인 0장</div>
             </div>
           </div>
 
           <div id="admin-status-banner" class="hidden p-3.5 rounded-2xl text-xs font-semibold"></div>
+
+          <!-- DB Storage Quota Monitor (500 MB Supabase Free Limit) -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-extrabold flex items-center gap-1.5">
+                  <i data-lucide="hard-drive" class="w-4 h-4 text-sky-500"></i> 데이터베이스 용량 현황 (무료 한도 500 MB)
+                </h2>
+                <p id="admin-db-usage-meta" class="text-[11px] text-slate-500 mt-0.5">트래픽 절약을 위해 버튼을 누르면 서버 전체 카드·이미지 용량과 대용량 덱 TOP 5를 정밀 측정합니다.</p>
+              </div>
+              <button id="btn-admin-measure-db" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition shrink-0">
+                <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+                <span>DB 용량 측정하기</span>
+              </button>
+            </div>
+            <div id="admin-db-usage-body" class="hidden space-y-2.5 pt-1">
+              <div class="flex items-end justify-between text-xs">
+                <div class="font-extrabold text-slate-800 dark:text-slate-100">
+                  <span id="admin-db-used-mb" class="text-base text-sky-600 dark:text-sky-400">0.0 MB</span>
+                  <span class="text-slate-400 font-semibold"> / 500 MB</span>
+                </div>
+                <span id="admin-db-used-pct" class="font-extrabold text-sky-600 dark:text-sky-400">0.0%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div id="admin-db-usage-bar" class="h-full rounded-full bg-sky-500 transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <div id="admin-db-usage-breakdown" class="text-[11px] text-slate-500 flex flex-wrap gap-x-4 gap-y-1"></div>
+              <div id="admin-db-top-decks" class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1.5"></div>
+            </div>
+          </div>
 
           <!-- Section 1: Connected Members Table -->
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
@@ -733,11 +799,18 @@
               <h2 class="text-sm font-extrabold flex items-center gap-1.5">
                 <i data-lucide="users" class="w-4 h-4 text-indigo-500"></i> 접속 인원 목록 (실시간 차단 가능)
               </h2>
-              <input id="admin-user-search" type="text" placeholder="이름 또는 학번 검색..." class="w-full sm:w-56 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-1.5 text-xs" />
+              <div class="flex items-center gap-2">
+                <select id="admin-user-status-filter" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-bold">
+                  <option value="all">전체 상태</option>
+                  <option value="active">정상만</option>
+                  <option value="blocked">차단됨만</option>
+                </select>
+                <input id="admin-user-search" type="text" placeholder="이름 또는 학번 검색..." class="w-full sm:w-52 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-1.5 text-xs" />
+              </div>
             </div>
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto max-h-[360px] overflow-y-auto custom-scroll">
               <table class="w-full text-left text-xs">
-                <thead class="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                <thead class="sticky top-0 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 text-slate-500 z-10">
                   <tr>
                     <th class="py-2 pr-3 font-bold">이름</th>
                     <th class="py-2 pr-3 font-bold">학번</th>
@@ -752,15 +825,54 @@
             </div>
           </div>
 
-          <!-- Section 2: All Created Decks & Cards Monitor -->
+          <!-- Section 2: Study Rooms & Members Management -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h2 class="text-sm font-extrabold flex items-center gap-1.5">
+                <i data-lucide="door-open" class="w-4 h-4 text-violet-500"></i> 생성된 스터디 방 &amp; 참여 인원 관리
+                <span id="admin-rooms-count-badge" class="ml-1 px-2 py-0.5 rounded-full text-[11px] bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300 font-bold">0개</span>
+              </h2>
+              <input id="admin-room-search" type="text" placeholder="방 이름, 초대 코드, 방장, 멤버 검색..." class="w-full sm:w-64 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-1.5 text-xs" />
+            </div>
+            <div id="admin-rooms-list" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Section 3: All Created Decks & Cards Monitor -->
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <h2 class="text-sm font-extrabold flex items-center gap-1.5">
                 <i data-lucide="layers" class="w-4 h-4 text-emerald-500"></i> 생성된 전체 덱 현황 (방 · 과목 · 교수 · 단원별)
+                <span id="admin-decks-count-badge" class="ml-1 px-2 py-0.5 rounded-full text-[11px] bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold">0개</span>
               </h2>
-              <input id="admin-deck-search" type="text" placeholder="방 코드, 과목, 교수, 작성자 검색..." class="w-full sm:w-64 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-1.5 text-xs" />
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="admin-deck-scope" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-bold">
+                  <option value="all">전체 덱 (스터디+개인)</option>
+                  <option value="shared">스터디 공유 덱만</option>
+                  <option value="personal">개인 클라우드 덱만</option>
+                </select>
+                <input id="admin-deck-search" type="text" placeholder="방 코드, 과목, 교수, 작성자 검색..." class="w-full sm:w-56 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-1.5 text-xs" />
+              </div>
             </div>
             <div id="admin-decks-list" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Section 4: Admin Notices & Patch Notes Publisher -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm font-extrabold flex items-center gap-1.5">
+                <i data-lucide="megaphone" class="w-4 h-4 text-indigo-500"></i> 공지사항 · 패치노트 알림 발행
+              </h2>
+              <span id="admin-notice-count" class="text-xs font-bold text-slate-400">0건</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
+              <input id="admin-notice-title" type="text" placeholder="알림 제목 (예: v1.6 패치노트 — 학습 전체화면 & 무제한 색상 추가)" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <textarea id="admin-notice-body" rows="3" placeholder="학생들에게 띄울 패치노트나 공지 내용을 입력하세요. (로그인 시 자동으로 팝업이 뜹니다)" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] text-slate-400">발행하면 모든 학생의 첫 화면에 자동 팝업으로 표시됩니다.</span>
+                <button id="btn-admin-publish-notice" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition shrink-0">알림 발행하기</button>
+              </div>
+            </div>
+            <div id="admin-notices-list" class="space-y-2"></div>
           </div>
 
           <!-- Section 3: Anonymous Feedback & Bug Reports Inbox -->
@@ -908,15 +1020,11 @@
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">1. 새 과목 추가</h3>
           <div class="flex flex-wrap gap-2">
             <input id="tax-new-subject-name" type="text" placeholder="과목명 (예: 유기화학, 운영체제)" class="flex-1 min-w-[180px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm" />
-            <input id="tax-new-subject-color" type="hidden" value="indigo" />
-            <div id="tax-color-swatches" class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" role="radiogroup" aria-label="과목 색상 선택">
-              <button type="button" data-pick-color="indigo" class="w-6 h-6 rounded-lg bg-indigo-500 ring-2 ring-offset-2 ring-indigo-500 dark:ring-offset-slate-900 transition" title="인디고" aria-label="인디고"></button>
-              <button type="button" data-pick-color="emerald" class="w-6 h-6 rounded-lg bg-emerald-500 opacity-75 hover:opacity-100 transition" title="에메랄드" aria-label="에메랄드"></button>
-              <button type="button" data-pick-color="amber" class="w-6 h-6 rounded-lg bg-amber-500 opacity-75 hover:opacity-100 transition" title="앰버" aria-label="앰버"></button>
-              <button type="button" data-pick-color="rose" class="w-6 h-6 rounded-lg bg-rose-500 opacity-75 hover:opacity-100 transition" title="로즈" aria-label="로즈"></button>
-              <button type="button" data-pick-color="sky" class="w-6 h-6 rounded-lg bg-sky-500 opacity-75 hover:opacity-100 transition" title="스카이" aria-label="스카이"></button>
-              <button type="button" data-pick-color="violet" class="w-6 h-6 rounded-lg bg-violet-500 opacity-75 hover:opacity-100 transition" title="바이올렛" aria-label="바이올렛"></button>
-            </div>
+            <input id="tax-new-subject-color" type="hidden" value="#6366F1" />
+            <button id="btn-open-new-sub-color" type="button" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold transition" title="과목 색상 선택">
+              <span id="tax-new-color-dot" class="w-5 h-5 rounded-full border border-black/10 shadow-xs" style="background-color:#6366F1;"></span>
+              <span class="text-slate-700 dark:text-slate-200">색상 선택</span>
+            </button>
             <button id="btn-tax-add-subject" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">과목 추가</button>
           </div>
         </div>
@@ -1316,6 +1424,23 @@
         </p>
       </div>
 
+      <!-- Announcements & Patch Notes Notification Row -->
+      <button id="btn-open-notice-from-sync" type="button" class="w-full p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/35 border border-indigo-200 dark:border-indigo-800/70 hover:bg-indigo-100/70 dark:hover:bg-indigo-900/40 flex items-center justify-between gap-3 text-left transition">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-extrabold text-slate-900 dark:text-white">알림 · 패치노트</span>
+              <span id="sync-notice-new-badge" class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-extrabold bg-rose-500 text-white">NEW</span>
+            </div>
+            <p id="sync-notice-preview" class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">최신 공지사항과 업데이트 내역을 확인하세요.</p>
+          </div>
+        </div>
+        <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400 shrink-0">보기 ›</span>
+      </button>
+
       <div id="sync-feedback" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
 
       <!-- Clean Action Buttons -->
@@ -1417,6 +1542,86 @@
     </div>
   </div>
 
+  <!-- MODAL 12: GOODNOTES-STYLE UNLIMITED COLOR PICKER (Presets / Custom Grid / Recent) -->
+  <div id="modal-color-picker" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-slate-950/55 backdrop-blur-xs">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-sm p-5 space-y-4 shadow-2xl animate-fade-up">
+      <div class="flex items-center justify-between">
+        <h3 id="cp-modal-title" class="text-base font-extrabold text-slate-900 dark:text-white">과목 색상</h3>
+        <button id="btn-cp-close" type="button" class="p-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-700 dark:hover:text-slate-200">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- 3-Segment Tab Bar: 프리셋 | 사용자화 | 최근 사용 -->
+      <div class="grid grid-cols-3 gap-1 p-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs">
+        <button type="button" data-cp-tab="preset" class="cp-tab py-1.5 rounded-full font-bold transition">프리셋</button>
+        <button type="button" data-cp-tab="custom" class="cp-tab py-1.5 rounded-full font-bold transition">사용자화</button>
+        <button type="button" data-cp-tab="recent" class="cp-tab py-1.5 rounded-full font-bold transition">최근 사용</button>
+      </div>
+
+      <!-- Tab 1: Presets -->
+      <div id="cp-panel-preset" class="hidden space-y-3 min-h-[210px]">
+        <div id="cp-preset-grid" class="grid grid-cols-6 gap-2.5"></div>
+        <p class="text-[11px] text-slate-400 leading-relaxed">사용자화 탭에서 원하는 색을 골라 <strong>프리셋에 추가</strong>하면 개수 제한 없이 저장됩니다.</p>
+      </div>
+
+      <!-- Tab 2: Custom Spectrum Grid (12x10) -->
+      <div id="cp-panel-custom" class="space-y-3">
+        <div id="cp-spectrum-grid" class="grid grid-cols-12 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-inner"></div>
+      </div>
+
+      <!-- Tab 3: Recent Colors -->
+      <div id="cp-panel-recent" class="hidden space-y-3 min-h-[210px]">
+        <div id="cp-recent-grid" class="grid grid-cols-6 gap-2.5"></div>
+      </div>
+
+      <!-- Bottom Action Row: + 프리셋에 추가 | HEX 입력 | 컬러 휠 -->
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <button id="btn-cp-add-preset" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 transition">
+          <span class="relative inline-flex items-center justify-center">
+            <span id="cp-preview-dot" class="w-6 h-6 rounded-full border border-black/15 shadow-xs" style="background-color:#6366F1;"></span>
+            <span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-indigo-600 text-white text-[10px] leading-none flex items-center justify-center font-extrabold">+</span>
+          </span>
+          <span>프리셋에 추가</span>
+        </button>
+
+        <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <span class="text-[10px] font-extrabold text-slate-400">HEX</span>
+            <input id="cp-hex-input" type="text" maxlength="7" value="#6366F1" class="w-16 bg-transparent text-xs font-mono font-bold uppercase text-slate-800 dark:text-slate-100 focus:outline-none" />
+          </div>
+          <label class="relative w-8 h-8 rounded-full cursor-pointer shrink-0 border-2 border-white dark:border-slate-700 shadow-sm overflow-hidden" style="background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red);" title="세부 색상 휠">
+            <input id="cp-native-wheel" type="color" value="#6366F1" class="opacity-0 absolute inset-0 w-full h-full cursor-pointer" />
+          </label>
+        </div>
+      </div>
+
+      <button id="btn-cp-apply" type="button" class="w-full py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">
+        이 색상 적용하기
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 13: ANNOUNCEMENTS & PATCH NOTES POPUP -->
+  <div id="modal-notice" class="fixed inset-0 z-[72] hidden items-center justify-center p-4 bg-slate-950/55 backdrop-blur-xs">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-md max-h-[82vh] flex flex-col shadow-2xl overflow-hidden animate-fade-up">
+      <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
+        <h3 class="text-sm sm:text-base font-extrabold flex items-center gap-2 text-slate-900 dark:text-white">
+          <i data-lucide="megaphone" class="w-4 h-4 text-indigo-600"></i>
+          <span>공지사항 · 패치노트</span>
+        </h3>
+        <button id="btn-notice-close" type="button" class="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200" aria-label="닫기">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="notice-modal-body" class="flex-1 overflow-y-auto custom-scroll p-5 space-y-3.5"></div>
+      <div class="px-5 py-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0 bg-slate-50/70 dark:bg-slate-950/60">
+        <span class="text-[11px] text-slate-400">닫은 뒤에도 [내 계정 → 알림]에서 다시 볼 수 있어요.</span>
+        <button id="btn-notice-ok" type="button" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition shrink-0">확인</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
@@ -1427,13 +1632,53 @@
       let CURRENT_USER = '나 (본인)';
 
       const COLOR_MAP = {
-        indigo: { dot: 'bg-indigo-500', badge: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800' },
-        emerald: { dot: 'bg-emerald-500', badge: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' },
-        amber: { dot: 'bg-amber-500', badge: 'bg-amber-50 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300 border-amber-200 dark:border-amber-800' },
-        rose: { dot: 'bg-rose-500', badge: 'bg-rose-50 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300 border-rose-200 dark:border-rose-800' },
-        sky: { dot: 'bg-sky-500', badge: 'bg-sky-50 text-sky-700 dark:bg-sky-950/70 dark:text-sky-300 border-sky-200 dark:border-sky-800' },
-        violet: { dot: 'bg-violet-500', badge: 'bg-violet-50 text-violet-700 dark:bg-violet-950/70 dark:text-violet-300 border-violet-200 dark:border-violet-800' }
+        indigo: { hex: '#6366F1', dot: 'bg-indigo-500', badge: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800' },
+        emerald: { hex: '#10B981', dot: 'bg-emerald-500', badge: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' },
+        amber: { hex: '#F59E0B', dot: 'bg-amber-500', badge: 'bg-amber-50 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300 border-amber-200 dark:border-amber-800' },
+        rose: { hex: '#F43F5E', dot: 'bg-rose-500', badge: 'bg-rose-50 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300 border-rose-200 dark:border-rose-800' },
+        sky: { hex: '#0EA5E9', dot: 'bg-sky-500', badge: 'bg-sky-50 text-sky-700 dark:bg-sky-950/70 dark:text-sky-300 border-sky-200 dark:border-sky-800' },
+        violet: { hex: '#8B5CF6', dot: 'bg-violet-500', badge: 'bg-violet-50 text-violet-700 dark:bg-violet-950/70 dark:text-violet-300 border-violet-200 dark:border-violet-800' }
       };
+
+      const DEFAULT_PRESET_HEXES = ['#6366F1', '#10B981', '#F59E0B', '#F43F5E', '#0EA5E9', '#8B5CF6'];
+      const CUSTOM_PRESETS_KEY = 'memocraft_color_presets_v1';
+      const RECENT_COLORS_KEY = 'memocraft_color_recent_v1';
+
+      function normalizeHex(val) {
+        if (!val) return '#6366F1';
+        if (COLOR_MAP[val]) return COLOR_MAP[val].hex;
+        let s = String(val).trim();
+        if (!s.startsWith('#')) s = '#' + s;
+        if (/^#[0-9a-fA-F]{3}$/.test(s)) {
+          s = '#' + s[1] + s[1] + s[2] + s[2] + s[3] + s[3];
+        }
+        return /^#[0-9a-fA-F]{6}$/.test(s) ? s.toUpperCase() : '#6366F1';
+      }
+
+      function isValidSubjectColor(val) {
+        if (!val) return false;
+        return !!COLOR_MAP[val] || /^#[0-9a-fA-F]{6}$/.test(String(val).trim());
+      }
+
+      function hexToRgb(hex) {
+        const h = normalizeHex(hex).slice(1);
+        return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+      }
+
+      function getDotAttrs(colorVal) {
+        if (colorVal && COLOR_MAP[colorVal]) return `class="w-2.5 h-2.5 rounded-full shrink-0 ${COLOR_MAP[colorVal].dot}"`;
+        const hx = normalizeHex(colorVal);
+        return `class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${hx};"`;
+      }
+
+      function getBadgeAttrs(colorVal, extraCls) {
+        const base = extraCls || 'px-2 py-0.5 rounded-md border font-bold';
+        if (colorVal && COLOR_MAP[colorVal]) return `class="${base} ${COLOR_MAP[colorVal].badge}"`;
+        const hx = normalizeHex(colorVal);
+        const [r, g, b] = hexToRgb(hx);
+        const darkText = (r * 0.299 + g * 0.587 + b * 0.114) > 195 ? '#334155' : hx;
+        return `class="${base}" style="background-color:rgba(${r},${g},${b},0.13);color:${darkText};border-color:rgba(${r},${g},${b},0.35);"`;
+      }
 
       function nowMs() { return Date.now(); }
       function hoursFromNow(h) { return Date.now() + h * 3600 * 1000; }
@@ -1823,7 +2068,7 @@
           const subDue = subCards.filter(isDue).length;
           const isExpSub = ui.expandedSubjects.has(sub.id);
           const isSelSub = ui.filterSubject === sub.id && ui.filterProf === 'all';
-          const dotClass = (COLOR_MAP[sub.color] || COLOR_MAP.indigo).dot;
+          const dotAttrs = getDotAttrs(sub.color);
 
           const profHtml = isExpSub ? sub.professors.map(prof => {
             const profCards = subCards.filter(c => c.profId === prof.id);
@@ -2003,7 +2248,7 @@
           const sub = getSubject(card.subjectId);
           const prof = getProf(card.subjectId, card.profId);
           const chap = getChapter(card.subjectId, card.profId, card.chapterId);
-          const colorStyle = (COLOR_MAP[sub?.color] || COLOR_MAP.indigo).badge;
+          const colorBadgeAttrs = getBadgeAttrs(sub?.color, "px-2 py-0.5 rounded-md border text-[11px] font-bold");
           const status = getCardStatus(card);
           const statusPill = status === 'due'
             ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">복습 필요</span>'
@@ -2278,10 +2523,10 @@
         const sub = getSubject(card.subjectId);
         const prof = getProf(card.subjectId, card.profId);
         const chap = getChapter(card.subjectId, card.profId, card.chapterId);
-        const badgeStyle = (COLOR_MAP[sub?.color] || COLOR_MAP.indigo).badge;
+        const metaBadgeAttrs = getBadgeAttrs(sub?.color, 'px-2 py-0.5 rounded-md border font-bold');
 
         const metaHtml = `
-          <span class="px-2 py-0.5 rounded-md border font-bold ${badgeStyle}">${escapeHtml(sub?.name || '')}</span>
+          <span ${metaBadgeAttrs}>${escapeHtml(sub?.name || '')}</span>
           <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 font-semibold text-slate-600 dark:text-slate-300">${escapeHtml(prof?.name || '')}</span>
           <span class="text-slate-500 dark:text-slate-400 font-medium">${escapeHtml(chap?.name || '')}</span>
         `;
@@ -2553,7 +2798,7 @@
           if (!activeBundle) {
             ui.openSharedBundleKey = null;
           } else {
-            const badgeStyle = (COLOR_MAP[activeBundle.subColor] || COLOR_MAP.indigo).badge;
+            const activeBadgeAttrs = getBadgeAttrs(activeBundle.subColor, "px-2 py-0.5 rounded-md border font-bold");
             const isMine = activeBundle.author === CURRENT_USER;
             const canDelete = isMine || isGroupOwner(group);
             const missingCount = isMine ? 0 : (activeBundle.cards.length - activeBundle.copiedCount);
@@ -2568,7 +2813,7 @@
                   </button>
                   <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-                      <span class="px-2 py-0.5 rounded-md border font-bold ${badgeStyle}">${escapeHtml(activeBundle.subName)}</span>
+                      <span ${activeBadgeAttrs}>${escapeHtml(activeBundle.subName)}</span>
                       <span class="font-bold text-slate-700 dark:text-slate-200 truncate">${escapeHtml(activeBundle.profName)} · ${escapeHtml(activeBundle.chapName)}</span>
                     </div>
                     <div class="text-[11px] text-slate-500 mt-0.5">
@@ -2621,7 +2866,7 @@
 
         // Default View: Shared Deck Bundles Grid
         listEl.innerHTML = bundles.map(b => {
-          const badgeStyle = (COLOR_MAP[b.subColor] || COLOR_MAP.indigo).badge;
+          const bBadgeAttrs = getBadgeAttrs(b.subColor, "px-2 py-0.5 rounded-md border text-[11px] font-bold");
           const isMine = b.author === CURRENT_USER;
           const canDelete = isMine || isGroupOwner(group);
           const isRecent = b.latestMs && (Date.now() - b.latestMs) < 86400000;
@@ -2644,7 +2889,7 @@
               <div class="space-y-2.5">
                 <div class="flex items-start justify-between gap-2">
                   <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="px-2 py-0.5 rounded-md border text-[11px] font-bold ${badgeStyle}">${escapeHtml(b.subName)}</span>
+                    <span ${bBadgeAttrs}>${escapeHtml(b.subName)}</span>
                     ${isRecent ? '<span class="px-1.5 py-0.5 rounded-md bg-indigo-600 text-white text-[10px] font-extrabold tracking-wide">NEW</span>' : ''}
                     ${statusBadge}
                   </div>
@@ -2735,9 +2980,9 @@
         const front = document.getElementById('ed-front').value;
         const back = document.getElementById('ed-back').value;
 
-        const badgeStyle = (COLOR_MAP[sub?.color] || COLOR_MAP.indigo).badge;
+        const prevBadgeAttrs = getBadgeAttrs(sub?.color, 'px-2 py-0.5 rounded-md border font-bold');
         document.getElementById('preview-badges').innerHTML = `
-          <span class="px-2 py-0.5 rounded-md border font-bold ${badgeStyle}">${escapeHtml(sub?.name || '')}</span>
+          <span ${prevBadgeAttrs}>${escapeHtml(sub?.name || '')}</span>
           <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 font-semibold">${escapeHtml(prof?.name || '')}</span>
           <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500">${escapeHtml(chap?.name || '')}</span>
         `;
@@ -2867,12 +3112,16 @@
         document.getElementById('tax-chap-prof').innerHTML = (curSub?.professors || []).map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('');
 
         document.getElementById('tax-current-list').innerHTML = state.taxonomy.map(s => {
-          const dot = (COLOR_MAP[s.color] || COLOR_MAP.indigo).dot;
+          const dotHex = normalizeHex(s.color);
           return `
             <div class="p-3 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-bold text-sm flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full ${dot}"></span>${escapeHtml(s.name)}</span>
+                <span class="font-bold text-sm flex items-center gap-2">
+                  <button type="button" data-recolor-sub="${s.id}" class="w-4 h-4 rounded-full border border-black/15 shrink-0 hover:scale-110 transition" style="background-color:${dotHex};" title="과목 색상 변경"></button>
+                  <span>${escapeHtml(s.name)}</span>
+                </span>
                 <div class="flex items-center gap-2 text-xs">
+                  <button type="button" data-recolor-sub="${s.id}" class="text-slate-500 dark:text-slate-400 hover:text-indigo-600 hover:underline font-semibold">색상</button>
                   <button type="button" data-rename-sub="${s.id}" class="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold">이름 변경</button>
                   ${state.taxonomy.length > 1 ? `<button type="button" data-del-subject="${s.id}" class="text-rose-500 hover:underline font-semibold">삭제</button>` : ''}
                 </div>
@@ -4232,7 +4481,7 @@
         const localId = meta.localId || row.id.split('::').pop();
         const tax = ensureTaxonomyPath(row.subject_name || '미분류', row.prof_name || '담당 교수', row.chapter_name || '1장');
         const sub = getSubject(tax.subjectId);
-        if (sub && meta.color && COLOR_MAP[meta.color]) sub.color = meta.color;
+        if (sub && meta.color && isValidSubjectColor(meta.color)) sub.color = meta.color;
 
         const existing = state.cards.find(c => !c.studyOnly && c.id === localId);
         if (existing) {
@@ -4620,7 +4869,7 @@
         unlockAppWorkspace();
         showToast(`${name} (${studentId})님 계정으로 로그인되었습니다!`, 'success');
         // Run cloud sync cleanly right after unlocking so login UI never hangs
-        setTimeout(() => { syncAccountFromCloud().catch(() => {}); }, 50);
+        setTimeout(() => { syncAccountFromCloud().catch(() => {}); fetchNoticesAndMaybePopup(false); }, 50);
       }
 
       async function handleGateLogin() {
@@ -4959,6 +5208,7 @@
       }
 
       function openSyncModal() {
+        updateSyncNoticeRowUI();
         const roomBadge = document.getElementById('sync-room-badge');
         if (roomBadge) roomBadge.textContent = sbConfig.room || '참여 중인 스터디 없음';
         updateSyncIndicator(sbConnected);
@@ -4971,7 +5221,7 @@
       // ================= MEMBER TRACKING, REAL-TIME BLOCK & ADMIN DASHBOARD =================
       let sbMemberChannel = null;
       let adminUnlocked = false;
-      let adminData = { members: [], cards: [], feedbacks: [], loaded: false };
+      let adminData = { members: [], groups: [], cards: [], feedbacks: [], loaded: false, deckPreviewCache: {} };
 
       async function registerAndWatchMember(name, studentId) {
         if (!sbConfig.url || !sbConfig.key || !studentId) return { blocked: false };
@@ -5037,10 +5287,33 @@
 
         try {
           const client = ensureSupabaseClient();
-          const [mRes, cRes, fRes] = await Promise.all([
-            client.from('mc_members').select('*').order('last_seen', { ascending: false }),
-            client.from('mc_cards').select('*').order('updated_at', { ascending: false }),
-            client.from('mc_feedback').select('*').order('created_at', { ascending: false })
+          // Paginated fetch helper so Supabase's 1,000-row cap NEVER truncates admin data!
+          const fetchAllPaginated = async (table, cols, orderCol) => {
+            let all = [];
+            const pageSize = 1000;
+            for (let from = 0; from < 50000; from += pageSize) {
+              const { data, error } = await client
+                .from(table)
+                .select(cols)
+                .order(orderCol, { ascending: false })
+                .range(from, from + pageSize - 1);
+              if (error) return { data: all, error };
+              if (!data || !data.length) break;
+              all = all.concat(data);
+              if (data.length < pageSize) break;
+            }
+            return { data: all, error: null };
+          };
+
+          banner.classList.remove('hidden');
+          banner.className = 'p-3 rounded-2xl text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800';
+          banner.textContent = '서버 전체 데이터(인원 · 스터디 방 · 전체 카드)를 불러오는 중...';
+
+          const [mRes, gRes, cRes, fRes] = await Promise.all([
+            fetchAllPaginated('mc_members', '*', 'last_seen'),
+            fetchAllPaginated('mc_groups', '*', 'updated_at'),
+            fetchAllPaginated('mc_cards', 'id, room_code, subject_name, prof_name, chapter_name, author, updated_by, updated_at', 'updated_at'),
+            fetchAllPaginated('mc_feedback', '*', 'created_at')
           ]);
 
           if (mRes.error) {
@@ -5051,11 +5324,18 @@
             banner.classList.add('hidden');
           }
 
+          // Strictly strip internal __TAXONOMY__ system rows from deck & card counts!
+          const realCards = (cRes.data || []).filter(c => c.subject_name !== '__TAXONOMY__' && !String(c.id || '').startsWith('tax::'));
+
+          const allFbRows = fRes.data || [];
           adminData = {
             members: mRes.data || [],
-            cards: cRes.data || [],
-            feedbacks: fRes.data || [],
-            loaded: true
+            groups: gRes.data || [],
+            cards: realCards,
+            notices: allFbRows.filter(x => x.category === '__NOTICE__'),
+            feedbacks: allFbRows.filter(x => x.category !== '__NOTICE__'),
+            loaded: true,
+            deckPreviewCache: {}
           };
           renderAdminView();
         } catch (err) {
@@ -5075,20 +5355,36 @@
 
       function renderAdminView() {
         const uQuery = (document.getElementById('admin-user-search')?.value || '').trim().toLowerCase();
+        const uStatus = document.getElementById('admin-user-status-filter')?.value || 'all';
+        const rQuery = (document.getElementById('admin-room-search')?.value || '').trim().toLowerCase();
         const dQuery = (document.getElementById('admin-deck-search')?.value || '').trim().toLowerCase();
+        const dScope = document.getElementById('admin-deck-scope')?.value || 'all';
 
         const members = adminData.members || [];
+        const groups = adminData.groups || [];
         const cards = adminData.cards || [];
         const blockedCount = members.filter(m => m.status === 'blocked').length;
-        const uniqueRooms = new Set(cards.map(c => c.room_code).filter(Boolean));
+
+        const sharedCards = cards.filter(c => c.room_code && !String(c.room_code).startsWith('PERSONAL::'));
+        const personalCards = cards.filter(c => String(c.room_code || '').startsWith('PERSONAL::'));
+        const sharedRoomCodes = new Set([
+          ...groups.map(g => g.room_code).filter(Boolean),
+          ...sharedCards.map(c => c.room_code).filter(Boolean)
+        ]);
 
         document.getElementById('admin-stat-users').textContent = `${members.length}명`;
         document.getElementById('admin-stat-blocked').textContent = `${blockedCount}명`;
-        document.getElementById('admin-stat-rooms').textContent = `${uniqueRooms.size}개`;
-        document.getElementById('admin-stat-cards').textContent = `${cards.length}장`;
+        document.getElementById('admin-stat-rooms').textContent = `${sharedRoomCodes.size}개`;
+        document.getElementById('admin-stat-cards').textContent = `${cards.length.toLocaleString()}장`;
+        const subEl = document.getElementById('admin-stat-cards-sub');
+        if (subEl) subEl.textContent = `스터디 공유 ${sharedCards.length.toLocaleString()}장 · 개인 ${personalCards.length.toLocaleString()}장`;
 
         // Render Members Table
-        const filteredMembers = members.filter(m => !uQuery || `${m.name} ${m.student_id} ${m.last_room}`.toLowerCase().includes(uQuery));
+        const filteredMembers = members.filter(m => {
+          if (uStatus === 'blocked' && m.status !== 'blocked') return false;
+          if (uStatus === 'active' && m.status === 'blocked') return false;
+          return !uQuery || `${m.name} ${m.student_id} ${m.last_room}`.toLowerCase().includes(uQuery);
+        });
         const tbody = document.getElementById('admin-users-tbody');
         if (!filteredMembers.length) {
           tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-400">접속 기록이 없습니다.</td></tr>';
@@ -5119,45 +5415,134 @@
           }).join('');
         }
 
-        // Group All Cards by Room -> Subject -> Professor -> Chapter
+        // Build Study Rooms list (combining mc_groups + any legacy shared room_codes in mc_cards)
+        const roomCardCounts = {};
+        sharedCards.forEach(c => { roomCardCounts[c.room_code] = (roomCardCounts[c.room_code] || 0) + 1; });
+        const groupMap = new Map();
+        groups.forEach(g => {
+          groupMap.set(g.room_code, {
+            room_code: g.room_code,
+            name: g.name || `스터디 (${g.room_code})`,
+            desc: g.description || '',
+            owner_name: g.owner_name || '-',
+            owner_student_id: g.owner_student_id || '',
+            members: Array.isArray(g.members) ? g.members : [],
+            updated_at: g.updated_at || '',
+            cardCount: roomCardCounts[g.room_code] || 0,
+            inGroupsTable: true
+          });
+        });
+        sharedRoomCodes.forEach(rc => {
+          if (!groupMap.has(rc)) {
+            const roomCards = sharedCards.filter(c => c.room_code === rc);
+            const authorNames = [...new Set(roomCards.map(c => c.author).filter(Boolean))];
+            groupMap.set(rc, {
+              room_code: rc,
+              name: `스터디 (${rc})`,
+              desc: '구버전 또는 카드만 남아있는 방',
+              owner_name: authorNames[0] || '-',
+              owner_student_id: '',
+              members: authorNames.map(n => ({ name: n, role: '멤버' })),
+              updated_at: roomCards[0]?.updated_at || '',
+              cardCount: roomCards.length,
+              inGroupsTable: false
+            });
+          }
+        });
+        const allRoomsList = Array.from(groupMap.values()).filter(r => {
+          if (!rQuery) return true;
+          const memTxt = r.members.map(m => `${m.name || ''} ${m.studentId || ''}`).join(' ');
+          return `${r.name} ${r.room_code} ${r.owner_name} ${memTxt}`.toLowerCase().includes(rQuery);
+        });
+
+        const roomsBadge = document.getElementById('admin-rooms-count-badge');
+        if (roomsBadge) roomsBadge.textContent = `${allRoomsList.length}개`;
+        const roomsEl = document.getElementById('admin-rooms-list');
+        if (roomsEl) {
+          if (!allRoomsList.length) {
+            roomsEl.innerHTML = '<div class="py-6 text-center text-xs text-slate-400">생성된 스터디 방이 없습니다.</div>';
+          } else {
+            roomsEl.innerHTML = allRoomsList.map(r => `
+              <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 space-y-2.5">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div class="space-y-0.5 min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded-md bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300 font-mono text-[11px] font-extrabold">${escapeHtml(r.room_code)}</span>
+                      <span class="font-extrabold text-sm text-slate-900 dark:text-white">${escapeHtml(r.name)}</span>
+                      <span class="text-[11px] font-bold text-slate-500">· 멤버 ${r.members.length}명 · 공유 카드 ${r.cardCount.toLocaleString()}장</span>
+                    </div>
+                    <div class="text-[11px] text-slate-500">
+                      방장: <strong>${escapeHtml(r.owner_name)}</strong> · 최근 활동 ${formatShortTime(r.updated_at)}
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" data-admin-filter-room="${escapeHtml(r.room_code)}" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-bold hover:bg-indigo-50 transition">이 방 덱 보기</button>
+                    <button type="button" data-admin-del-room="${escapeHtml(r.room_code)}" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-bold transition">방 삭제</button>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-200/70 dark:border-slate-800">
+                  ${r.members.length ? r.members.map(m => `
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200">
+                      ${m.role === '방장' ? '<span class="text-[10px] font-extrabold text-indigo-600">방장</span>' : ''}
+                      <span>${escapeHtml(m.name || m.studentId || '멤버')}</span>
+                      ${r.inGroupsTable && m.role !== '방장' ? `<button type="button" data-admin-kick-member="${escapeHtml(r.room_code)}||${escapeHtml(m.name || '')}" class="ml-0.5 text-slate-400 hover:text-rose-600 font-extrabold" title="방에서 강제 퇴장">×</button>` : ''}
+                    </span>
+                  `).join('') : '<span class="text-[11px] text-slate-400">등록된 참여 인원 없음</span>'}
+                </div>
+              </div>
+            `).join('');
+          }
+        }
+
+        // Group All Real Cards by Room -> Subject -> Professor -> Chapter
         const deckMap = new Map();
         cards.forEach(c => {
-          const key = `${c.room_code || '기본'}||${c.subject_name || '미분류'}||${c.prof_name || '담당 교수'}||${c.chapter_name || '1장'}`;
+          const roomCode = c.room_code || '기본';
+          const isPersonal = String(roomCode).startsWith('PERSONAL::');
+          const key = `${roomCode}||${c.subject_name || '미분류'}||${c.prof_name || '담당 교수'}||${c.chapter_name || '1장'}`;
           if (!deckMap.has(key)) {
+            const grpInfo = groupMap.get(roomCode);
             deckMap.set(key, {
               key,
-              room: c.room_code || '기본',
+              room: roomCode,
+              isPersonal,
+              roomLabel: isPersonal ? `개인 · ${c.author || '사용자'}` : (grpInfo ? `${roomCode} (${grpInfo.name})` : roomCode),
               subject: c.subject_name || '미분류',
               prof: c.prof_name || '담당 교수',
               chapter: c.chapter_name || '1장',
               authors: new Set(),
-              cards: [],
+              cardCount: 0,
               latestAt: c.updated_at || ''
             });
           }
           const entry = deckMap.get(key);
-          entry.cards.push(c);
+          entry.cardCount += 1;
           if (c.author) entry.authors.add(c.author);
           if (c.updated_by) entry.authors.add(c.updated_by);
           if (c.updated_at && c.updated_at > entry.latestAt) entry.latestAt = c.updated_at;
         });
 
         const decks = Array.from(deckMap.values()).filter(d => {
+          if (dScope === 'shared' && d.isPersonal) return false;
+          if (dScope === 'personal' && !d.isPersonal) return false;
           if (!dQuery) return true;
-          const hay = `${d.room} ${d.subject} ${d.prof} ${d.chapter} ${Array.from(d.authors).join(' ')}`.toLowerCase();
+          const hay = `${d.room} ${d.roomLabel} ${d.subject} ${d.prof} ${d.chapter} ${Array.from(d.authors).join(' ')}`.toLowerCase();
           return hay.includes(dQuery);
-        });
+        }).sort((a, b) => (b.latestAt || '').localeCompare(a.latestAt || ''));
+
+        const decksBadge = document.getElementById('admin-decks-count-badge');
+        if (decksBadge) decksBadge.textContent = `${decks.length}개`;
 
         const decksEl = document.getElementById('admin-decks-list');
         if (!decks.length) {
-          decksEl.innerHTML = '<div class="py-8 text-center text-xs text-slate-400">서버에 등록된 덱이 없습니다.</div>';
+          decksEl.innerHTML = '<div class="py-8 text-center text-xs text-slate-400">조건에 맞는 덱이 없습니다.</div>';
         } else {
           decksEl.innerHTML = decks.map((d, idx) => `
             <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="space-y-0.5">
+                <div class="space-y-0.5 min-w-0">
                   <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-                    <span class="px-2 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-mono font-bold">${escapeHtml(d.room)}</span>
+                    <span class="px-2 py-0.5 rounded-md font-bold ${d.isPersonal ? 'bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300' : 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-mono'}">${escapeHtml(d.roomLabel)}</span>
                     <span class="font-bold text-slate-800 dark:text-slate-100">${escapeHtml(d.subject)}</span>
                     <span class="text-slate-400">›</span>
                     <span class="font-semibold text-slate-600 dark:text-slate-300">${escapeHtml(d.prof)}</span>
@@ -5165,27 +5550,42 @@
                     <span class="text-slate-600 dark:text-slate-300">${escapeHtml(d.chapter)}</span>
                   </div>
                   <div class="text-[11px] text-slate-500">
-                    카드 <strong>${d.cards.length}장</strong> · 참여자: ${escapeHtml(Array.from(d.authors).join(', ') || '-')} · 최근 수정 ${formatShortTime(d.latestAt)}
+                    카드 <strong>${d.cardCount.toLocaleString()}장</strong> · 참여자: ${escapeHtml(Array.from(d.authors).join(', ') || '-')} · 최근 수정 ${formatShortTime(d.latestAt)}
                   </div>
                 </div>
-                <div class="flex items-center gap-1.5">
-                  <button type="button" data-admin-toggle-deck="deck-prev-${idx}" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-bold hover:bg-slate-100 transition">카드 보기</button>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-admin-toggle-deck="deck-prev-${idx}" data-admin-deck-key="${escapeHtml(d.key)}" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-bold hover:bg-slate-100 transition">카드 보기</button>
                   <button type="button" data-admin-del-deck="${escapeHtml(d.key)}" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-bold transition">덱 삭제</button>
                 </div>
               </div>
-              <div id="deck-prev-${idx}" class="hidden pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1.5 max-h-56 overflow-y-auto custom-scroll">
-                ${d.cards.slice(0, 20).map(c => `
-                  <div class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 text-xs">
-                    <div class="font-bold text-slate-800 dark:text-slate-100 line-clamp-1">${escapeHtml(String(c.front || '').replace(/^__HTML__/, '').replace(/<[^>]+>/g, ' '))}</div>
-                    <div class="text-[11px] text-slate-500 mt-0.5 flex items-center justify-between">
-                      <span class="truncate max-w-[75%]">${escapeHtml(String(c.back || '').replace(/^__HTML__/, '').replace(/<[^>]+>/g, ' '))}</span>
-                      <span class="shrink-0 text-[10px] text-indigo-500">${escapeHtml(c.updated_by || c.author || '')}</span>
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
+              <div id="deck-prev-${idx}" class="hidden pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1.5 max-h-72 overflow-y-auto custom-scroll"></div>
             </div>
           `).join('');
+        }
+        const adminNotices = adminData.notices || [];
+        const nCountEl = document.getElementById('admin-notice-count');
+        const nListEl = document.getElementById('admin-notices-list');
+        if (nCountEl) nCountEl.textContent = `${adminNotices.length}건`;
+        if (nListEl) {
+          if (!adminNotices.length) {
+            nListEl.innerHTML = '<div class="py-4 text-center text-xs text-slate-400">발행된 공지·패치노트가 아직 없습니다.</div>';
+          } else {
+            nListEl.innerHTML = adminNotices.map(n => {
+              const p = parseNoticeRow(n);
+              return `
+                <div class="p-3 rounded-2xl border border-indigo-200/70 dark:border-indigo-900 bg-indigo-50/30 dark:bg-indigo-950/20 flex items-start justify-between gap-2">
+                  <div class="min-w-0 space-y-1">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-extrabold text-slate-900 dark:text-white">${escapeHtml(p.title)}</span>
+                      <span class="text-[10px] text-slate-400 shrink-0">${formatShortTime(n.created_at)}</span>
+                    </div>
+                    <p class="text-[11px] text-slate-600 dark:text-slate-300 whitespace-pre-wrap leading-relaxed">${escapeHtml(p.body)}</p>
+                  </div>
+                  <button type="button" data-admin-del-notice="${escapeHtml(n.id)}" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-bold shrink-0">삭제</button>
+                </div>
+              `;
+            }).join('');
+          }
         }
         const feedbacks = adminData.feedbacks || [];
         const fbCountEl = document.getElementById('admin-feedback-count');
@@ -5216,6 +5616,7 @@
             }).join('');
           }
         }
+        try { const _cachedDb = JSON.parse(localStorage.getItem(ADMIN_DB_CACHE_KEY) || 'null'); if (_cachedDb) renderAdminDbUsage(_cachedDb); } catch (e) {}
         if (window.lucide) lucide.createIcons();
       }
 
@@ -5279,24 +5680,470 @@
         }
       }
 
+      async function loadAdminDeckPreview(containerId, key, limitCount) {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        const [room, subject, prof, chapter] = key.split('||');
+        const limit = limitCount || 50;
+        el.innerHTML = '<div class="py-4 text-center text-xs text-slate-400">카드 내용을 불러오는 중...</div>';
+        try {
+          let rows = adminData.deckPreviewCache[key];
+          if (!rows && sbConfig.url && sbConfig.key) {
+            const client = ensureSupabaseClient();
+            let all = [];
+            for (let from = 0; from < 20000; from += 500) {
+              const { data, error } = await client
+                .from('mc_cards')
+                .select('id, front, back, author, updated_by, updated_at')
+                .eq('room_code', room)
+                .eq('subject_name', subject)
+                .eq('prof_name', prof)
+                .eq('chapter_name', chapter)
+                .order('updated_at', { ascending: false })
+                .range(from, from + 499);
+              if (error) throw error;
+              if (!data || !data.length) break;
+              all = all.concat(data);
+              if (data.length < 500) break;
+            }
+            adminData.deckPreviewCache[key] = all;
+            rows = all;
+          }
+          rows = rows || [];
+          if (!rows.length) {
+            el.innerHTML = '<div class="py-3 text-center text-xs text-slate-400">표시할 카드가 없습니다.</div>';
+            return;
+          }
+          const shown = rows.slice(0, limit);
+          const remain = rows.length - shown.length;
+          el.innerHTML = shown.map(c => `
+            <div class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 text-xs">
+              <div class="font-bold text-slate-800 dark:text-slate-100 line-clamp-2">${escapeHtml(String(c.front || '').replace(/^__HTML__/, '').replace(/<[^>]+>/g, ' '))}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5 flex items-center justify-between gap-2">
+                <span class="truncate">${escapeHtml(String(c.back || '').replace(/^__HTML__/, '').replace(/<[^>]+>/g, ' '))}</span>
+                <span class="shrink-0 text-[10px] text-indigo-500">${escapeHtml(c.updated_by || c.author || '')}</span>
+              </div>
+            </div>
+          `).join('') + (remain > 0 ? `
+            <button type="button" data-admin-more-cards="${containerId}" data-admin-deck-key="${escapeHtml(key)}" data-admin-next-limit="${limit + 100}" class="w-full py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold transition">
+              나머지 카드 더 보기 (${remain}장 남음)
+            </button>
+          ` : '');
+        } catch (err) {
+          el.innerHTML = `<div class="py-3 text-center text-xs text-rose-500">카드 로드 실패: ${escapeHtml(err.message || '')}</div>`;
+        }
+      }
+
       async function deleteAdminDeckByKey(key) {
         const [room, subject, prof, chapter] = key.split('||');
         const targetIds = adminData.cards
           .filter(c => (c.room_code || '기본') === room && (c.subject_name || '미분류') === subject && (c.prof_name || '담당 교수') === prof && (c.chapter_name || '1장') === chapter)
           .map(c => c.id);
-        if (!targetIds.length) return;
+        if (!targetIds.length) {
+          showToast('삭제할 카드를 찾지 못했습니다.', 'error');
+          return;
+        }
+        if (!confirm(`"${subject} › ${prof} › ${chapter}" 덱(${targetIds.length}장)을 서버에서 완전히 삭제할까요?`)) return;
         try {
           if (sbConfig.url && sbConfig.key) {
             const client = ensureSupabaseClient();
-            const { error } = await client.from('mc_cards').delete().in('id', targetIds);
-            if (error) throw error;
+            // 1) Fast server-side condition delete (immune to 414 URI Too Long!)
+            const { error: condErr } = await client
+              .from('mc_cards')
+              .delete()
+              .eq('room_code', room)
+              .eq('subject_name', subject)
+              .eq('prof_name', prof)
+              .eq('chapter_name', chapter);
+            if (condErr) {
+              // Fallback: chunked ID deletion (40 IDs per request)
+              for (let i = 0; i < targetIds.length; i += 40) {
+                const { error: chErr } = await client.from('mc_cards').delete().in('id', targetIds.slice(i, i + 40));
+                if (chErr) throw chErr;
+              }
+            }
           }
-          state.cards = state.cards.filter(c => !targetIds.includes(c.id));
+          const idSet = new Set(targetIds);
+          state.cards = state.cards.filter(c => !idSet.has(c.id));
           saveState();
-          showToast(`"${chapter}" 덱(${targetIds.length}장)을 서버에서 삭제했습니다.`);
+          showToast(`"${chapter}" 덱(${targetIds.length}장)을 서버에서 삭제했습니다.`, 'success');
           await fetchAdminDashboardData();
         } catch (err) {
-          showToast('덱 삭제 실패: ' + err.message, 'error');
+          showToast('덱 삭제 실패: ' + (err.message || '권한 또는 네트워크 오류'), 'error');
+        }
+      }
+
+      async function adminDeleteStudyRoom(roomCode) {
+        if (!roomCode || !sbConfig.url || !sbConfig.key) return;
+        const cardCnt = (adminData.cards || []).filter(c => c.room_code === roomCode).length;
+        if (!confirm(`스터디 방 "${roomCode}"과(와) 안에 공유된 카드 ${cardCnt}장을 서버에서 모두 삭제할까요?`)) return;
+        try {
+          const client = ensureSupabaseClient();
+          const { error: cErr } = await client.from('mc_cards').delete().eq('room_code', roomCode);
+          if (cErr) throw cErr;
+          const { error: gErr } = await client.from('mc_groups').delete().eq('room_code', roomCode);
+          if (gErr) throw gErr;
+          state.groups = state.groups.filter(g => g.inviteCode !== roomCode);
+          state.cards = state.cards.filter(c => c.sharedGroupId !== roomCode);
+          saveState();
+          showToast(`스터디 방 "${roomCode}" 및 공유 카드 ${cardCnt}장을 삭제했습니다.`, 'success');
+          await fetchAdminDashboardData();
+        } catch (err) {
+          showToast('스터디 방 삭제 실패: ' + (err.message || ''), 'error');
+        }
+      }
+
+      async function adminKickRoomMember(roomCode, memberName) {
+        if (!roomCode || !memberName || !sbConfig.url || !sbConfig.key) return;
+        if (!confirm(`"${memberName}"님을 스터디 방(${roomCode})에서 강제 퇴장시킬까요?`)) return;
+        try {
+          const client = ensureSupabaseClient();
+          const { data: row, error: fErr } = await client.from('mc_groups').select('members').eq('room_code', roomCode).maybeSingle();
+          if (fErr || !row) throw (fErr || new Error('방 정보를 찾지 못했습니다.'));
+          const nextMembers = (Array.isArray(row.members) ? row.members : []).filter(m => m.name !== memberName);
+          const { error: uErr } = await client.from('mc_groups').update({ members: nextMembers, updated_at: new Date().toISOString() }).eq('room_code', roomCode);
+          if (uErr) throw uErr;
+          showToast(`"${memberName}"님을 방(${roomCode})에서 퇴장시켰습니다.`, 'success');
+          await fetchAdminDashboardData();
+        } catch (err) {
+          showToast('강제 퇴장 실패: ' + (err.message || ''), 'error');
+        }
+      }
+
+      const ADMIN_DB_CACHE_KEY = 'memocraft_admin_db_usage_v1';
+
+      function formatBytesMB(bytes) {
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      function renderAdminDbUsage(report) {
+        const bodyEl = document.getElementById('admin-db-usage-body');
+        const metaEl = document.getElementById('admin-db-usage-meta');
+        if (!bodyEl || !report) return;
+        const limitBytes = 500 * 1024 * 1024;
+        const pct = Math.min(100, (report.totalEstimatedBytes / limitBytes) * 100);
+        const barColor = pct >= 80 ? 'bg-rose-500' : (pct >= 60 ? 'bg-amber-500' : 'bg-sky-500');
+        const txtColor = pct >= 80 ? 'text-rose-600 dark:text-rose-400' : (pct >= 60 ? 'text-amber-600 dark:text-amber-400' : 'text-sky-600 dark:text-sky-400');
+
+        bodyEl.classList.remove('hidden');
+        if (metaEl) metaEl.textContent = `마지막 측정: ${formatShortTime(report.measuredAt)} · Supabase 무료 플랜(500 MB) 기준 (기본 시스템 DB ~28 MB 포함 추정치)`;
+        const mbEl = document.getElementById('admin-db-used-mb');
+        const pctEl = document.getElementById('admin-db-used-pct');
+        const barEl = document.getElementById('admin-db-usage-bar');
+        if (mbEl) {
+          mbEl.textContent = `${(report.totalEstimatedBytes / (1024 * 1024)).toFixed(2)} MB`;
+          mbEl.className = `text-base ${txtColor}`;
+        }
+        if (pctEl) {
+          pctEl.textContent = `${pct.toFixed(1)}% 사용`;
+          pctEl.className = `font-extrabold ${txtColor}`;
+        }
+        if (barEl) {
+          barEl.className = `h-full rounded-full transition-all duration-300 ${barColor}`;
+          barEl.style.width = `${Math.max(1.5, pct).toFixed(1)}%`;
+        }
+        const brEl = document.getElementById('admin-db-usage-breakdown');
+        if (brEl) {
+          brEl.innerHTML = `
+            <span>전체 카드 데이터: <strong>${formatBytesMB(report.cardsBytes)}</strong> (${(report.cardCount || 0).toLocaleString()}장)</span>
+            <span>스터디 공유: <strong>${formatBytesMB(report.sharedBytes)}</strong></span>
+            <span>개인 클라우드: <strong>${formatBytesMB(report.personalBytes)}</strong></span>
+            <span>남은 여유: <strong>${Math.max(0, 500 - report.totalEstimatedBytes / (1024 * 1024)).toFixed(1)} MB</strong></span>
+          `;
+        }
+        const topEl = document.getElementById('admin-db-top-decks');
+        if (topEl) {
+          const topList = report.topDecks || [];
+          if (!topList.length) {
+            topEl.innerHTML = '';
+          } else {
+            topEl.innerHTML = `
+              <div class="text-[11px] font-extrabold text-slate-600 dark:text-slate-300 mb-1">용량 상위 덱 TOP 5 (사진 포함 크기)</div>
+              ${topList.map((d, i) => `
+                <div class="flex items-center justify-between gap-2 text-[11px] py-1 px-2 rounded-lg bg-slate-50 dark:bg-slate-950/70">
+                  <span class="truncate text-slate-700 dark:text-slate-200">
+                    <strong class="text-slate-400 mr-1">${i + 1}.</strong>
+                    <span class="font-bold">${escapeHtml(d.label)}</span>
+                    <span class="text-slate-400">(${d.count}장)</span>
+                  </span>
+                  <span class="shrink-0 font-mono font-extrabold text-slate-700 dark:text-slate-200">${formatBytesMB(d.bytes)}</span>
+                </div>
+              `).join('')}
+            `;
+          }
+        }
+      }
+
+      async function measureAdminDbUsage() {
+        if (!sbConfig.url || !sbConfig.key) {
+          showToast('서버 연결 정보가 없습니다.', 'error');
+          return;
+        }
+        const btn = document.getElementById('btn-admin-measure-db');
+        const metaEl = document.getElementById('admin-db-usage-meta');
+        if (btn) { btn.disabled = true; btn.innerHTML = '<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i><span>측정 중...</span>'; }
+        try {
+          const client = ensureSupabaseClient();
+          const enc = new TextEncoder();
+          let cardsBytes = 0, sharedBytes = 0, personalBytes = 0, cardCount = 0;
+          const deckSizes = new Map();
+          const pageSize = 200;
+
+          for (let from = 0; from < 50000; from += pageSize) {
+            if (metaEl) metaEl.textContent = `서버 카드 용량 정밀 측정 중... (${from.toLocaleString()}장 확인됨)`;
+            const { data, error } = await client
+              .from('mc_cards')
+              .select('id, room_code, subject_name, prof_name, chapter_name, author, front, back, comments')
+              .range(from, from + pageSize - 1);
+            if (error) throw error;
+            if (!data || !data.length) break;
+
+            for (const r of data) {
+              const rowBytes = enc.encode(
+                (r.front || '') + (r.back || '') + JSON.stringify(r.comments || []) +
+                (r.room_code || '') + (r.subject_name || '') + (r.prof_name || '') + (r.chapter_name || '')
+              ).length + 180;
+              cardsBytes += rowBytes;
+              if (r.subject_name === '__TAXONOMY__' || String(r.id || '').startsWith('tax::')) {
+                personalBytes += rowBytes;
+                continue;
+              }
+              cardCount += 1;
+              const isPers = String(r.room_code || '').startsWith('PERSONAL::');
+              if (isPers) personalBytes += rowBytes;
+              else sharedBytes += rowBytes;
+
+              const dKey = `${r.room_code || ''}||${r.subject_name || ''}||${r.prof_name || ''}||${r.chapter_name || ''}`;
+              if (!deckSizes.has(dKey)) {
+                const label = isPers
+                  ? `[개인 · ${r.author || '사용자'}] ${r.subject_name || ''} › ${r.chapter_name || ''}`
+                  : `[${r.room_code || ''}] ${r.subject_name || ''} › ${r.chapter_name || ''}`;
+                deckSizes.set(dKey, { label, bytes: 0, count: 0 });
+              }
+              const ds = deckSizes.get(dKey);
+              ds.bytes += rowBytes;
+              ds.count += 1;
+            }
+            if (data.length < pageSize) break;
+          }
+
+          // Add ~28 MB Postgres base system overhead + 1.15x index/TOAST factor
+          const baseSystemBytes = 28 * 1024 * 1024;
+          const totalEstimatedBytes = baseSystemBytes + Math.round(cardsBytes * 1.15);
+          const topDecks = Array.from(deckSizes.values()).sort((a, b) => b.bytes - a.bytes).slice(0, 5);
+
+          const report = {
+            measuredAt: new Date().toISOString(),
+            cardCount,
+            cardsBytes,
+            sharedBytes,
+            personalBytes,
+            totalEstimatedBytes,
+            topDecks
+          };
+          try { localStorage.setItem(ADMIN_DB_CACHE_KEY, JSON.stringify(report)); } catch (e) {}
+          renderAdminDbUsage(report);
+          showToast('DB 용량 측정이 완료되었습니다!', 'success');
+        } catch (err) {
+          showToast('DB 용량 측정 실패: ' + (err.message || ''), 'error');
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = '<i data-lucide="activity" class="w-3.5 h-3.5"></i><span>DB 용량 다시 측정</span>';
+            if (window.lucide) lucide.createIcons();
+          }
+        }
+      }
+
+      const SEEN_NOTICE_KEY = 'memocraft_seen_notice_id_v1';
+      let cachedNotices = [];     // Server admin notices
+      let cachedPatchNotes = [];  // Entries loaded from ./patchnotes.html
+
+      function parseNoticeRow(row) {
+        try {
+          const obj = JSON.parse(row.content || '{}');
+          if (obj && (obj.title || obj.body)) {
+            return { id: row.id, title: obj.title || '공지사항', body: obj.body || '', createdAt: row.created_at };
+          }
+        } catch (e) {}
+        return { id: row.id, title: '공지사항 · 패치노트', body: row.content || '', createdAt: row.created_at };
+      }
+
+      function getLatestNoticeKey() {
+        const pId = cachedPatchNotes.length ? `pn:${cachedPatchNotes[0].version}` : '';
+        const sId = cachedNotices.length ? `sv:${cachedNotices[0].id}` : '';
+        if (!pId && !sId) return '';
+        return `${pId}|${sId}`;
+      }
+
+      function updateSyncNoticeRowUI() {
+        const previewEl = document.getElementById('sync-notice-preview');
+        const badgeEl = document.getElementById('sync-notice-new-badge');
+        const latestKey = getLatestNoticeKey();
+        if (!latestKey) {
+          if (previewEl) previewEl.textContent = '등록된 공지사항이 아직 없습니다.';
+          if (badgeEl) badgeEl.classList.add('hidden');
+          return;
+        }
+        const firstTitle = cachedPatchNotes.length
+          ? cachedPatchNotes[0].title
+          : parseNoticeRow(cachedNotices[0]).title;
+        const seenKey = localStorage.getItem(SEEN_NOTICE_KEY) || '';
+        const isUnread = latestKey !== seenKey;
+        if (previewEl) previewEl.textContent = firstTitle;
+        if (badgeEl) badgeEl.classList.toggle('hidden', !isUnread);
+      }
+
+      function openNoticeModal() {
+        const bodyEl = document.getElementById('notice-modal-body');
+        if (!bodyEl) return;
+        const blocks = [];
+
+        // 1. Server admin notices (if any)
+        cachedNotices.forEach((row, idx) => {
+          const n = parseNoticeRow(row);
+          blocks.push(`
+            <div class="p-4 rounded-2xl border border-amber-200 dark:border-amber-800/80 bg-amber-50/50 dark:bg-amber-950/25 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="px-1.5 py-0.5 rounded-md bg-amber-500 text-white text-[10px] font-extrabold shrink-0">공지</span>
+                  <h4 class="text-sm font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(n.title)}</h4>
+                </div>
+                <span class="text-[10px] font-semibold text-slate-400 shrink-0 mt-0.5">${formatShortTime(n.createdAt)}</span>
+              </div>
+              <p class="text-xs text-slate-700 dark:text-slate-200 whitespace-pre-wrap leading-relaxed">${escapeHtml(n.body)}</p>
+            </div>
+          `);
+        });
+
+        // 2. HTML file-managed Patch Notes (./patchnotes.html)
+        cachedPatchNotes.forEach((pn, idx) => {
+          blocks.push(`
+            <div class="p-4 rounded-2xl border ${idx === 0 ? 'border-indigo-200 dark:border-indigo-800 bg-indigo-50/45 dark:bg-indigo-950/30' : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50'} space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-extrabold">v${escapeHtml(pn.version)}</span>
+                <span class="text-[10px] font-semibold text-slate-400">${escapeHtml(pn.date || '')}</span>
+              </div>
+              <div class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed space-y-2 [&_h4]:text-sm [&_h4]:font-extrabold [&_h4]:text-slate-900 dark:[&_h4]:text-white [&_ul]:list-disc [&_ul]:pl-4 [&_ul]:space-y-1.5 [&_code]:px-1 [&_code]:py-0.2 [&_code]:rounded [&_code]:bg-slate-200/70 dark:[&_code]:bg-slate-800 [&_code]:font-mono [&_p]:text-[11px] [&_p]:text-slate-500">${pn.innerHtml}</div>
+            </div>
+          `);
+        });
+
+        bodyEl.innerHTML = blocks.length
+          ? blocks.join('')
+          : '<div class="py-10 text-center text-xs text-slate-400">등록된 공지사항이나 패치노트가 아직 없습니다.</div>';
+
+        const m = document.getElementById('modal-notice');
+        m.classList.remove('hidden'); m.classList.add('flex');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function closeNoticeModal() {
+        const m = document.getElementById('modal-notice');
+        m.classList.add('hidden'); m.classList.remove('flex');
+        const latestKey = getLatestNoticeKey();
+        if (latestKey) {
+          try { localStorage.setItem(SEEN_NOTICE_KEY, latestKey); } catch (e) {}
+          updateSyncNoticeRowUI();
+        }
+      }
+
+      async function fetchPatchNotesHtmlFile() {
+        try {
+          const res = await fetch(`./patchnotes.html?t=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) return [];
+          const text = await res.text();
+          const doc = new DOMParser().parseFromString(text, 'text/html');
+          const articles = Array.from(doc.querySelectorAll('article.patch-entry'));
+          return articles.map(art => {
+            const clone = art.cloneNode(true);
+            clone.querySelector('.pn-head')?.remove();
+            return {
+              version: art.dataset.version || '2026.1.0',
+              date: art.dataset.date || '',
+              title: art.dataset.title || art.querySelector('.pn-title')?.textContent?.trim() || `v${art.dataset.version || ''} 패치노트`,
+              innerHtml: clone.innerHTML
+            };
+          });
+        } catch (e) {
+          return [];
+        }
+      }
+
+      async function fetchNoticesAndMaybePopup(forceOpen) {
+        try {
+          const patchPromise = fetchPatchNotesHtmlFile();
+          const serverPromise = (sbConfig.url && sbConfig.key)
+            ? ensureSupabaseClient().from('mc_feedback').select('*').eq('category', '__NOTICE__').order('created_at', { ascending: false }).limit(20)
+            : Promise.resolve({ data: [] });
+
+          const [pns, sRes] = await Promise.all([patchPromise, serverPromise]);
+          cachedPatchNotes = Array.isArray(pns) ? pns : [];
+          if (sRes && !sRes.error && Array.isArray(sRes.data)) cachedNotices = sRes.data;
+
+          updateSyncNoticeRowUI();
+          const latestKey = getLatestNoticeKey();
+          if (forceOpen) {
+            openNoticeModal();
+          } else if (latestKey) {
+            const seenKey = localStorage.getItem(SEEN_NOTICE_KEY) || '';
+            if (latestKey !== seenKey) {
+              openNoticeModal();
+            }
+          }
+        } catch (e) {
+          if (forceOpen) openNoticeModal();
+        }
+      }
+
+      async function publishAdminNotice() {
+        const title = (document.getElementById('admin-notice-title')?.value || '').trim();
+        const body = (document.getElementById('admin-notice-body')?.value || '').trim();
+        if (!title || !body) {
+          showToast('알림 제목과 내용을 모두 입력해 주세요.', 'error');
+          return;
+        }
+        if (!sbConfig.url || !sbConfig.key) {
+          showToast('서버 연결 정보가 없습니다.', 'error');
+          return;
+        }
+        const item = {
+          id: uid('ntc'),
+          category: '__NOTICE__',
+          content: JSON.stringify({ title, body }),
+          status: 'active',
+          created_at: new Date().toISOString()
+        };
+        try {
+          const client = ensureSupabaseClient();
+          const { error } = await client.from('mc_feedback').insert(item);
+          if (error) throw error;
+          document.getElementById('admin-notice-title').value = '';
+          document.getElementById('admin-notice-body').value = '';
+          cachedNotices = [item, ...cachedNotices];
+          updateSyncNoticeRowUI();
+          showToast('새 공지·패치노트가 발행되었습니다! 모든 학생 첫 화면에 자동 표시됩니다.', 'success');
+          await fetchAdminDashboardData();
+        } catch (err) {
+          showToast('공지 발행 실패: ' + (err.message || ''), 'error');
+        }
+      }
+
+      async function deleteAdminNotice(noticeId) {
+        if (!noticeId || !confirm('이 공지·패치노트를 삭제할까요?')) return;
+        try {
+          if (sbConfig.url && sbConfig.key) {
+            const client = ensureSupabaseClient();
+            const { error } = await client.from('mc_feedback').delete().eq('id', noticeId);
+            if (error) throw error;
+          }
+          cachedNotices = cachedNotices.filter(n => n.id !== noticeId);
+          updateSyncNoticeRowUI();
+          showToast('공지를 삭제했습니다.');
+          await fetchAdminDashboardData();
+        } catch (err) {
+          showToast('공지 삭제 실패: ' + (err.message || ''), 'error');
         }
       }
 
@@ -5315,7 +6162,7 @@
         // Nav Tabs
         document.querySelectorAll('.nav-tab').forEach(btn => {
           btn.addEventListener('click', () => {
-            ui.activeTab = btn.dataset.tab;
+            ui.activeTab = btn.dataset.tab; if (ui.activeTab !== 'study') document.body.classList.remove('study-fs');
             if (ui.activeTab === 'study' && ui.studyQueue.length === 0) {
               buildStudyQueue('due');
             }
@@ -5358,6 +6205,7 @@
         document.getElementById('btn-admin-pin-submit').addEventListener('click', verifyAdminPin);
         document.getElementById('admin-pin-input').addEventListener('keydown', e => { if (e.key === 'Enter') verifyAdminPin(); });
         document.getElementById('btn-admin-refresh').addEventListener('click', fetchAdminDashboardData);
+        document.getElementById('btn-admin-measure-db')?.addEventListener('click', measureAdminDbUsage);
         document.getElementById('btn-admin-lock').addEventListener('click', () => {
           adminUnlocked = false;
           ui.activeTab = 'library';
@@ -5365,18 +6213,53 @@
           showToast('관리자 페이지가 잠겼습니다.');
         });
         document.getElementById('admin-user-search').addEventListener('input', renderAdminView);
+        document.getElementById('admin-user-status-filter')?.addEventListener('change', renderAdminView);
+        document.getElementById('admin-room-search')?.addEventListener('input', renderAdminView);
         document.getElementById('admin-deck-search').addEventListener('input', renderAdminView);
+        document.getElementById('admin-deck-scope')?.addEventListener('change', renderAdminView);
         document.getElementById('admin-users-tbody').addEventListener('click', e => {
           const blk = e.target.closest('[data-admin-block]');
           if (blk) { setAdminMemberStatus(blk.dataset.adminBlock, 'blocked'); return; }
           const unblk = e.target.closest('[data-admin-unblock]');
           if (unblk) { setAdminMemberStatus(unblk.dataset.adminUnblock, 'active'); }
         });
+        document.getElementById('admin-rooms-list')?.addEventListener('click', e => {
+          const filt = e.target.closest('[data-admin-filter-room]');
+          if (filt) {
+            const searchEl = document.getElementById('admin-deck-search');
+            const scopeEl = document.getElementById('admin-deck-scope');
+            if (scopeEl) scopeEl.value = 'shared';
+            if (searchEl) searchEl.value = filt.dataset.adminFilterRoom;
+            renderAdminView();
+            document.getElementById('admin-decks-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+          }
+          const delR = e.target.closest('[data-admin-del-room]');
+          if (delR) { adminDeleteStudyRoom(delR.dataset.adminDelRoom); return; }
+          const kick = e.target.closest('[data-admin-kick-member]');
+          if (kick) {
+            const [rc, mn] = kick.dataset.adminKickMember.split('||');
+            adminKickRoomMember(rc, mn);
+          }
+        });
         document.getElementById('admin-decks-list').addEventListener('click', e => {
+          const more = e.target.closest('[data-admin-more-cards]');
+          if (more) {
+            loadAdminDeckPreview(more.dataset.adminMoreCards, more.dataset.adminDeckKey, Number(more.dataset.adminNextLimit || 150));
+            return;
+          }
           const tog = e.target.closest('[data-admin-toggle-deck]');
           if (tog) {
-            const el = document.getElementById(tog.dataset.adminToggleDeck);
-            if (el) el.classList.toggle('hidden');
+            const targetId = tog.dataset.adminToggleDeck;
+            const el = document.getElementById(targetId);
+            if (el) {
+              const willOpen = el.classList.contains('hidden');
+              el.classList.toggle('hidden');
+              if (willOpen && !el.dataset.loaded) {
+                el.dataset.loaded = '1';
+                loadAdminDeckPreview(targetId, tog.dataset.adminDeckKey, 50);
+              }
+            }
             return;
           }
           const del = e.target.closest('[data-admin-del-deck]');
@@ -5403,6 +6286,19 @@
           m.classList.add('hidden'); m.classList.remove('flex');
         });
         document.getElementById('btn-fb-submit').addEventListener('click', submitAnonymousFeedback);
+        document.getElementById('btn-open-notice-from-sync')?.addEventListener('click', () => {
+          const sm = document.getElementById('modal-sync');
+          if (sm) { sm.classList.add('hidden'); sm.classList.remove('flex'); }
+          fetchNoticesAndMaybePopup(true);
+        });
+        document.getElementById('btn-notice-close')?.addEventListener('click', closeNoticeModal);
+        document.getElementById('btn-notice-ok')?.addEventListener('click', closeNoticeModal);
+        document.getElementById('modal-notice')?.addEventListener('click', e => { if (e.target.id === 'modal-notice') closeNoticeModal(); });
+        document.getElementById('btn-admin-publish-notice')?.addEventListener('click', publishAdminNotice);
+        document.getElementById('admin-notices-list')?.addEventListener('click', e => {
+          const delN = e.target.closest('[data-admin-del-notice]');
+          if (delN) deleteAdminNotice(delN.dataset.adminDelNotice);
+        });
 
         // Theme toggle
         document.getElementById('btn-toggle-theme').addEventListener('click', () => {
@@ -5914,6 +6810,33 @@
           const cardId = ui.studyQueue[ui.studyIndex];
           if (cardId) openEditorModal(cardId);
         });
+                function setStudyFullscreen(on) {
+          document.body.classList.toggle('study-fs', !!on);
+          const btn = document.getElementById('btn-study-fullscreen');
+          if (btn) {
+            btn.className = on
+              ? 'p-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 transition'
+              : 'p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-indigo-600 transition';
+            btn.title = on ? '전체화면 나가기 (Esc / F)' : '전체화면 전환 (F)';
+            btn.innerHTML = on
+              ? '<i data-lucide="minimize-2" class="w-4 h-4"></i>'
+              : '<i data-lucide="maximize-2" class="w-4 h-4"></i>';
+            if (window.lucide) lucide.createIcons();
+          }
+        }
+        document.getElementById('btn-study-fullscreen')?.addEventListener('click', e => {
+          e.stopPropagation();
+          setStudyFullscreen(!document.body.classList.contains('study-fs'));
+        });
+        document.addEventListener('keydown', e => {
+          if (ui.activeTab !== 'study') return;
+          if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+          if (e.key === 'Escape' && document.body.classList.contains('study-fs')) {
+            setStudyFullscreen(false);
+          } else if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+            setStudyFullscreen(!document.body.classList.contains('study-fs'));
+          }
+        });
         document.getElementById('btn-study-star').addEventListener('click', () => {
           const card = state.cards.find(c => c.id === ui.studyQueue[ui.studyIndex]);
           if (card) { card.starred = !card.starred; saveState(); renderAll(); }
@@ -5994,16 +6917,219 @@
           m.classList.add('hidden'); m.classList.remove('flex');
         });
         document.getElementById('tax-chap-subject').addEventListener('change', renderTaxonomyModal);
-        document.getElementById('tax-color-swatches').addEventListener('click', e => {
-          const btn = e.target.closest('[data-pick-color]');
-          if (!btn) return;
-          const color = btn.dataset.pickColor;
-          document.getElementById('tax-new-subject-color').value = color;
-          document.querySelectorAll('#tax-color-swatches [data-pick-color]').forEach(b => {
-            const c = b.dataset.pickColor;
-            const active = c === color;
-            b.className = `w-6 h-6 rounded-lg bg-${c}-500 transition ${active ? `ring-2 ring-offset-2 ring-${c}-500 dark:ring-offset-slate-900 scale-105` : 'opacity-70 hover:opacity-100'}`;
+        // GoodNotes-Style Unlimited Color Picker (Presets / Custom Spectrum / Recent)
+        let cpState = { tab: 'custom', selectedHex: '#6366F1', targetSubId: null };
+
+        function loadCustomPresets() {
+          try {
+            const arr = JSON.parse(localStorage.getItem(CUSTOM_PRESETS_KEY) || '[]');
+            return Array.isArray(arr) ? arr : [];
+          } catch (e) { return []; }
+        }
+        function saveCustomPresets(arr) {
+          try { localStorage.setItem(CUSTOM_PRESETS_KEY, JSON.stringify(arr)); } catch (e) {}
+        }
+        function loadRecentColors() {
+          try {
+            const arr = JSON.parse(localStorage.getItem(RECENT_COLORS_KEY) || '[]');
+            return Array.isArray(arr) ? arr : [];
+          } catch (e) { return []; }
+        }
+        function pushRecentColor(hex) {
+          const hx = normalizeHex(hex);
+          const next = [hx, ...loadRecentColors().filter(c => c !== hx)].slice(0, 18);
+          try { localStorage.setItem(RECENT_COLORS_KEY, JSON.stringify(next)); } catch (e) {}
+        }
+
+        function hslToHex(h, s, l) {
+          s /= 100; l /= 100;
+          const k = n => (n + h / 30) % 12;
+          const a = s * Math.min(l, 1 - l);
+          const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+          const toH = x => Math.round(255 * x).toString(16).padStart(2, '0');
+          return `#${toH(f(0))}${toH(f(8))}${toH(f(4))}`.toUpperCase();
+        }
+
+        function buildSpectrumGrid() {
+          const grid = document.getElementById('cp-spectrum-grid');
+          if (!grid || grid.dataset.built) return;
+          grid.dataset.built = '1';
+          const hues = [null, 0, 24, 46, 78, 128, 175, 202, 224, 255, 290, 330]; // Gray + 11 vivid spectrum columns
+          const lightSteps = [18, 28, 38, 48, 56, 65, 74, 83, 90, 96];
+          let html = '';
+          for (let r = 0; r < lightSteps.length; r++) {
+            for (let c = 0; c < hues.length; c++) {
+              const hx = hues[c] === null
+                ? hslToHex(0, 0, Math.round((r / (lightSteps.length - 1)) * 100))
+                : hslToHex(hues[c], 90, lightSteps[r]);
+              html += `<button type="button" data-cp-hex="${hx}" class="h-5 w-full transition-transform hover:scale-110 hover:z-10" style="background-color:${hx};" title="${hx}"></button>`;
+            }
+          }
+          grid.innerHTML = html;
+        }
+
+        function updateCpSelectionUI() {
+          const hx = normalizeHex(cpState.selectedHex);
+          cpState.selectedHex = hx;
+          const dot = document.getElementById('cp-preview-dot');
+          const inp = document.getElementById('cp-hex-input');
+          const wheel = document.getElementById('cp-native-wheel');
+          if (dot) dot.style.backgroundColor = hx;
+          if (inp && document.activeElement !== inp) inp.value = hx;
+          if (wheel) wheel.value = hx;
+
+          document.querySelectorAll('#cp-spectrum-grid [data-cp-hex]').forEach(btn => {
+            const match = btn.dataset.cpHex === hx;
+            btn.style.outline = match ? '2.5px solid #FFFFFF' : 'none';
+            btn.style.zIndex = match ? '20' : '';
+            btn.style.boxShadow = match ? '0 0 0 1px rgba(15,23,42,0.5)' : '';
           });
+        }
+
+        function renderCpPresetsAndRecent() {
+          const pGrid = document.getElementById('cp-preset-grid');
+          if (pGrid) {
+            const customs = loadCustomPresets();
+            const allPresets = [
+              ...DEFAULT_PRESET_HEXES.map(hx => ({ hx, custom: false })),
+              ...customs.map(hx => ({ hx, custom: true }))
+            ];
+            pGrid.innerHTML = allPresets.map(p => `
+              <div class="relative flex items-center justify-center">
+                <button type="button" data-cp-hex="${p.hx}" class="w-9 h-9 rounded-full border border-black/15 shadow-xs transition hover:scale-105 ${cpState.selectedHex === p.hx ? 'ring-2 ring-offset-2 ring-indigo-500 dark:ring-offset-slate-900' : ''}" style="background-color:${p.hx};" title="${p.hx}"></button>
+                ${p.custom ? `<button type="button" data-cp-del-preset="${p.hx}" class="absolute -top-1 -right-0.5 w-4 h-4 rounded-full bg-slate-700 text-white text-[10px] leading-none flex items-center justify-center hover:bg-rose-600" title="프리셋 삭제">×</button>` : ''}
+              </div>
+            `).join('');
+          }
+          const rGrid = document.getElementById('cp-recent-grid');
+          if (rGrid) {
+            const recents = loadRecentColors();
+            if (!recents.length) {
+              rGrid.innerHTML = '<div class="col-span-6 py-10 text-center text-xs text-slate-400">최근 사용한 색상이 아직 없습니다.</div>';
+            } else {
+              rGrid.innerHTML = recents.map(hx => `
+                <div class="flex items-center justify-center">
+                  <button type="button" data-cp-hex="${hx}" class="w-9 h-9 rounded-full border border-black/15 shadow-xs transition hover:scale-105 ${cpState.selectedHex === hx ? 'ring-2 ring-offset-2 ring-indigo-500 dark:ring-offset-slate-900' : ''}" style="background-color:${hx};" title="${hx}"></button>
+                </div>
+              `).join('');
+            }
+          }
+        }
+
+        function switchCpTab(tab) {
+          cpState.tab = tab;
+          document.querySelectorAll('.cp-tab').forEach(btn => {
+            const active = btn.dataset.cpTab === tab;
+            btn.className = active
+              ? 'cp-tab py-1.5 rounded-full font-extrabold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs transition'
+              : 'cp-tab py-1.5 rounded-full font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 transition';
+          });
+          document.getElementById('cp-panel-preset').classList.toggle('hidden', tab !== 'preset');
+          document.getElementById('cp-panel-custom').classList.toggle('hidden', tab !== 'custom');
+          document.getElementById('cp-panel-recent').classList.toggle('hidden', tab !== 'recent');
+          if (tab !== 'custom') renderCpPresetsAndRecent();
+        }
+
+        function openColorPickerModal(initialColor, targetSubId) {
+          buildSpectrumGrid();
+          cpState.targetSubId = targetSubId || null;
+          cpState.selectedHex = normalizeHex(initialColor || '#6366F1');
+          const titleEl = document.getElementById('cp-modal-title');
+          if (titleEl) {
+            const sub = targetSubId ? getSubject(targetSubId) : null;
+            titleEl.textContent = sub ? `"${sub.name}" 색상 변경` : '새 과목 색상 선택';
+          }
+          switchCpTab(cpState.tab || 'preset');
+          renderCpPresetsAndRecent();
+          updateCpSelectionUI();
+          const m = document.getElementById('modal-color-picker');
+          m.classList.remove('hidden'); m.classList.add('flex');
+          if (window.lucide) lucide.createIcons();
+        }
+
+        function closeColorPickerModal() {
+          const m = document.getElementById('modal-color-picker');
+          m.classList.add('hidden'); m.classList.remove('flex');
+        }
+
+        function applyColorPickerSelection() {
+          const hx = normalizeHex(cpState.selectedHex);
+          pushRecentColor(hx);
+          if (cpState.targetSubId) {
+            const sub = getSubject(cpState.targetSubId);
+            if (sub) {
+              sub.color = hx;
+              saveState();
+              const aff = state.cards.filter(c => !c.studyOnly && c.subjectId === sub.id);
+              if (aff.length) syncPersonalUpsert(aff);
+              renderTaxonomyModal();
+              renderAll();
+              showToast(`"${sub.name}" 색상이 변경되었습니다.`, 'success');
+            }
+          } else {
+            document.getElementById('tax-new-subject-color').value = hx;
+            const dot = document.getElementById('tax-new-color-dot');
+            if (dot) dot.style.backgroundColor = hx;
+          }
+          closeColorPickerModal();
+        }
+
+        document.getElementById('btn-open-new-sub-color')?.addEventListener('click', () => {
+          openColorPickerModal(document.getElementById('tax-new-subject-color').value, null);
+        });
+        document.getElementById('btn-cp-close')?.addEventListener('click', closeColorPickerModal);
+        document.getElementById('modal-color-picker')?.addEventListener('click', e => {
+          if (e.target.id === 'modal-color-picker') closeColorPickerModal();
+        });
+        document.querySelectorAll('.cp-tab').forEach(btn => {
+          btn.addEventListener('click', () => switchCpTab(btn.dataset.cpTab));
+        });
+        document.getElementById('modal-color-picker')?.addEventListener('click', e => {
+          const delP = e.target.closest('[data-cp-del-preset]');
+          if (delP) {
+            const hx = delP.dataset.cpDelPreset;
+            saveCustomPresets(loadCustomPresets().filter(c => c !== hx));
+            renderCpPresetsAndRecent();
+            showToast('커스텀 프리셋을 삭제했습니다.');
+            return;
+          }
+          const pick = e.target.closest('[data-cp-hex]');
+          if (pick) {
+            cpState.selectedHex = normalizeHex(pick.dataset.cpHex);
+            updateCpSelectionUI();
+            renderCpPresetsAndRecent();
+          }
+        });
+        document.getElementById('cp-hex-input')?.addEventListener('input', e => {
+          const raw = e.target.value.trim();
+          if (/^#?[0-9a-fA-F]{6}$/.test(raw)) {
+            cpState.selectedHex = normalizeHex(raw);
+            updateCpSelectionUI();
+          }
+        });
+        document.getElementById('cp-native-wheel')?.addEventListener('input', e => {
+          cpState.selectedHex = normalizeHex(e.target.value);
+          updateCpSelectionUI();
+        });
+        document.getElementById('btn-cp-add-preset')?.addEventListener('click', () => {
+          const hx = normalizeHex(cpState.selectedHex);
+          const cur = loadCustomPresets();
+          if (DEFAULT_PRESET_HEXES.includes(hx) || cur.includes(hx)) {
+            showToast('이미 프리셋에 저장된 색상입니다.');
+            return;
+          }
+          cur.push(hx);
+          saveCustomPresets(cur);
+          renderCpPresetsAndRecent();
+          showToast(`${hx} 색상을 프리셋에 추가했습니다!`, 'success');
+        });
+        document.getElementById('btn-cp-apply')?.addEventListener('click', applyColorPickerSelection);
+        document.getElementById('tax-current-list')?.addEventListener('click', e => {
+          const rc = e.target.closest('[data-recolor-sub]');
+          if (rc) {
+            const sub = getSubject(rc.dataset.recolorSub);
+            if (sub) openColorPickerModal(sub.color, sub.id);
+          }
         });
         document.getElementById('btn-tax-add-subject').addEventListener('click', () => {
           const name = document.getElementById('tax-new-subject-name').value.trim();
