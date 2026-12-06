@@ -127,31 +127,61 @@
     body.study-fs #sidebar-backdrop,
     body.study-fs footer { display: none !important; }
     body.study-fs main {
-      padding: max(env(safe-area-inset-top), 14px) 16px max(env(safe-area-inset-bottom), 14px) 16px !important;
+      padding: max(env(safe-area-inset-top), 18px) 18px max(env(safe-area-inset-bottom), 34px) 18px !important;
       display: flex !important;
       flex-direction: column !important;
+      justify-content: center !important;
     }
     body.study-fs #view-study {
-      max-width: 1120px !important;
+      max-width: 1040px !important;
       width: 100% !important;
       margin: 0 auto !important;
       flex: 1 !important;
       display: flex !important;
       flex-direction: column !important;
+      justify-content: center !important;
     }
     body.study-fs #study-session-header { display: none !important; }
     body.study-fs #study-stage {
       flex: 1 !important;
+      max-height: 82dvh !important;
+      margin: auto 0 !important;
       display: flex !important;
       flex-direction: column !important;
+      justify-content: center !important;
     }
     body.study-fs #study-card-inner {
       flex: 1 !important;
-      min-height: 0 !important;
+      min-height: 320px !important;
     }
-    body.study-fs #study-front-content,
+    body.study-fs #study-card-body {
+      justify-content: center !important;
+    }
+    body.study-fs #study-front-content {
+      font-size: 1.65rem !important;
+      line-height: 1.5 !important;
+      max-height: 34vh !important;
+    }
     body.study-fs #study-back-content {
-      max-height: 38vh !important;
+      font-size: 1.35rem !important;
+      line-height: 1.55 !important;
+      max-height: 34vh !important;
+    }
+    body.study-fs #study-rating-wrap {
+      margin-top: 10px !important;
+      gap: 12px !important;
+    }
+    body.study-fs #study-rating-wrap .rate-btn {
+      padding: 18px 12px !important;
+      border-radius: 18px !important;
+      border-width: 1.5px !important;
+    }
+    body.study-fs #study-rating-wrap .rate-btn span:first-child {
+      font-size: 1.05rem !important;
+    }
+    body.study-fs #study-rating-wrap .rate-btn span:last-child {
+      font-size: 0.8rem !important;
+      margin-top: 4px !important;
     }
   </style>
 </head>
@@ -894,7 +924,7 @@
       <div class="max-w-[1600px] mx-auto flex flex-row items-center justify-between gap-2 text-[9px] sm:text-[11px] text-slate-400 dark:text-slate-500 leading-none">
         <p class="truncate min-w-0">
           <span class="sm:hidden">모든 학습 자료의 저작권은 원 제작자에게 있습니다.</span>
-          <span class="hidden sm:inline">본 앱에 등록되는 모든 문제, 텍스트, 사진 등 학습 자료의 저작권은 원 제작자에게 있습니다.</span>
+          <span class="hidden sm:inline">본 앱에 등록되는 모든 문제, 텍스트, 사진 등 학습 자료의 저작권은 원 제작자에게 있습니다. <span class="opacity-60 ml-1">· v2026.1.1-r2</span></span>
         </p>
         <button id="btn-open-feedback" type="button" class="inline-flex items-center gap-1 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950 text-slate-500 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-bold transition shrink-0 whitespace-nowrap">
           <i data-lucide="message-circle-warning" class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5"></i>
@@ -2002,15 +2032,15 @@
 
       // ================= RENDERING =================
       function renderAll() {
-        applyTheme();
-        renderNav();
-        renderSidebar();
-        renderFilterSelects();
-        if (ui.activeTab === 'library') renderLibrary();
-        if (ui.activeTab === 'study') renderStudyView();
-        if (ui.activeTab === 'studygroup') renderStudyGroupView();
-        if (ui.activeTab === 'admin') renderAdminView();
-        if (window.lucide) lucide.createIcons();
+        try { applyTheme(); } catch (e) { console.error('applyTheme error:', e); }
+        try { renderNav(); } catch (e) { console.error('renderNav error:', e); }
+        try { renderSidebar(); } catch (e) { console.error('renderSidebar error:', e); }
+        try { renderFilterSelects(); } catch (e) { console.error('renderFilterSelects error:', e); }
+        try { if (ui.activeTab === 'library') renderLibrary(); } catch (e) { console.error('renderLibrary error:', e); }
+        try { if (ui.activeTab === 'study') renderStudyView(); } catch (e) { console.error('renderStudyView error:', e); }
+        try { if (ui.activeTab === 'studygroup') renderStudyGroupView(); } catch (e) { console.error('renderStudyGroupView error:', e); }
+        try { if (ui.activeTab === 'admin') renderAdminView(); } catch (e) { console.error('renderAdminView error:', e); }
+        try { if (window.lucide) lucide.createIcons(); } catch (e) {}
       }
 
       function renderNav() {
@@ -2070,12 +2100,12 @@
           const isSelSub = ui.filterSubject === sub.id && ui.filterProf === 'all';
           const dotAttrs = getDotAttrs(sub.color);
 
-          const profHtml = isExpSub ? sub.professors.map(prof => {
+          const profHtml = isExpSub ? (Array.isArray(sub.professors) ? sub.professors : []).map(prof => {
             const profCards = subCards.filter(c => c.profId === prof.id);
             const isExpProf = ui.expandedProfs.has(prof.id);
             const isSelProf = ui.filterSubject === sub.id && ui.filterProf === prof.id && ui.filterChapter === 'all';
 
-            const chapHtml = isExpProf ? prof.chapters.map(ch => {
+            const chapHtml = isExpProf ? (Array.isArray(prof.chapters) ? prof.chapters : []).map(ch => {
               const chCount = profCards.filter(c => c.chapterId === ch.id).length;
               const isSelCh = ui.filterChapter === ch.id;
               return `
@@ -6314,9 +6344,7 @@
           const m = document.getElementById('modal-sync');
           m.classList.add('hidden'); m.classList.remove('flex');
         });
-        document.getElementById('btn-gate-toggle-server')?.addEventListener('click', () => {
-          document.getElementById('gate-server-fields').classList.toggle('hidden');
-        });
+
         document.getElementById('btn-gate-tab-login')?.addEventListener('click', () => showGateTab('login'));
         document.getElementById('btn-gate-tab-signup')?.addEventListener('click', () => showGateTab('signup'));
         document.getElementById('btn-gate-login')?.addEventListener('click', handleGateLogin);
