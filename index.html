@@ -317,13 +317,9 @@
             <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
             <span id="sync-status-label" class="hidden xl:inline max-w-[110px] truncate">동기화</span>
           </button>
-          <button id="btn-open-apkg-top" type="button" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-indigo-200 dark:border-indigo-800 bg-indigo-50/80 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/70 transition">
-            <i data-lucide="package-open" class="w-3.5 h-3.5"></i>
-            <span class="hidden sm:inline">.apkg 불러오기</span>
-          </button>
-          <button id="btn-open-share-io" type="button" class="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-            <i data-lucide="share-2" class="w-3.5 h-3.5 text-indigo-500"></i>
-            <span>공유/가져오기</span>
+          <button id="btn-open-apkg-top" type="button" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-indigo-200 dark:border-indigo-800 bg-indigo-50/80 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/70 transition" title="가져오기 · 공유" aria-label="가져오기 · 공유">
+            <i data-lucide="arrow-up-down" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">가져오기 · 공유</span>
           </button>
           <button id="btn-new-card-top" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
             <i data-lucide="plus" class="w-4 h-4"></i>
@@ -367,7 +363,7 @@
       <aside id="hierarchy-sidebar" class="fixed lg:static inset-y-0 lg:inset-y-auto left-0 z-50 lg:z-10 w-[82vw] max-w-[300px] lg:w-72 shrink-0 h-full bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
         <div class="px-3.5 pt-3 pb-2.5 border-b border-slate-200 dark:border-slate-800 space-y-1">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">과목 · 교수 · 단원 분류</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">카테고리 · 폴더 · 덱 분류</span>
             <div class="flex items-center gap-2">
               <button id="btn-manage-taxonomy" type="button" class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
                 <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
@@ -392,7 +388,7 @@
             <span id="count-due" class="text-xs font-bold px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-600 dark:bg-rose-950 dark:text-rose-300">0</span>
           </button>
           <button type="button" data-quick-filter="starred" class="quick-filter-btn w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-sm font-medium transition">
-            <span class="flex items-center gap-2"><i data-lucide="star" class="w-4 h-4 text-amber-500"></i>시험 출제 예상</span>
+            <span class="flex items-center gap-2"><i data-lucide="star" class="w-4 h-4 text-amber-500"></i>핵심 암기</span>
             <span id="count-starred" class="text-xs font-semibold text-slate-400">0</span>
           </button>
           <button type="button" data-quick-filter="shared" class="quick-filter-btn w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-sm font-medium transition">
@@ -471,17 +467,17 @@
             <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 flex-1 min-w-0">
               <div class="relative w-full sm:flex-1 sm:min-w-[200px]">
                 <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                <input id="search-input" type="text" placeholder="키워드, 교수님, 단원, 태그 검색..." class="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input id="search-input" type="text" placeholder="키워드, 폴더, 덱, 태그 검색..." class="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
               <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2">
                 <select id="filter-subject" class="w-full sm:w-auto truncate rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
-                  <option value="all">모든 과목</option>
+                  <option value="all">모든 카테고리</option>
                 </select>
                 <select id="filter-prof" class="w-full sm:w-auto truncate rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
-                  <option value="all">모든 교수님</option>
+                  <option value="all">모든 폴더</option>
                 </select>
                 <select id="filter-chapter" class="w-full sm:w-auto sm:max-w-[175px] truncate rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
-                  <option value="all">모든 단원</option>
+                  <option value="all">모든 덱</option>
                 </select>
                 <select id="filter-status" class="w-full sm:w-auto truncate rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
                   <option value="all">모든 상태</option>
@@ -511,13 +507,13 @@
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button id="btn-bulk-move" type="button" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition flex items-center gap-1">
-                <i data-lucide="folder-input" class="w-3.5 h-3.5"></i> 과목·교수·단원 일괄 이동
+                <i data-lucide="folder-input" class="w-3.5 h-3.5"></i> 카테고리·폴더·덱 일괄 이동
               </button>
               <button id="btn-bulk-share" type="button" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition flex items-center gap-1">
                 <i data-lucide="users" class="w-3.5 h-3.5"></i> 스터디에 공유
               </button>
               <button id="btn-bulk-star" type="button" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition flex items-center gap-1">
-                <i data-lucide="star" class="w-3.5 h-3.5"></i> 시험 필수 표시
+                <i data-lucide="star" class="w-3.5 h-3.5"></i> 핵심 암기 표시
               </button>
               <button id="btn-bulk-delete" type="button" class="px-3 py-1 rounded-lg bg-rose-500 hover:bg-rose-600 text-xs font-semibold transition flex items-center gap-1">
                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> 삭제
@@ -541,7 +537,7 @@
               <select id="study-scope-select" class="flex-1 min-w-0 max-w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-bold text-slate-800 dark:text-slate-100">
                 <option value="due">현재 필터 중 미학습 · 남은 카드 (이어하기)</option>
                 <option value="filtered">현재 필터링된 카드 전체</option>
-                <option value="starred">시험 출제 예상(⭐) 집중 복습</option>
+                <option value="starred">핵심 암기(⭐) 집중 복습</option>
                 <option value="all">전체 카드 연습 모드</option>
               </select>
             </div>
@@ -650,7 +646,7 @@
               <i data-lucide="trophy" class="w-8 h-8"></i>
             </div>
             <h2 class="text-xl font-extrabold">선택한 범위의 학습을 모두 마쳤습니다!</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">오늘 복습할 카드를 모두 완료했거나, 다른 단원·스터디 공유 덱으로 추가 복습을 시작할 수 있어요.</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">오늘 복습할 카드를 모두 완료했거나, 다른 덱·스터디 공유 덱으로 추가 복습을 시작할 수 있어요.</p>
             <div class="flex flex-wrap justify-center gap-2 pt-2">
               <button id="btn-study-all-practice" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition">전체 카드 연습하기</button>
               <button id="btn-go-studygroup-from-done" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition">스터디 공유 카드 보러가기</button>
@@ -662,46 +658,50 @@
         <section id="view-studygroup" class="hidden space-y-5">
           <!-- Group Banner & Switcher -->
           <div class="bg-gradient-to-br from-indigo-600 via-indigo-600 to-violet-700 rounded-3xl p-5 sm:p-6 text-white shadow-md">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-              <div class="space-y-2">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20">스터디 공유 공간</span>
-                  <select id="group-switcher" class="rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-bold px-3 py-1.5 focus:outline-none">
+            <div class="space-y-3">
+              <!-- Top bar: [스터디 전환 + 삭제] on left, [새 스터디 + 코드로 참여] side-by-side on right -->
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/20 shrink-0">스터디 공유 공간</span>
+                  <select id="group-switcher" class="rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold px-2.5 py-1 focus:outline-none">
                     <!-- Rendered dynamically -->
                   </select>
+                  <button id="btn-delete-group" type="button" class="inline-flex items-center justify-center p-1.5 rounded-lg bg-rose-500/85 hover:bg-rose-600 border border-rose-300/30 text-white transition shrink-0" title="스터디 삭제" aria-label="스터디 삭제">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
                 </div>
-                <h2 id="group-title" class="text-xl sm:text-2xl font-extrabold"></h2>
-                <p id="group-desc" class="text-xs sm:text-sm text-indigo-100 max-w-2xl"></p>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button id="btn-create-group" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-white text-[11px] font-bold transition whitespace-nowrap">
+                    <i data-lucide="folder-plus" class="w-3 h-3"></i>
+                    <span>새 스터디</span>
+                  </button>
+                  <button id="btn-join-group" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-white text-[11px] font-bold transition whitespace-nowrap">
+                    <i data-lucide="log-in" class="w-3 h-3"></i>
+                    <span>코드로 참여</span>
+                  </button>
+                </div>
               </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <button id="btn-push-deck-to-group" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs sm:text-sm font-extrabold shadow-sm transition">
-                  <i data-lucide="upload" class="w-4 h-4"></i>
-                  <span>내 덱 이 스터디에 올리기</span>
-                </button>
-                <button id="btn-copy-invite" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 text-xs sm:text-sm font-bold shadow-sm transition">
-                  <i data-lucide="link" class="w-4 h-4"></i>
-                  <span>초대 링크·코드 복사</span>
-                </button>
-                <button id="btn-join-group" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-bold transition">
-                  <i data-lucide="log-in" class="w-4 h-4"></i>
-                  <span>코드로 참여</span>
-                </button>
-                <button id="btn-create-group" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-bold transition">
-                  <i data-lucide="folder-plus" class="w-4 h-4"></i>
-                  <span>새 스터디</span>
-                </button>
-                <button id="btn-open-share-io-2" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-bold transition">
-                  <i data-lucide="upload-cloud" class="w-4 h-4"></i>
-                  <span>덱 공유/가져오기</span>
-                </button>
-                <button id="btn-delete-group" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-500/80 hover:bg-rose-600 border border-rose-300/30 text-white text-xs sm:text-sm font-bold transition" title="현재 스터디 제거">
-                  <i data-lucide="trash-2" class="w-4 h-4"></i>
-                  <span>스터디 제거</span>
-                </button>
-                <button id="btn-open-group-history" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-bold transition" title="스터디 수정 내역 보기">
-                  <i data-lucide="history" class="w-4 h-4"></i>
-                  <span>수정 내역</span>
-                </button>
+
+              <!-- Title + Primary actions -->
+              <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
+                <div class="space-y-1 min-w-0">
+                  <h2 id="group-title" class="text-lg sm:text-xl font-extrabold leading-tight"></h2>
+                  <p id="group-desc" class="text-[11px] sm:text-xs text-indigo-100/90 max-w-2xl"></p>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <button id="btn-push-deck-to-group" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-[11px] sm:text-xs font-extrabold shadow-xs transition whitespace-nowrap">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                    <span>내 덱 이 스터디에 올리기</span>
+                  </button>
+                  <button id="btn-copy-invite" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white text-indigo-700 hover:bg-indigo-50 text-[11px] sm:text-xs font-bold shadow-xs transition whitespace-nowrap">
+                    <i data-lucide="link" class="w-3.5 h-3.5"></i>
+                    <span>초대 링크·코드 복사</span>
+                  </button>
+                  <button id="btn-open-group-history" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-white text-[11px] sm:text-xs font-bold transition whitespace-nowrap" title="스터디 수정 내역 보기">
+                    <i data-lucide="history" class="w-3.5 h-3.5"></i>
+                    <span>수정 내역</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -725,7 +725,7 @@
                   <i data-lucide="sparkles" class="w-4 h-4 text-indigo-500"></i> 협업 안내
                 </h3>
                 <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                  스터디원이 공유한 카드를 바로 학습하거나 <strong>내 덱으로 복사(포크)</strong>해 나만의 복습 주기로 관리할 수 있습니다. 오타나 교수님 추가 설명은 <strong>수정 제안</strong>으로 바로 반영해 보세요.
+                  스터디원이 공유한 카드를 바로 학습하거나 <strong>내 덱으로 복사(포크)</strong>해 나만의 복습 주기로 관리할 수 있습니다. 오타나 추가 설명은 <strong>수정 제안</strong>으로 바로 반영해 보세요.
                 </p>
               </div>
             </div>
@@ -738,10 +738,10 @@
                     <option value="latest">최신 업로드순</option>
                     <option value="unowned">미보유 덱 먼저</option>
                     <option value="count">카드 많은순</option>
-                    <option value="name">과목·단원명순</option>
+                    <option value="name">카테고리·덱명순</option>
                   </select>
                   <select id="shared-filter-chapter" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-1.5 text-xs font-semibold">
-                    <option value="all">모든 공유 단원</option>
+                    <option value="all">모든 공유 덱</option>
                   </select>
                   <select id="shared-filter-author" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-1.5 text-xs font-semibold">
                     <option value="all">모든 작성자</option>
@@ -887,7 +887,7 @@
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <h2 class="text-sm font-extrabold flex items-center gap-1.5">
-                <i data-lucide="layers" class="w-4 h-4 text-emerald-500"></i> 생성된 전체 덱 현황 (방 · 과목 · 교수 · 단원별)
+                <i data-lucide="layers" class="w-4 h-4 text-emerald-500"></i> 생성된 전체 덱 현황 (방 · 카테고리 · 폴더 · 덱별)
                 <span id="admin-decks-count-badge" class="ml-1 px-2 py-0.5 rounded-full text-[11px] bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold">0개</span>
               </h2>
               <div class="flex flex-wrap items-center gap-2">
@@ -896,7 +896,7 @@
                   <option value="shared">스터디 공유 덱만</option>
                   <option value="personal">개인 클라우드 덱만</option>
                 </select>
-                <input id="admin-deck-search" type="text" placeholder="방 코드, 과목, 교수, 작성자 검색..." class="w-full sm:w-56 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-1.5 text-xs" />
+                <input id="admin-deck-search" type="text" placeholder="방 코드, 카테고리, 폴더, 작성자 검색..." class="w-full sm:w-56 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-1.5 text-xs" />
               </div>
             </div>
             <div id="admin-decks-list" class="space-y-2.5"></div>
@@ -912,9 +912,9 @@
             </div>
             <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
               <input id="admin-notice-title" type="text" placeholder="알림 제목 (예: v1.6 패치노트 — 학습 전체화면 & 무제한 색상 추가)" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-              <textarea id="admin-notice-body" rows="3" placeholder="학생들에게 띄울 패치노트나 공지 내용을 입력하세요. (로그인 시 자동으로 팝업이 뜹니다)" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+              <textarea id="admin-notice-body" rows="3" placeholder="사용자들에게 띄울 패치노트나 공지 내용을 입력하세요. (로그인 시 자동으로 팝업이 뜹니다)" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] text-slate-400">발행하면 모든 학생의 첫 화면에 자동 팝업으로 표시됩니다.</span>
+                <span class="text-[11px] text-slate-400">발행하면 모든 사용자의 첫 화면에 자동 팝업으로 표시됩니다.</span>
                 <button id="btn-admin-publish-notice" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition shrink-0">알림 발행하기</button>
               </div>
             </div>
@@ -939,8 +939,8 @@
     <footer class="shrink-0 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 sm:px-4 py-1 sm:py-1.5" style="padding-bottom: max(env(safe-area-inset-bottom), 4px);">
       <div class="max-w-[1600px] mx-auto flex flex-row items-center justify-between gap-2 text-[9px] sm:text-[11px] text-slate-400 dark:text-slate-500 leading-none">
         <p class="truncate min-w-0">
-          <span class="sm:hidden">모든 학습 자료의 저작권은 원 제작자에게 있습니다. · v2026.1.1-r5</span>
-          <span class="hidden sm:inline">본 앱에 등록되는 모든 문제, 텍스트, 사진 등 학습 자료의 저작권은 원 제작자에게 있습니다. <span class="opacity-60 ml-1">· v2026.1.1-r5</span></span>
+          <span class="sm:hidden">모든 학습 자료의 저작권은 원 제작자에게 있습니다. · v2026.1.5</span>
+          <span class="hidden sm:inline">본 앱에 등록되는 모든 문제, 텍스트, 사진 등 학습 자료의 저작권은 원 제작자에게 있습니다. <span class="opacity-60 ml-1">· v2026.1.5</span></span>
         </p>
         <button id="btn-open-feedback" type="button" class="inline-flex items-center gap-1 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950 text-slate-500 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-bold transition shrink-0 whitespace-nowrap">
           <i data-lucide="message-circle-warning" class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5"></i>
@@ -969,15 +969,15 @@
         <div class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div>
-              <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">과목 (Subject)</label>
+              <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">카테고리 (Category)</label>
               <select id="ed-subject" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-2 text-xs font-semibold"></select>
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">교수님 (Professor)</label>
+              <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">폴더 (Folder)</label>
               <select id="ed-prof" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-2 text-xs font-semibold"></select>
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">단원 (Chapter)</label>
+              <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">덱 (Deck)</label>
               <select id="ed-chapter" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-2 text-xs font-semibold"></select>
             </div>
           </div>
@@ -1006,7 +1006,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">태그 (쉼표로 구분)</label>
-              <input id="ed-tags" type="text" placeholder="예: 중간고사, 서술형, 족보" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs" />
+              <input id="ed-tags" type="text" placeholder="예: 핵심, 빈출, 헷갈림" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">스터디 공유 설정</label>
@@ -1018,7 +1018,7 @@
 
           <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
             <input id="ed-starred" type="checkbox" class="rounded border-slate-300 text-amber-500 focus:ring-amber-500" />
-            <span>⭐ 시험 출제 예상 카드로 표시</span>
+            <span>⭐ 핵심 암기 카드로 표시</span>
           </label>
         </div>
 
@@ -1035,7 +1035,7 @@
             <div id="preview-badges" class="flex flex-wrap gap-1.5 text-[11px]"></div>
             <div id="preview-body" class="my-auto py-4 text-base font-semibold leading-relaxed text-slate-800 dark:text-slate-100"></div>
           </div>
-          <p class="text-[11px] text-slate-400">팁: 앞면에서 텍스트를 드래그한 뒤 <strong>{{ }} 빈칸 뚫기</strong>를 누르면 Anki Cloze처럼 자동 변환됩니다.</p>
+          <p class="text-[11px] text-slate-400">팁: 앞면에서 텍스트를 드래그한 뒤 <strong>{{ }} 빈칸 뚫기</strong>를 누르면 빈칸(Cloze) 문제로 자동 변환됩니다.</p>
         </div>
       </div>
 
@@ -1054,7 +1054,7 @@
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-3xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-fade-up">
       <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <h2 class="text-base font-extrabold flex items-center gap-2">
-          <i data-lucide="folder-tree" class="w-4 h-4 text-indigo-500"></i> 과목 · 교수 · 단원 분류 설정
+          <i data-lucide="folder-tree" class="w-4 h-4 text-indigo-500"></i> 카테고리 · 폴더 · 덱 분류 설정
         </h2>
         <button id="btn-close-taxonomy" type="button" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -1063,36 +1063,36 @@
       <div class="flex-1 overflow-y-auto custom-scroll p-5 space-y-5">
         <!-- Add Subject -->
         <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">1. 새 과목 추가</h3>
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">1. 새 카테고리 추가</h3>
           <div class="flex flex-wrap gap-2">
-            <input id="tax-new-subject-name" type="text" placeholder="과목명 (예: 유기화학, 운영체제)" class="flex-1 min-w-[180px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm" />
+            <input id="tax-new-subject-name" type="text" placeholder="카테고리명 (예: 영어 회화, 자격증, 전공 공부)" class="flex-1 min-w-[180px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm" />
             <input id="tax-new-subject-color" type="hidden" value="#6366F1" />
             <button id="btn-open-new-sub-color" type="button" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold transition" title="과목 색상 선택">
               <span id="tax-new-color-dot" class="w-5 h-5 rounded-full border border-black/10 shadow-xs" style="background-color:#6366F1;"></span>
               <span class="text-slate-700 dark:text-slate-200">색상 선택</span>
             </button>
-            <button id="btn-tax-add-subject" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">과목 추가</button>
+            <button id="btn-tax-add-subject" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">카테고리 추가</button>
           </div>
         </div>
 
         <!-- Add Professor -->
         <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">2. 과목에 교수님 추가</h3>
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">2. 카테고리에 폴더 추가</h3>
           <div class="flex flex-wrap gap-2">
             <select id="tax-prof-subject" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-semibold"></select>
-            <input id="tax-new-prof-name" type="text" placeholder="교수님 성함 (예: 최지훈 교수)" class="flex-1 min-w-[160px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm" />
-            <button id="btn-tax-add-prof" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">교수 추가</button>
+            <input id="tax-new-prof-name" type="text" placeholder="폴더명 (예: 핵심 문법, 1회독, 기본서)" class="flex-1 min-w-[160px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm" />
+            <button id="btn-tax-add-prof" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">폴더 추가</button>
           </div>
         </div>
 
         <!-- Add Chapter -->
         <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">3. 단원(Chapter) 추가</h3>
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">3. 덱(Deck) 추가</h3>
           <div class="flex flex-wrap gap-2">
             <select id="tax-chap-subject" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-semibold"></select>
             <select id="tax-chap-prof" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-semibold"></select>
-            <input id="tax-new-chap-name" type="text" placeholder="단원명 (예: 4장. 호흡기계 생리)" class="flex-1 min-w-[160px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm" />
-            <button id="btn-tax-add-chap" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">단원 추가</button>
+            <input id="tax-new-chap-name" type="text" placeholder="덱 이름 (예: Day 01, 1장 핵심 요약)" class="flex-1 min-w-[160px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm" />
+            <button id="btn-tax-add-chap" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">덱 추가</button>
           </div>
         </div>
 
@@ -1111,15 +1111,15 @@
       <h3 class="text-base font-extrabold">선택한 카드 일괄 이동</h3>
       <div class="space-y-3">
         <div>
-          <label class="block text-xs font-bold text-slate-500 mb-1">이동할 과목</label>
+          <label class="block text-xs font-bold text-slate-500 mb-1">이동할 카테고리</label>
           <select id="bm-subject" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm"></select>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-500 mb-1">이동할 교수님</label>
+          <label class="block text-xs font-bold text-slate-500 mb-1">이동할 폴더</label>
           <select id="bm-prof" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm"></select>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-500 mb-1">이동할 단원</label>
+          <label class="block text-xs font-bold text-slate-500 mb-1">이동할 덱</label>
           <select id="bm-chapter" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm"></select>
         </div>
       </div>
@@ -1161,7 +1161,7 @@
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto custom-scroll p-5 space-y-4 shadow-2xl animate-fade-up">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold flex items-center gap-2">
-          <i data-lucide="package-open" class="w-4 h-4 text-indigo-500"></i> Anki (.apkg) 불러오기 & 스터디 덱 공유
+          <i data-lucide="arrow-up-down" class="w-4 h-4 text-indigo-500"></i> .apkg 파일 불러오기 & 덱 공유
         </h3>
         <button id="btn-close-share-io" type="button" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -1173,7 +1173,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span class="text-xs font-extrabold text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
-              <i data-lucide="upload-cloud" class="w-4 h-4"></i> Anki 덱 파일(.apkg) 바로 불러오기
+              <i data-lucide="upload-cloud" class="w-4 h-4"></i> .apkg 파일 바로 불러오기
             </span>
             <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">브라우저에서 직접 SQLite DB와 이미지를 해석해 MemoCraft 카드로 변환합니다 (서버 전송 없음).</p>
           </div>
@@ -1293,7 +1293,7 @@
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-500 mb-1">스터디 설명</label>
-          <input id="ng-desc" type="text" placeholder="예: 매주 단원별 10장씩 공유하고 족보 정리" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm" />
+          <input id="ng-desc" type="text" placeholder="예: 매주 덱별로 10장씩 공유하고 핵심 정리" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm" />
         </div>
       </div>
       <div class="flex justify-end gap-2">
@@ -1355,15 +1355,15 @@
       <p id="pd-target-desc" class="text-xs text-slate-500 dark:text-slate-400"></p>
       <div class="space-y-2.5">
         <div>
-          <label class="block text-xs font-bold text-slate-500 mb-1">공유할 과목 선택</label>
+          <label class="block text-xs font-bold text-slate-500 mb-1">공유할 카테고리 선택</label>
           <select id="pd-subject" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs font-semibold"></select>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-500 mb-1">공유할 교수님 선택</label>
+          <label class="block text-xs font-bold text-slate-500 mb-1">공유할 폴더 선택</label>
           <select id="pd-prof" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs font-semibold"></select>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-500 mb-1">공유할 단원 선택</label>
+          <label class="block text-xs font-bold text-slate-500 mb-1">공유할 덱 선택</label>
           <select id="pd-chapter" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs font-semibold"></select>
         </div>
         <div id="pd-count-preview" class="p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-xs font-bold text-indigo-700 dark:text-indigo-300 text-center"></div>
@@ -1419,11 +1419,11 @@
       <div id="tax-action-move-wrap" class="hidden space-y-3">
         <p id="tax-action-move-desc" class="text-xs text-slate-500"></p>
         <div>
-          <label class="block text-xs font-bold text-slate-500 mb-1">이동할 과목</label>
+          <label class="block text-xs font-bold text-slate-500 mb-1">이동할 카테고리</label>
           <select id="tax-move-subject" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm"></select>
         </div>
         <div id="tax-move-prof-wrap" class="hidden">
-          <label class="block text-xs font-bold text-slate-500 mb-1">이동할 교수님</label>
+          <label class="block text-xs font-bold text-slate-500 mb-1">이동할 폴더</label>
           <select id="tax-move-prof" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm"></select>
         </div>
       </div>
@@ -1592,7 +1592,7 @@
   <div id="modal-color-picker" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-slate-950/55 backdrop-blur-xs">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-sm p-5 space-y-4 shadow-2xl animate-fade-up">
       <div class="flex items-center justify-between">
-        <h3 id="cp-modal-title" class="text-base font-extrabold text-slate-900 dark:text-white">과목 색상</h3>
+        <h3 id="cp-modal-title" class="text-base font-extrabold text-slate-900 dark:text-white">카테고리 색상</h3>
         <button id="btn-cp-close" type="button" class="p-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-700 dark:hover:text-slate-200">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
@@ -2108,8 +2108,8 @@
         if (!state.taxonomy.length) {
           tree.innerHTML = `
             <div class="p-4 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 text-center space-y-2.5 my-2">
-              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">등록된 과목·덱이 없습니다.<br>새 과목을 만들거나 .apkg 파일을 올려보세요.</p>
-              <button type="button" id="btn-empty-add-sub" class="w-full py-1.5 px-3 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 transition">+ 첫 과목 추가</button>
+              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">등록된 카테고리가 없습니다.<br>새 카테고리를 만들거나 .apkg 파일을 올려보세요.</p>
+              <button type="button" id="btn-empty-add-sub" class="w-full py-1.5 px-3 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 transition">+ 첫 카테고리 추가</button>
             </div>
           `;
           return;
@@ -2150,7 +2150,7 @@
                     <i data-lucide="${isExpProf ? 'chevron-down' : 'chevron-right'}" class="w-3.5 h-3.5"></i>
                   </button>
                   <button type="button" data-tree-prof="${sub.id}|${prof.id}" class="flex-1 min-w-0 flex items-center justify-between py-1.5 text-xs font-semibold ${isSelProf ? 'text-indigo-700 dark:text-indigo-300' : 'text-slate-700 dark:text-slate-300'}">
-                    <span class="truncate flex items-center gap-1.5"><i data-lucide="user-round" class="w-3 h-3 text-slate-400 shrink-0"></i><span class="truncate">${escapeHtml(prof.name)}</span></span>
+                    <span class="truncate flex items-center gap-1.5"><i data-lucide="folder" class="w-3 h-3 text-slate-400 shrink-0"></i><span class="truncate">${escapeHtml(prof.name)}</span></span>
                     <span class="text-[11px] text-slate-400 ml-2 shrink-0">${profCards.length}</span>
                   </button>
                 </div>
@@ -2187,14 +2187,14 @@
         const profSel = document.getElementById('filter-prof');
         const chapSel = document.getElementById('filter-chapter');
 
-        subSel.innerHTML = `<option value="all">모든 과목</option>` +
+        subSel.innerHTML = `<option value="all">모든 카테고리</option>` +
           state.taxonomy.map(s => `<option value="${s.id}" ${ui.filterSubject === s.id ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('');
 
         const profs = ui.filterSubject === 'all'
           ? state.taxonomy.flatMap(s => s.professors.map(p => ({ ...p, subName: s.name })))
           : (getSubject(ui.filterSubject)?.professors || []);
 
-        profSel.innerHTML = `<option value="all">모든 교수님</option>` +
+        profSel.innerHTML = `<option value="all">모든 폴더</option>` +
           profs.map(p => `<option value="${p.id}" ${ui.filterProf === p.id ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('');
 
         let chaps = [];
@@ -2206,7 +2206,7 @@
           chaps = state.taxonomy.flatMap(s => s.professors.flatMap(p => p.chapters));
         }
 
-        chapSel.innerHTML = `<option value="all">모든 단원</option>` +
+        chapSel.innerHTML = `<option value="all">모든 덱</option>` +
           chaps.map(c => `<option value="${c.id}" ${ui.filterChapter === c.id ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
 
         document.getElementById('filter-status').value = ui.filterStatus;
@@ -2244,7 +2244,7 @@
         const crumbs = [];
         let title = '전체 플래시카드';
         if (ui.quickFilter === 'due') title = '오늘 복습 필요 카드';
-        if (ui.quickFilter === 'starred') title = '⭐ 시험 출제 예상 카드';
+        if (ui.quickFilter === 'starred') title = '⭐ 핵심 암기 카드';
         if (ui.quickFilter === 'shared') title = '스터디 공유 카드';
 
         if (ui.filterSubject !== 'all') {
@@ -2289,7 +2289,7 @@
                 <i data-lucide="search-x" class="w-6 h-6"></i>
               </div>
               <p class="font-bold text-slate-700 dark:text-slate-200">조건에 맞는 카드가 없습니다.</p>
-              <p class="text-xs text-slate-500">필터를 초기화하거나 이 단원에 새 카드를 추가해 보세요.</p>
+              <p class="text-xs text-slate-500">필터를 초기화하거나 이 덱에 새 카드를 추가해 보세요.</p>
             </div>
           `;
           return;
@@ -2346,15 +2346,15 @@
                     <span ${colorBadgeAttrs}>${escapeHtml(sub?.name || '미분류')}</span>
                     ${statusPill}
                   </div>
-                  <button type="button" data-star-card="${card.id}" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 ${card.starred ? 'text-amber-500' : 'text-slate-300 dark:text-slate-600'}" title="시험 출제 예상">
+                  <button type="button" data-star-card="${card.id}" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 ${card.starred ? 'text-amber-500' : 'text-slate-300 dark:text-slate-600'}" title="핵심 암기">
                     <i data-lucide="star" class="w-4 h-4 ${card.starred ? 'fill-amber-400' : ''}"></i>
                   </button>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
-                  <span class="font-semibold text-slate-700 dark:text-slate-300">${escapeHtml(prof?.name || '교수 미지정')}</span>
+                  <span class="font-semibold text-slate-700 dark:text-slate-300">${escapeHtml(prof?.name || '폴더 미지정')}</span>
                   <span>/</span>
-                  <span class="truncate">${escapeHtml(chap?.name || '단원 미지정')}</span>
+                  <span class="truncate">${escapeHtml(chap?.name || '덱 미지정')}</span>
                 </div>
 
                 <div class="rich-content text-sm font-bold leading-relaxed text-slate-900 dark:text-white max-h-28 overflow-hidden">
@@ -2719,11 +2719,13 @@
           delBtn.classList.remove('hidden');
           const owner = isGroupOwner(group);
           delBtn.innerHTML = owner
-            ? '<i data-lucide="trash-2" class="w-4 h-4"></i><span>스터디 삭제</span>'
-            : '<i data-lucide="log-out" class="w-4 h-4"></i><span>방 나가기</span>';
+            ? '<i data-lucide="trash-2" class="w-3.5 h-3.5"></i>'
+            : '<i data-lucide="log-out" class="w-3.5 h-3.5"></i>';
+          delBtn.title = owner ? '스터디 삭제' : '방 나가기';
+          delBtn.setAttribute('aria-label', owner ? '스터디 삭제' : '방 나가기');
           delBtn.className = owner
-            ? 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-500/80 hover:bg-rose-600 border border-rose-300/30 text-white text-xs sm:text-sm font-bold transition'
-            : 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-bold transition';
+            ? 'inline-flex items-center justify-center p-1.5 rounded-lg bg-rose-500/85 hover:bg-rose-600 border border-rose-300/30 text-white transition shrink-0'
+            : 'inline-flex items-center justify-center p-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-white transition shrink-0';
         }
         ui.activeGroupId = group.id;
 
@@ -2758,10 +2760,10 @@
         const authors = [...new Set(groupCards.map(c => c.author))];
 
         const chapSel = document.getElementById('shared-filter-chapter');
-        chapSel.innerHTML = `<option value="all">모든 공유 단원 (${groupCards.length})</option>` + chapIds.map(key => {
+        chapSel.innerHTML = `<option value="all">모든 공유 덱 (${groupCards.length})</option>` + chapIds.map(key => {
           const [sId, pId, cId] = key.split('|');
           const ch = getChapter(sId, pId, cId);
-          return `<option value="${cId}" ${ui.sharedFilterChapter === cId ? 'selected' : ''}>${escapeHtml(ch?.name || '단원')}</option>`;
+          return `<option value="${cId}" ${ui.sharedFilterChapter === cId ? 'selected' : ''}>${escapeHtml(ch?.name || '덱')}</option>`;
         }).join('');
 
         const authorSel = document.getElementById('shared-filter-author');
@@ -2992,7 +2994,7 @@
         document.getElementById('btn-editor-delete').classList.toggle('hidden', !card);
 
         if (!state.taxonomy.length) {
-          ensureTaxonomyPath('기본 과목', '담당 교수', '1장');
+          ensureTaxonomyPath('기본 카테고리', '기본 폴더', '기본 덱');
           saveState();
         }
         const defaultSub = card?.subjectId || (ui.filterSubject !== 'all' ? ui.filterSubject : state.taxonomy[0]?.id);
@@ -3184,7 +3186,7 @@
                       <span>👤 ${escapeHtml(p.name)}</span>
                       <div class="flex items-center gap-2 text-[11px]">
                         <button type="button" data-rename-prof="${s.id}|${p.id}" class="text-indigo-600 dark:text-indigo-400 hover:underline">이름 변경</button>
-                        <button type="button" data-move-prof="${s.id}|${p.id}" class="text-emerald-600 dark:text-emerald-400 hover:underline">과목 이동</button>
+                        <button type="button" data-move-prof="${s.id}|${p.id}" class="text-emerald-600 dark:text-emerald-400 hover:underline">카테고리 이동</button>
                       </div>
                     </div>
                     <div class="flex flex-wrap gap-1.5 pl-4">
@@ -3192,7 +3194,7 @@
                         <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px]">
                           <span>${escapeHtml(ch.name)}</span>
                           <button type="button" data-rename-chap="${s.id}|${p.id}|${ch.id}" class="text-slate-400 hover:text-indigo-600" title="이름 변경">✎</button>
-                          <button type="button" data-move-chap="${s.id}|${p.id}|${ch.id}" class="text-slate-400 hover:text-emerald-600" title="교수/과목 이동">⇄</button>
+                          <button type="button" data-move-chap="${s.id}|${p.id}|${ch.id}" class="text-slate-400 hover:text-emerald-600" title="카테고리/폴더 이동">⇄</button>
                         </span>
                       `).join('')}
                     </div>
@@ -3278,7 +3280,7 @@
           apkgShareSel.innerHTML = `<option value="">스터디에 추가 안 함</option>` +
             state.groups.map(g => `<option value="${g.id}">스터디에 추가: ${escapeHtml(g.name)} (${g.inviteCode})</option>`).join('');
         }
-        document.getElementById('apkg-status-text').textContent = '빈칸(Cloze), 태그, 이미지 및 최신 Anki(.anki21b) 포함 모든 .apkg 지원';
+        document.getElementById('apkg-status-text').textContent = '빈칸(Cloze), 태그, 이미지 포함 모든 .apkg 파일 지원';
         document.getElementById('export-code-box').value = '';
         document.getElementById('import-code-box').value = '';
         const modal = document.getElementById('modal-share-io');
@@ -3393,7 +3395,7 @@
             let decoded = cleanSrc;
             try { decoded = decodeURIComponent(cleanSrc); } catch (e) {}
             const uri = mediaDataMap[cleanSrc] || mediaDataMap[decoded];
-            return uri ? `<img src="${uri}" alt="Anki 이미지" />` : '';
+            return uri ? `<img src="${uri}" alt="첨부 이미지" />` : '';
           });
           return '__HTML__' + out.trim();
         }
@@ -3527,7 +3529,7 @@
           const zstdEntry = zip.file('collection.anki21b');
           const dbEntry = (zstdEntry && window.fzstd) ? zstdEntry : (zip.file('collection.anki21') || zip.file('collection.anki2') || zstdEntry);
           if (!dbEntry) {
-            throw new Error('유효한 Anki 데이터베이스(collection.anki2 / anki21 / anki21b)가 없습니다.');
+            throw new Error('유효한 .apkg 데이터베이스 파일이 아닙니다.');
           }
 
           const SQL = await getSqlEngine();
@@ -3542,7 +3544,7 @@
             const dRes = db.exec('SELECT id, name FROM decks');
             if (dRes.length) {
               dRes[0].values.forEach(([id, name]) => {
-                deckMap[String(id)] = String(name || 'Anki 덱').replace(/\x1f/g, '::');
+                deckMap[String(id)] = String(name || '가져온 덱').replace(/\x1f/g, '::');
               });
             }
           } catch (e) { /* legacy schema */ }
@@ -3568,7 +3570,7 @@
               if (colRes.length && colRes[0].values.length) {
                 if (!Object.keys(deckMap).length) {
                   const decksObj = JSON.parse(colRes[0].values[0][0] || '{}');
-                  Object.values(decksObj).forEach(d => { deckMap[String(d.id)] = d.name || 'Anki 덱'; });
+                  Object.values(decksObj).forEach(d => { deckMap[String(d.id)] = d.name || '가져온 덱'; });
                 }
                 if (!Object.keys(modelMap).length) {
                   const modelsObj = JSON.parse(colRes[0].values[0][1] || '{}');
@@ -3611,8 +3613,8 @@
 
           // Detect Anki 2.1.50+ zstd stub card ("Please update to the latest Anki version")
           if (parsedNotes.length === 1 && /Please update to the latest Anki version/i.test(parsedNotes[0].fields.join(' ')) && zip.file('collection.anki21b')) {
-            statusEl.textContent = '최신 Anki 압축(.anki21b) 파일입니다. Anki에서 구버전 호환(Legacy)으로 다시 내보내 주세요.';
-            showToast('Anki 내보내기 창에서 "구버전 Anki 지원(Support older Anki versions)"을 체크해 내보내 주세요.', 'error');
+            statusEl.textContent = '압축 호환이 필요한 .apkg 파일입니다. 내보내기 시 구버전 호환(Legacy) 옵션을 켜고 다시 저장해 주세요.';
+            showToast('.apkg 내보내기 시 구버전 호환 옵션을 체크한 뒤 다시 불러와 주세요.', 'error');
             return;
           }
 
@@ -3761,14 +3763,14 @@
           if (parts.length >= 3) {
             target = ensureTaxonomyPath(parts[0], parts[1], parts.slice(2).join(' - '));
           } else if (parts.length === 2) {
-            target = ensureTaxonomyPath(parts[0], 'Anki 불러오기', parts[1]);
+            target = ensureTaxonomyPath(parts[0], '.apkg 불러오기', parts[1]);
           } else {
             const label = (parts[0] && parts[0] !== 'Default') ? parts[0] : pendingApkg.baseFileName;
-            target = ensureTaxonomyPath(label, 'Anki 불러오기', '1장. 가져온 카드');
+            target = ensureTaxonomyPath(label, '.apkg 불러오기', '가져온 덱');
           }
 
           if (!firstImportedSub) firstImportedSub = target.subjectId;
-          const tags = n.tags ? n.tags.split(/\s+/).filter(Boolean) : ['Anki가져오기'];
+          const tags = n.tags ? n.tags.split(/\s+/).filter(Boolean) : ['apkg가져오기'];
 
           const newCardObj = {
             id: uid('c'),
@@ -3827,7 +3829,7 @@
         } else if (!saveMine && chosenShareGrp) {
           showToast(`${importedCount}장을 선택한 스터디에 올렸습니다!`, 'success');
         } else {
-          showToast(`Anki(.apkg)에서 ${importedCount}장의 카드를 깔끔하게 불러왔습니다!`, 'success');
+          showToast(`.apkg 파일에서 ${importedCount}장의 카드를 불러왔습니다!`, 'success');
         }
       }
 
@@ -3902,22 +3904,22 @@
           }
           showToast(`"${val}"(으)로 이름이 변경되었습니다.`, 'success');
         } else if (cfg.mode === 'add-prof') {
-          if (!val) { showToast('교수님 성함을 입력해 주세요.', 'error'); return; }
+          if (!val) { showToast('폴더명을 입력해 주세요.', 'error'); return; }
           const sub = getSubject(cfg.subId);
           if (sub) {
-            const np = { id: uid('prof'), name: val, chapters: [{ id: uid('ch'), name: '1장. 첫 단원' }] };
+            const np = { id: uid('prof'), name: val, chapters: [{ id: uid('ch'), name: '기본 덱' }] };
             sub.professors.push(np);
             ui.expandedSubjects.add(sub.id);
             ui.expandedProfs.add(np.id);
-            showToast(`"${val}" 교수님이 추가되었습니다.`, 'success');
+            showToast(`"${val}" 폴더가 추가되었습니다.`, 'success');
           }
         } else if (cfg.mode === 'add-chap') {
-          if (!val) { showToast('단원명을 입력해 주세요.', 'error'); return; }
+          if (!val) { showToast('덱 이름을 입력해 주세요.', 'error'); return; }
           const prof = getProf(cfg.subId, cfg.profId);
           if (prof) {
             prof.chapters.push({ id: uid('ch'), name: val });
             ui.expandedProfs.add(prof.id);
-            showToast(`"${val}" 단원이 추가되었습니다.`, 'success');
+            showToast(`"${val}" 덱이 추가되었습니다.`, 'success');
           }
         } else if (cfg.mode === 'move-prof') {
           const targetSubId = document.getElementById('tax-move-subject').value;
@@ -3935,7 +3937,7 @@
               });
               ui.expandedSubjects.add(targetSubId);
               if (ui.filterProf === cfg.profId) ui.filterSubject = targetSubId;
-              showToast(`"${profObj.name}" 및 하위 단원·카드를 "${toSub.name}"(으)로 이동했습니다.`, 'success');
+              showToast(`"${profObj.name}" 폴더 및 하위 덱·카드를 "${toSub.name}"(으)로 이동했습니다.`, 'success');
             }
           }
         } else if (cfg.mode === 'move-chap') {
@@ -3998,48 +4000,48 @@
         const rnSub = e.target.closest('[data-rename-sub]');
         if (rnSub) {
           const sub = getSubject(rnSub.dataset.renameSub);
-          if (sub) openTaxActionModal({ mode: 'rename', target: 'sub', subId: sub.id, title: '과목 이름 바꾸기', label: '새 과목명', initialValue: sub.name });
+          if (sub) openTaxActionModal({ mode: 'rename', target: 'sub', subId: sub.id, title: '카테고리 이름 바꾸기', label: '새 카테고리명', initialValue: sub.name });
           return true;
         }
         const rnProf = e.target.closest('[data-rename-prof]');
         if (rnProf) {
           const [sId, pId] = rnProf.dataset.renameProf.split('|');
           const prof = getProf(sId, pId);
-          if (prof) openTaxActionModal({ mode: 'rename', target: 'prof', subId: sId, profId: pId, title: '교수님 이름 바꾸기', label: '새 교수님 성함', initialValue: prof.name });
+          if (prof) openTaxActionModal({ mode: 'rename', target: 'prof', subId: sId, profId: pId, title: '폴더 이름 바꾸기', label: '새 폴더명', initialValue: prof.name });
           return true;
         }
         const rnChap = e.target.closest('[data-rename-chap]');
         if (rnChap) {
           const [sId, pId, cId] = rnChap.dataset.renameChap.split('|');
           const ch = getChapter(sId, pId, cId);
-          if (ch) openTaxActionModal({ mode: 'rename', target: 'chap', subId: sId, profId: pId, chapId: cId, title: '단원 이름 바꾸기', label: '새 단원명', initialValue: ch.name });
+          if (ch) openTaxActionModal({ mode: 'rename', target: 'chap', subId: sId, profId: pId, chapId: cId, title: '덱 이름 바꾸기', label: '새 덱 이름', initialValue: ch.name });
           return true;
         }
         const mvProf = e.target.closest('[data-move-prof]');
         if (mvProf) {
           const [sId, pId] = mvProf.dataset.moveProf.split('|');
           const prof = getProf(sId, pId);
-          if (prof) openTaxActionModal({ mode: 'move-prof', subId: sId, profId: pId, title: '교수님 과목 이동', desc: `"${prof.name}" 교수님과 소속 단원·카드를 다른 과목으로 이동합니다.` });
+          if (prof) openTaxActionModal({ mode: 'move-prof', subId: sId, profId: pId, title: '폴더 이동', desc: `"${prof.name}" 폴더와 하위 덱·카드를 다른 카테고리로 이동합니다.` });
           return true;
         }
         const mvChap = e.target.closest('[data-move-chap]');
         if (mvChap) {
           const [sId, pId, cId] = mvChap.dataset.moveChap.split('|');
           const ch = getChapter(sId, pId, cId);
-          if (ch) openTaxActionModal({ mode: 'move-chap', subId: sId, profId: pId, chapId: cId, title: '단원 위치 이동', desc: `"${ch.name}" 단원과 소속 카드를 다른 과목·교수님 아래로 이동합니다.` });
+          if (ch) openTaxActionModal({ mode: 'move-chap', subId: sId, profId: pId, chapId: cId, title: '덱 위치 이동', desc: `"${ch.name}" 덱과 소속 카드를 다른 카테고리·폴더 아래로 이동합니다.` });
           return true;
         }
         const addProf = e.target.closest('[data-quick-add-prof]');
         if (addProf) {
           const sub = getSubject(addProf.dataset.quickAddProf);
-          if (sub) openTaxActionModal({ mode: 'add-prof', subId: sub.id, title: `"${sub.name}"에 교수님 추가`, label: '교수님 성함', placeholder: '예: 홍길동 교수' });
+          if (sub) openTaxActionModal({ mode: 'add-prof', subId: sub.id, title: `"${sub.name}"에 폴더 추가`, label: '폴더명', placeholder: '예: 핵심 문법, 기본서' });
           return true;
         }
         const addChap = e.target.closest('[data-quick-add-chap]');
         if (addChap) {
           const [sId, pId] = addChap.dataset.quickAddChap.split('|');
           const prof = getProf(sId, pId);
-          if (prof) openTaxActionModal({ mode: 'add-chap', subId: sId, profId: pId, title: `"${prof.name}"에 단원 추가`, label: '새 단원명', placeholder: '예: 5장. 내분비계 생리' });
+          if (prof) openTaxActionModal({ mode: 'add-chap', subId: sId, profId: pId, title: `"${prof.name}"에 덱 추가`, label: '새 덱 이름', placeholder: '예: Day 01, 1장 요약' });
           return true;
         }
         return false;
@@ -4068,43 +4070,43 @@
           const sub = getSubject(rawId);
           if (!sub) return;
           title = sub.name;
-          typeLabel = '과목 덱';
+          typeLabel = '카테고리';
           cardCount = state.cards.filter(c => c.subjectId === sub.id).length;
           activeTreeMenu = { type: 'sub', subId: sub.id, name: sub.name, cardCount };
           buttons = [
             { act: 'share-study', icon: 'share-2', label: `스터디에 공유하기 (카드 ${cardCount}장)`, cls: 'text-indigo-700 dark:text-indigo-300 bg-indigo-50/80 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60' },
-            { act: 'add-prof', icon: 'plus', label: '새 교수 추가', cls: 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800' },
-            { act: 'rename', icon: 'pencil', label: '과목 이름 바꾸기', cls: 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800' },
-            { act: 'delete', icon: 'trash-2', label: `과목(덱) 삭제 (카드 ${cardCount}장 포함)`, cls: 'text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50' }
+            { act: 'add-prof', icon: 'plus', label: '새 폴더 추가', cls: 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800' },
+            { act: 'rename', icon: 'pencil', label: '카테고리 이름 바꾸기', cls: 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800' },
+            { act: 'delete', icon: 'trash-2', label: `카테고리 삭제 (카드 ${cardCount}장 포함)`, cls: 'text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50' }
           ];
         } else if (type === 'prof') {
           const [sId, pId] = rawId.split('|');
           const prof = getProf(sId, pId);
           if (!prof) return;
           title = prof.name;
-          typeLabel = '교수 덱';
+          typeLabel = '폴더';
           cardCount = state.cards.filter(c => c.subjectId === sId && c.profId === pId).length;
           activeTreeMenu = { type: 'prof', subId: sId, profId: pId, name: prof.name, cardCount };
           buttons = [
             { act: 'share-study', icon: 'share-2', label: `스터디에 공유하기 (카드 ${cardCount}장)`, cls: 'text-indigo-700 dark:text-indigo-300 bg-indigo-50/80 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60' },
-            { act: 'add-chap', icon: 'plus', label: '새 단원 추가', cls: 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800' },
-            { act: 'rename', icon: 'pencil', label: '교수 이름 바꾸기', cls: 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800' },
-            { act: 'move', icon: 'arrow-right-left', label: '다른 과목으로 옮기기', cls: 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800' },
-            { act: 'delete', icon: 'trash-2', label: `교수(덱) 삭제 (카드 ${cardCount}장 포함)`, cls: 'text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50' }
+            { act: 'add-chap', icon: 'plus', label: '새 덱 추가', cls: 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800' },
+            { act: 'rename', icon: 'pencil', label: '폴더 이름 바꾸기', cls: 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800' },
+            { act: 'move', icon: 'arrow-right-left', label: '다른 카테고리로 옮기기', cls: 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800' },
+            { act: 'delete', icon: 'trash-2', label: `폴더 삭제 (카드 ${cardCount}장 포함)`, cls: 'text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50' }
           ];
         } else if (type === 'chap') {
           const [sId, pId, cId] = rawId.split('|');
           const ch = getChapter(sId, pId, cId);
           if (!ch) return;
           title = ch.name;
-          typeLabel = '단원 덱';
+          typeLabel = '덱';
           cardCount = state.cards.filter(c => c.chapterId === cId).length;
           activeTreeMenu = { type: 'chap', subId: sId, profId: pId, chapId: cId, name: ch.name, cardCount };
           buttons = [
             { act: 'share-study', icon: 'share-2', label: `스터디에 공유하기 (카드 ${cardCount}장)`, cls: 'text-indigo-700 dark:text-indigo-300 bg-indigo-50/80 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60' },
-            { act: 'rename', icon: 'pencil', label: '단원 이름 바꾸기', cls: 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800' },
-            { act: 'move', icon: 'arrow-right-left', label: '다른 과목·교수로 옮기기', cls: 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800' },
-            { act: 'delete', icon: 'trash-2', label: `단원(덱) 삭제 (카드 ${cardCount}장 포함)`, cls: 'text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50' }
+            { act: 'rename', icon: 'pencil', label: '덱 이름 바꾸기', cls: 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800' },
+            { act: 'move', icon: 'arrow-right-left', label: '다른 카테고리·폴더로 옮기기', cls: 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800' },
+            { act: 'delete', icon: 'trash-2', label: `덱 삭제 (카드 ${cardCount}장 포함)`, cls: 'text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50' }
           ];
         }
 
@@ -4195,7 +4197,7 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = 'sample_pharmacology_anki.apkg';
+          a.download = 'sample_deck.apkg';
           document.body.appendChild(a);
           a.click();
           a.remove();
@@ -6264,7 +6266,7 @@
           document.getElementById('admin-notice-body').value = '';
           cachedNotices = [item, ...cachedNotices];
           updateSyncNoticeRowUI();
-          showToast('새 공지·패치노트가 발행되었습니다! 모든 학생 첫 화면에 자동 표시됩니다.', 'success');
+          showToast('새 공지·패치노트가 발행되었습니다! 모든 사용자 첫 화면에 자동 표시됩니다.', 'success');
           await fetchAdminDashboardData();
         } catch (err) {
           showToast('공지 발행 실패: ' + (err.message || ''), 'error');
@@ -6486,8 +6488,6 @@
           copyToClipboard(link, '팀원 원클릭 초대 링크가 복사되었습니다! 카톡방에 공유하세요.');
         });
         document.getElementById('btn-open-apkg-top').addEventListener('click', openShareIoModal);
-        document.getElementById('btn-open-share-io').addEventListener('click', openShareIoModal);
-        document.getElementById('btn-open-share-io-2').addEventListener('click', openShareIoModal);
 
         // Quick filters
         document.querySelectorAll('.quick-filter-btn').forEach(btn => {
@@ -6639,16 +6639,16 @@
           }
           closeTreeContextMenu();
           if (act === 'add-prof') {
-            openTaxActionModal({ mode: 'add-prof', subId: m.subId, title: `"${m.name}"에 교수님 추가`, label: '교수님 성함', placeholder: '예: 홍길동 교수' });
+            openTaxActionModal({ mode: 'add-prof', subId: m.subId, title: `"${m.name}"에 폴더 추가`, label: '폴더명', placeholder: '예: 핵심 문법, 기본서' });
           } else if (act === 'add-chap') {
-            openTaxActionModal({ mode: 'add-chap', subId: m.subId, profId: m.profId, title: `"${m.name}"에 단원 추가`, label: '새 단원명', placeholder: '예: 1장. 개요' });
+            openTaxActionModal({ mode: 'add-chap', subId: m.subId, profId: m.profId, title: `"${m.name}"에 덱 추가`, label: '새 덱 이름', placeholder: '예: Day 01, 1장 요약' });
           } else if (act === 'rename') {
-            if (m.type === 'sub') openTaxActionModal({ mode: 'rename', target: 'sub', subId: m.subId, title: '과목 이름 바꾸기', label: '새 과목명', initialValue: m.name });
-            else if (m.type === 'prof') openTaxActionModal({ mode: 'rename', target: 'prof', subId: m.subId, profId: m.profId, title: '교수님 이름 바꾸기', label: '새 교수님 성함', initialValue: m.name });
-            else if (m.type === 'chap') openTaxActionModal({ mode: 'rename', target: 'chap', subId: m.subId, profId: m.profId, chapId: m.chapId, title: '단원 이름 바꾸기', label: '새 단원명', initialValue: m.name });
+            if (m.type === 'sub') openTaxActionModal({ mode: 'rename', target: 'sub', subId: m.subId, title: '카테고리 이름 바꾸기', label: '새 카테고리명', initialValue: m.name });
+            else if (m.type === 'prof') openTaxActionModal({ mode: 'rename', target: 'prof', subId: m.subId, profId: m.profId, title: '폴더 이름 바꾸기', label: '새 폴더명', initialValue: m.name });
+            else if (m.type === 'chap') openTaxActionModal({ mode: 'rename', target: 'chap', subId: m.subId, profId: m.profId, chapId: m.chapId, title: '덱 이름 바꾸기', label: '새 덱 이름', initialValue: m.name });
           } else if (act === 'move') {
-            if (m.type === 'prof') openTaxActionModal({ mode: 'move-prof', subId: m.subId, profId: m.profId, title: '교수님 과목 이동', desc: `"${m.name}" 교수님과 소속 단원·카드를 다른 과목으로 이동합니다.` });
-            else if (m.type === 'chap') openTaxActionModal({ mode: 'move-chap', subId: m.subId, profId: m.profId, chapId: m.chapId, title: '단원 위치 이동', desc: `"${m.name}" 단원과 소속 카드를 다른 과목·교수님 아래로 이동합니다.` });
+            if (m.type === 'prof') openTaxActionModal({ mode: 'move-prof', subId: m.subId, profId: m.profId, title: '폴더 이동', desc: `"${m.name}" 폴더와 하위 덱·카드를 다른 카테고리로 이동합니다.` });
+            else if (m.type === 'chap') openTaxActionModal({ mode: 'move-chap', subId: m.subId, profId: m.profId, chapId: m.chapId, title: '덱 위치 이동', desc: `"${m.name}" 덱과 소속 카드를 다른 카테고리·폴더 아래로 이동합니다.` });
           }
         });
 
@@ -6819,7 +6819,7 @@
           ui.selectedCardIds.clear();
           saveState();
           renderAll();
-          showToast('선택한 카드를 시험 필수(⭐)로 표시했습니다.', 'success');
+          showToast('선택한 카드를 핵심 암기(⭐)로 표시했습니다.', 'success');
         });
         document.getElementById('btn-bulk-share').addEventListener('click', () => {
           const grp = state.groups.find(g => g.id === ui.activeGroupId) || state.groups[0];
@@ -7183,7 +7183,7 @@
           const titleEl = document.getElementById('cp-modal-title');
           if (titleEl) {
             const sub = targetSubId ? getSubject(targetSubId) : null;
-            titleEl.textContent = sub ? `"${sub.name}" 색상 변경` : '새 과목 색상 선택';
+            titleEl.textContent = sub ? `"${sub.name}" 색상 변경` : '새 카테고리 색상 선택';
           }
           switchCpTab(cpState.tab || 'preset');
           renderCpPresetsAndRecent();
@@ -7280,12 +7280,12 @@
         document.getElementById('btn-tax-add-subject').addEventListener('click', () => {
           const name = document.getElementById('tax-new-subject-name').value.trim();
           const color = document.getElementById('tax-new-subject-color').value;
-          if (!name) { showToast('과목명을 입력해 주세요.', 'error'); return; }
+          if (!name) { showToast('카테고리명을 입력해 주세요.', 'error'); return; }
           const newSub = {
             id: uid('sub'),
             name,
             color,
-            professors: [{ id: uid('prof'), name: '담당 교수', chapters: [{ id: uid('ch'), name: '1장. 기본 단원' }] }]
+            professors: [{ id: uid('prof'), name: '기본 폴더', chapters: [{ id: uid('ch'), name: '기본 덱' }] }]
           };
           state.taxonomy.push(newSub);
           ui.expandedSubjects.add(newSub.id);
@@ -7293,29 +7293,29 @@
           saveState();
           renderTaxonomyModal();
           renderAll();
-          showToast(`"${name}" 과목이 추가되었습니다.`, 'success');
+          showToast(`"${name}" 카테고리가 추가되었습니다.`, 'success');
         });
         document.getElementById('btn-tax-add-prof').addEventListener('click', () => {
           const subId = document.getElementById('tax-prof-subject').value;
           const name = document.getElementById('tax-new-prof-name').value.trim();
-          if (!name) { showToast('교수님 성함을 입력해 주세요.', 'error'); return; }
+          if (!name) { showToast('폴더명을 입력해 주세요.', 'error'); return; }
           const sub = getSubject(subId);
           if (sub) {
-            const p = { id: uid('prof'), name, chapters: [{ id: uid('ch'), name: '1장. 첫 단원' }] };
+            const p = { id: uid('prof'), name, chapters: [{ id: uid('ch'), name: '기본 덱' }] };
             sub.professors.push(p);
             ui.expandedProfs.add(p.id);
             document.getElementById('tax-new-prof-name').value = '';
             saveState();
             renderTaxonomyModal();
             renderAll();
-            showToast(`"${name}" 교수님이 추가되었습니다.`, 'success');
+            showToast(`"${name}" 폴더가 추가되었습니다.`, 'success');
           }
         });
         document.getElementById('btn-tax-add-chap').addEventListener('click', () => {
           const subId = document.getElementById('tax-chap-subject').value;
           const profId = document.getElementById('tax-chap-prof').value;
           const name = document.getElementById('tax-new-chap-name').value.trim();
-          if (!name) { showToast('단원명을 입력해 주세요.', 'error'); return; }
+          if (!name) { showToast('덱 이름을 입력해 주세요.', 'error'); return; }
           const prof = getProf(subId, profId);
           if (prof) {
             prof.chapters.push({ id: uid('ch'), name });
@@ -7323,7 +7323,7 @@
             saveState();
             renderTaxonomyModal();
             renderAll();
-            showToast(`"${name}" 단원이 추가되었습니다.`, 'success');
+            showToast(`"${name}" 덱이 추가되었습니다.`, 'success');
           }
         });
         document.getElementById('tax-current-list').addEventListener('click', e => {
@@ -7336,7 +7336,7 @@
             saveState();
             renderTaxonomyModal();
             renderAll();
-            showToast('과목이 삭제되었습니다.');
+            showToast('카테고리가 삭제되었습니다.');
           }
         });
 
@@ -7695,14 +7695,14 @@
           const sVal = sSel.value || 'all';
           const profs = sVal === 'all' ? state.taxonomy.flatMap(s => s.professors) : (getSubject(sVal)?.professors || []);
           const prevP = pSel.value || 'all';
-          pSel.innerHTML = `<option value="all">모든 교수님</option>` + profs.map(p => `<option value="${p.id}" ${p.id === prevP ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('');
+          pSel.innerHTML = `<option value="all">모든 폴더</option>` + profs.map(p => `<option value="${p.id}" ${p.id === prevP ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('');
           const pVal = pSel.value || 'all';
           let chaps = [];
           if (sVal !== 'all' && pVal !== 'all') chaps = getProf(sVal, pVal)?.chapters || [];
           else if (sVal !== 'all') chaps = (getSubject(sVal)?.professors || []).flatMap(p => p.chapters);
           else chaps = state.taxonomy.flatMap(s => s.professors.flatMap(p => p.chapters));
           const prevC = cSel.value || 'all';
-          cSel.innerHTML = `<option value="all">모든 단원</option>` + chaps.map(ch => `<option value="${ch.id}" ${ch.id === prevC ? 'selected' : ''}>${escapeHtml(ch.name)}</option>`).join('');
+          cSel.innerHTML = `<option value="all">모든 덱</option>` + chaps.map(ch => `<option value="${ch.id}" ${ch.id === prevC ? 'selected' : ''}>${escapeHtml(ch.name)}</option>`).join('');
           const matched = getSelectedPushCards();
           document.getElementById('pd-count-preview').textContent = `총 ${matched.length}장의 카드가 스터디원 전원에게 실시간 공유됩니다.`;
         };
@@ -7711,7 +7711,7 @@
           if (!g) { showToast('먼저 스터디를 만들거나 참여해 주세요.', 'error'); return; }
           if (!state.cards.length) { showToast('올릴 카드가 없습니다. 먼저 카드를 만들거나 .apkg를 불러와 주세요.', 'error'); return; }
           document.getElementById('pd-target-desc').textContent = `선택한 덱을 "${g.name}" (${g.inviteCode}) 스터디에 올립니다. 팀원들이 바로 보고 수정할 수 있습니다.`;
-          document.getElementById('pd-subject').innerHTML = `<option value="all">전체 과목 (${state.cards.length}장)</option>` +
+          document.getElementById('pd-subject').innerHTML = `<option value="all">전체 카테고리 (${state.cards.length}장)</option>` +
             state.taxonomy.map(sub => `<option value="${sub.id}">${escapeHtml(sub.name)} (${state.cards.filter(c => c.subjectId === sub.id).length}장)</option>`).join('');
           document.getElementById('pd-prof').value = 'all';
           document.getElementById('pd-chapter').value = 'all';
@@ -7864,7 +7864,7 @@
             showToast('현재 필터 범위에서 내가 이 스터디에 올린 카드가 없습니다.');
             return;
           }
-          const chapLabel = ui.sharedFilterChapter === 'all' ? '전체 단원' : '선택한 단원';
+          const chapLabel = ui.sharedFilterChapter === 'all' ? '전체 덱' : '선택한 덱';
           document.getElementById('um-desc').textContent =
             `${chapLabel}에서 내가 이 스터디에 올린 카드 ${mine.length}장을 스터디 공유에서 모두 내릴까요? (내 개인 카드함에는 그대로 안전하게 유지됩니다.)`;
           const m = document.getElementById('modal-unshare-mine');
