@@ -348,7 +348,7 @@
     html.dark #study-back-content { color: #DFC3AC !important; }
 
     /* Progress Bars */
-    #study-progress-bar { background-color: #2B2523 !important; }
+    #study-progress-bar { background-image: none !important; background-color: #7D635B !important; }
     html.dark #study-progress-bar { background-color: #B79992 !important; }
 
     /* Study Group Banner: High-Contrast Books Warm Taupe (#7D635B), Borderless Sharp 2px */
@@ -537,7 +537,7 @@
       <aside id="hierarchy-sidebar" class="fixed lg:static inset-y-0 lg:inset-y-auto left-0 z-50 lg:z-10 w-[82vw] max-w-[300px] lg:w-72 shrink-0 h-full bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
         <div class="px-3.5 pt-3 pb-2.5 border-b border-slate-200 dark:border-slate-800 space-y-1">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Zone · Layer · Unit</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Base · Layer · Unit</span>
             <div class="flex items-center gap-2">
               <button id="btn-manage-taxonomy" type="button" class="inline-flex items-center justify-center p-1 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition" title="분류 설정" aria-label="분류 설정">
                 <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
@@ -647,7 +647,7 @@
             <div id="library-filter-drawer" class="hidden sm:flex flex-col sm:flex-row sm:flex-wrap xl:flex-nowrap items-stretch sm:items-center justify-between gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800">
               <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5">
                 <select id="filter-subject" class="w-full sm:w-auto truncate rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
-                  <option value="all">Zone</option>
+                  <option value="all">Base</option>
                 </select>
                 <select id="filter-prof" class="w-full sm:w-auto truncate rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
                   <option value="all">Layer</option>
@@ -685,7 +685,7 @@
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button id="btn-bulk-move" type="button" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition flex items-center gap-1">
-                <i data-lucide="folder-input" class="w-3.5 h-3.5"></i> Zone·Layer·Unit 일괄 이동
+                <i data-lucide="folder-input" class="w-3.5 h-3.5"></i> Base·Layer·Unit 일괄 이동
               </button>
               <button id="btn-bulk-share" type="button" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition flex items-center gap-1">
                 <i data-lucide="users" class="w-3.5 h-3.5"></i> 스터디에 공유
@@ -736,7 +736,7 @@
 
           <!-- Progress Bar -->
           <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-            <div id="study-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            <div id="study-progress-bar" class="h-full bg-[#7D635B] dark:bg-[#B79992] transition-all duration-300" style="width: 0%"></div>
           </div>
 
           <!-- Active Flashcard Stage (Clean Split Reveal: Question Top -> Divider -> Answer Bottom) -->
@@ -1065,7 +1065,7 @@
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <h2 class="text-sm font-extrabold flex items-center gap-1.5">
-                <i data-lucide="layers" class="w-4 h-4 text-emerald-500"></i> 생성된 전체 Unit 현황 (방 · Zone · Layer · Unit별)
+                <i data-lucide="layers" class="w-4 h-4 text-emerald-500"></i> 생성된 전체 Unit 현황 (방 · Base · Layer · Unit별)
                 <span id="admin-decks-count-badge" class="ml-1 px-2 py-0.5 rounded-full text-[11px] bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold">0개</span>
               </h2>
               <div class="flex flex-wrap items-center gap-2">
@@ -1074,7 +1074,7 @@
                   <option value="shared">스터디 공유 덱만</option>
                   <option value="personal">개인 클라우드 덱만</option>
                 </select>
-                <input id="admin-deck-search" type="text" placeholder="방 코드, Zone, Layer, 작성자 검색..." class="w-full sm:w-56 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-1.5 text-xs" />
+                <input id="admin-deck-search" type="text" placeholder="방 코드, Base, Layer, 작성자 검색..." class="w-full sm:w-56 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-1.5 text-xs" />
               </div>
             </div>
             <div id="admin-decks-list" class="space-y-2.5"></div>
@@ -1117,8 +1117,8 @@
     <footer class="shrink-0 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 sm:px-4 py-1 sm:py-1.5" style="padding-bottom: max(env(safe-area-inset-bottom), 4px);">
       <div class="max-w-[1600px] mx-auto flex flex-row items-center justify-between gap-2 text-[9px] sm:text-[11px] text-slate-400 dark:text-slate-500 leading-none">
         <p class="truncate min-w-0">
-          <span class="sm:hidden">모든 학습 자료의 저작권은 원 제작자에게 있습니다. · v2026.3.11</span>
-          <span class="hidden sm:inline">본 앱에 등록되는 모든 문제, 텍스트, 사진 등 학습 자료의 저작권은 원 제작자에게 있습니다. <span class="opacity-60 ml-1">· v2026.3.11</span></span>
+          <span class="sm:hidden">모든 학습 자료의 저작권은 원 제작자에게 있습니다. · v2026.3.13</span>
+          <span class="hidden sm:inline">본 앱에 등록되는 모든 문제, 텍스트, 사진 등 학습 자료의 저작권은 원 제작자에게 있습니다. <span class="opacity-60 ml-1">· v2026.3.13</span></span>
         </p>
         <button id="btn-open-feedback" type="button" class="inline-flex items-center gap-1 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950 text-slate-500 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-bold transition shrink-0 whitespace-nowrap">
           <i data-lucide="message-circle-warning" class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5"></i>
@@ -1147,7 +1147,7 @@
         <div class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div>
-              <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Zone</label>
+              <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Base</label>
               <select id="ed-subject" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-2 text-xs font-semibold"></select>
             </div>
             <div>
@@ -1232,7 +1232,7 @@
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-3xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-fade-up">
       <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <h2 class="text-base font-extrabold flex items-center gap-2">
-          <i data-lucide="folder-tree" class="w-4 h-4 text-indigo-500"></i> Zone · Layer · Unit 설정
+          <i data-lucide="folder-tree" class="w-4 h-4 text-indigo-500"></i> Base · Layer · Unit 설정
         </h2>
         <button id="btn-close-taxonomy" type="button" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -1241,15 +1241,15 @@
       <div class="flex-1 overflow-y-auto custom-scroll p-5 space-y-5">
         <!-- Add Subject -->
         <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">1. 새 Zone 추가</h3>
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">1. 새 Base 추가</h3>
           <div class="flex flex-wrap gap-2">
-            <input id="tax-new-subject-name" type="text" placeholder="Zone 이름 (예: 영어 회화, 자격증, 전공 공부)" class="flex-1 min-w-[180px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm" />
+            <input id="tax-new-subject-name" type="text" placeholder="Base 이름 (예: 영어 회화, 자격증, 전공 공부)" class="flex-1 min-w-[180px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm" />
             <input id="tax-new-subject-color" type="hidden" value="#6366F1" />
             <button id="btn-open-new-sub-color" type="button" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold transition" title="과목 색상 선택">
               <span id="tax-new-color-dot" class="w-5 h-5 rounded-full border border-black/10 shadow-xs" style="background-color:#6366F1;"></span>
               <span class="text-slate-700 dark:text-slate-200">색상 선택</span>
             </button>
-            <button id="btn-tax-add-subject" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Zone 추가</button>
+            <button id="btn-tax-add-subject" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Base 추가</button>
           </div>
         </div>
 
@@ -1289,7 +1289,7 @@
       <h3 class="text-base font-extrabold">선택한 카드 일괄 이동</h3>
       <div class="space-y-3">
         <div>
-          <label class="block text-xs font-bold text-slate-500 mb-1">이동할 Zone</label>
+          <label class="block text-xs font-bold text-slate-500 mb-1">이동할 Base</label>
           <select id="bm-subject" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm"></select>
         </div>
         <div>
@@ -1533,7 +1533,7 @@
       <p id="pd-target-desc" class="text-xs text-slate-500 dark:text-slate-400"></p>
       <div class="space-y-2.5">
         <div>
-          <label class="block text-xs font-bold text-slate-500 mb-1">공유할 Zone 선택</label>
+          <label class="block text-xs font-bold text-slate-500 mb-1">공유할 Base 선택</label>
           <select id="pd-subject" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs font-semibold"></select>
         </div>
         <div>
@@ -1597,7 +1597,7 @@
       <div id="tax-action-move-wrap" class="hidden space-y-3">
         <p id="tax-action-move-desc" class="text-xs text-slate-500"></p>
         <div>
-          <label class="block text-xs font-bold text-slate-500 mb-1">이동할 Zone</label>
+          <label class="block text-xs font-bold text-slate-500 mb-1">이동할 Base</label>
           <select id="tax-move-subject" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm"></select>
         </div>
         <div id="tax-move-prof-wrap" class="hidden">
@@ -1770,7 +1770,7 @@
   <div id="modal-color-picker" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-slate-950/55 backdrop-blur-xs">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-sm p-5 space-y-4 shadow-2xl animate-fade-up">
       <div class="flex items-center justify-between">
-        <h3 id="cp-modal-title" class="text-base font-extrabold text-slate-900 dark:text-white">Zone 색상</h3>
+        <h3 id="cp-modal-title" class="text-base font-extrabold text-slate-900 dark:text-white">Base 색상</h3>
         <button id="btn-cp-close" type="button" class="p-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-700 dark:hover:text-slate-200">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
@@ -2283,8 +2283,8 @@
         if (!state.taxonomy.length) {
           tree.innerHTML = `
             <div class="p-4 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 text-center space-y-2.5 my-2">
-              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">등록된 Zone이 없습니다.<br>새 Zone을 만들거나 .apkg 파일을 올려보세요.</p>
-              <button type="button" id="btn-empty-add-sub" class="w-full py-1.5 px-3 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 transition">+ 첫 Zone 추가</button>
+              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">등록된 Base가 없습니다.<br>새 Base를 만들거나 .apkg 파일을 올려보세요.</p>
+              <button type="button" id="btn-empty-add-sub" class="w-full py-1.5 px-3 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 transition">+ 첫 Base 추가</button>
             </div>
           `;
           return;
@@ -2362,7 +2362,7 @@
         const profSel = document.getElementById('filter-prof');
         const chapSel = document.getElementById('filter-chapter');
 
-        subSel.innerHTML = `<option value="all">Zone</option>` +
+        subSel.innerHTML = `<option value="all">Base</option>` +
           state.taxonomy.map(s => `<option value="${s.id}" ${ui.filterSubject === s.id ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('');
 
         const profs = ui.filterSubject === 'all'
@@ -2619,9 +2619,9 @@
             nextMs = nowMs() + 5 * 60 * 1000;
             label = '5분 후';
           } else {
-            intervalDays = Math.max(1, Math.round(intervalDays * 1.2));
-            nextMs = hoursFromNow(intervalDays * 24);
-            label = `${intervalDays}일 후`;
+            // Max cap for Hard: 10분 후
+            nextMs = nowMs() + 10 * 60 * 1000;
+            label = '10분 후';
           }
         } else if (quality === 3) {
           if (!isGraduated) {
@@ -2630,10 +2630,11 @@
             nextMs = nowMs() + 10 * 60 * 1000;
             label = '10분 후';
           } else {
+            // Max cap for Good: 1일 후
             reps += 1;
-            intervalDays = Math.max(1, Math.round(intervalDays * ease));
-            nextMs = hoursFromNow(intervalDays * 24);
-            label = `${intervalDays}일 후`;
+            intervalDays = 1;
+            nextMs = hoursFromNow(24);
+            label = '1일 후';
           }
         } else {
           ease = Math.min(3.0, ease + 0.15);
@@ -2643,10 +2644,11 @@
             nextMs = hoursFromNow(24);
             label = '1일 후';
           } else {
+            // Max cap for Easy: 2일 후
             reps += 1;
-            intervalDays = Math.max(2, Math.round(intervalDays * ease * 1.3));
-            nextMs = hoursFromNow(intervalDays * 24);
-            label = `${intervalDays}일 후`;
+            intervalDays = 2;
+            nextMs = hoursFromNow(48);
+            label = '2일 후';
           }
         }
         return { reps, intervalDays, ease: Number(ease.toFixed(2)), dueAt: nextMs, lastResult: quality, label };
@@ -3180,7 +3182,7 @@
         document.getElementById('btn-editor-delete').classList.toggle('hidden', !card);
 
         if (!state.taxonomy.length) {
-          ensureTaxonomyPath('기본 Zone', '기본 Layer', '기본 Unit');
+          ensureTaxonomyPath('기본 Base', '기본 Layer', '기본 Unit');
           saveState();
         }
         const defaultSub = card?.subjectId || (ui.filterSubject !== 'all' ? ui.filterSubject : state.taxonomy[0]?.id);
@@ -3372,7 +3374,7 @@
                       <span>👤 ${escapeHtml(p.name)}</span>
                       <div class="flex items-center gap-2 text-[11px]">
                         <button type="button" data-rename-prof="${s.id}|${p.id}" class="text-indigo-600 dark:text-indigo-400 hover:underline">이름 변경</button>
-                        <button type="button" data-move-prof="${s.id}|${p.id}" class="text-emerald-600 dark:text-emerald-400 hover:underline">Zone 이동</button>
+                        <button type="button" data-move-prof="${s.id}|${p.id}" class="text-emerald-600 dark:text-emerald-400 hover:underline">Base 이동</button>
                       </div>
                     </div>
                     <div class="flex flex-wrap gap-1.5 pl-4">
@@ -3380,7 +3382,7 @@
                         <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px]">
                           <span>${escapeHtml(ch.name)}</span>
                           <button type="button" data-rename-chap="${s.id}|${p.id}|${ch.id}" class="text-slate-400 hover:text-indigo-600" title="이름 변경">✎</button>
-                          <button type="button" data-move-chap="${s.id}|${p.id}|${ch.id}" class="text-slate-400 hover:text-emerald-600" title="Zone/Layer 이동">⇄</button>
+                          <button type="button" data-move-chap="${s.id}|${p.id}|${ch.id}" class="text-slate-400 hover:text-emerald-600" title="Base/Layer 이동">⇄</button>
                         </span>
                       `).join('')}
                     </div>
@@ -4123,7 +4125,7 @@
               });
               ui.expandedSubjects.add(targetSubId);
               if (ui.filterProf === cfg.profId) ui.filterSubject = targetSubId;
-              showToast(`"${profObj.name}" Layer 및 하위 Unit·카드를 "${toSub.name}" Zone으로 이동했습니다.`, 'success');
+              showToast(`"${profObj.name}" Layer 및 하위 Unit·카드를 "${toSub.name}" Base로 이동했습니다.`, 'success');
             }
           }
         } else if (cfg.mode === 'move-chap') {
@@ -4186,7 +4188,7 @@
         const rnSub = e.target.closest('[data-rename-sub]');
         if (rnSub) {
           const sub = getSubject(rnSub.dataset.renameSub);
-          if (sub) openTaxActionModal({ mode: 'rename', target: 'sub', subId: sub.id, title: 'Zone 이름 바꾸기', label: '새 Zone 이름', initialValue: sub.name });
+          if (sub) openTaxActionModal({ mode: 'rename', target: 'sub', subId: sub.id, title: 'Base 이름 바꾸기', label: '새 Base 이름', initialValue: sub.name });
           return true;
         }
         const rnProf = e.target.closest('[data-rename-prof]');
@@ -4207,14 +4209,14 @@
         if (mvProf) {
           const [sId, pId] = mvProf.dataset.moveProf.split('|');
           const prof = getProf(sId, pId);
-          if (prof) openTaxActionModal({ mode: 'move-prof', subId: sId, profId: pId, title: 'Layer 이동', desc: `"${prof.name}" Layer와 하위 Unit·카드를 다른 Zone으로 이동합니다.` });
+          if (prof) openTaxActionModal({ mode: 'move-prof', subId: sId, profId: pId, title: 'Layer 이동', desc: `"${prof.name}" Layer와 하위 Unit·카드를 다른 Base로 이동합니다.` });
           return true;
         }
         const mvChap = e.target.closest('[data-move-chap]');
         if (mvChap) {
           const [sId, pId, cId] = mvChap.dataset.moveChap.split('|');
           const ch = getChapter(sId, pId, cId);
-          if (ch) openTaxActionModal({ mode: 'move-chap', subId: sId, profId: pId, chapId: cId, title: 'Unit 위치 이동', desc: `"${ch.name}" Unit과 소속 카드를 다른 Zone·Layer 아래로 이동합니다.` });
+          if (ch) openTaxActionModal({ mode: 'move-chap', subId: sId, profId: pId, chapId: cId, title: 'Unit 위치 이동', desc: `"${ch.name}" Unit과 소속 카드를 다른 Base·Layer 아래로 이동합니다.` });
           return true;
         }
         const addProf = e.target.closest('[data-quick-add-prof]');
@@ -4256,14 +4258,14 @@
           const sub = getSubject(rawId);
           if (!sub) return;
           title = sub.name;
-          typeLabel = 'Zone';
+          typeLabel = 'Base';
           cardCount = state.cards.filter(c => c.subjectId === sub.id).length;
           activeTreeMenu = { type: 'sub', subId: sub.id, name: sub.name, cardCount };
           buttons = [
             { act: 'share-study', icon: 'share-2', label: `스터디에 공유하기 (카드 ${cardCount}장)`, cls: 'text-indigo-700 dark:text-indigo-300 bg-indigo-50/80 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60' },
             { act: 'add-prof', icon: 'plus', label: '새 Layer 추가', cls: 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800' },
-            { act: 'rename', icon: 'pencil', label: 'Zone 이름 바꾸기', cls: 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800' },
-            { act: 'delete', icon: 'trash-2', label: `Zone 삭제 (카드 ${cardCount}장 포함)`, cls: 'text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50' }
+            { act: 'rename', icon: 'pencil', label: 'Base 이름 바꾸기', cls: 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800' },
+            { act: 'delete', icon: 'trash-2', label: `Base 삭제 (카드 ${cardCount}장 포함)`, cls: 'text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50' }
           ];
         } else if (type === 'prof') {
           const [sId, pId] = rawId.split('|');
@@ -4277,7 +4279,7 @@
             { act: 'share-study', icon: 'share-2', label: `스터디에 공유하기 (카드 ${cardCount}장)`, cls: 'text-indigo-700 dark:text-indigo-300 bg-indigo-50/80 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60' },
             { act: 'add-chap', icon: 'plus', label: '새 Unit 추가', cls: 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800' },
             { act: 'rename', icon: 'pencil', label: 'Layer 이름 바꾸기', cls: 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800' },
-            { act: 'move', icon: 'arrow-right-left', label: '다른 Zone으로 옮기기', cls: 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800' },
+            { act: 'move', icon: 'arrow-right-left', label: '다른 Base로 옮기기', cls: 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800' },
             { act: 'delete', icon: 'trash-2', label: `Layer 삭제 (카드 ${cardCount}장 포함)`, cls: 'text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50' }
           ];
         } else if (type === 'chap') {
@@ -4291,7 +4293,7 @@
           buttons = [
             { act: 'share-study', icon: 'share-2', label: `스터디에 공유하기 (카드 ${cardCount}장)`, cls: 'text-indigo-700 dark:text-indigo-300 bg-indigo-50/80 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60' },
             { act: 'rename', icon: 'pencil', label: 'Unit 이름 바꾸기', cls: 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800' },
-            { act: 'move', icon: 'arrow-right-left', label: '다른 Zone·Layer로 옮기기', cls: 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800' },
+            { act: 'move', icon: 'arrow-right-left', label: '다른 Base·Layer로 옮기기', cls: 'text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800' },
             { act: 'delete', icon: 'trash-2', label: `Unit 삭제 (카드 ${cardCount}장 포함)`, cls: 'text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50' }
           ];
         }
@@ -6829,12 +6831,12 @@
           } else if (act === 'add-chap') {
             openTaxActionModal({ mode: 'add-chap', subId: m.subId, profId: m.profId, title: `"${m.name}"에 Unit 추가`, label: '새 Unit 이름', placeholder: '예: Day 01, 1장 요약' });
           } else if (act === 'rename') {
-            if (m.type === 'sub') openTaxActionModal({ mode: 'rename', target: 'sub', subId: m.subId, title: 'Zone 이름 바꾸기', label: '새 Zone 이름', initialValue: m.name });
+            if (m.type === 'sub') openTaxActionModal({ mode: 'rename', target: 'sub', subId: m.subId, title: 'Base 이름 바꾸기', label: '새 Base 이름', initialValue: m.name });
             else if (m.type === 'prof') openTaxActionModal({ mode: 'rename', target: 'prof', subId: m.subId, profId: m.profId, title: 'Layer 이름 바꾸기', label: '새 Layer 이름', initialValue: m.name });
             else if (m.type === 'chap') openTaxActionModal({ mode: 'rename', target: 'chap', subId: m.subId, profId: m.profId, chapId: m.chapId, title: 'Unit 이름 바꾸기', label: '새 Unit 이름', initialValue: m.name });
           } else if (act === 'move') {
-            if (m.type === 'prof') openTaxActionModal({ mode: 'move-prof', subId: m.subId, profId: m.profId, title: 'Layer 이동', desc: `"${m.name}" Layer와 하위 Unit·카드를 다른 Zone으로 이동합니다.` });
-            else if (m.type === 'chap') openTaxActionModal({ mode: 'move-chap', subId: m.subId, profId: m.profId, chapId: m.chapId, title: 'Unit 위치 이동', desc: `"${m.name}" Unit과 소속 카드를 다른 Zone·Layer 아래로 이동합니다.` });
+            if (m.type === 'prof') openTaxActionModal({ mode: 'move-prof', subId: m.subId, profId: m.profId, title: 'Layer 이동', desc: `"${m.name}" Layer와 하위 Unit·카드를 다른 Base로 이동합니다.` });
+            else if (m.type === 'chap') openTaxActionModal({ mode: 'move-chap', subId: m.subId, profId: m.profId, chapId: m.chapId, title: 'Unit 위치 이동', desc: `"${m.name}" Unit과 소속 카드를 다른 Base·Layer 아래로 이동합니다.` });
           }
         });
 
@@ -7383,7 +7385,7 @@
           const titleEl = document.getElementById('cp-modal-title');
           if (titleEl) {
             const sub = targetSubId ? getSubject(targetSubId) : null;
-            titleEl.textContent = sub ? `"${sub.name}" 색상 변경` : '새 Zone 색상 선택';
+            titleEl.textContent = sub ? `"${sub.name}" 색상 변경` : '새 Base 색상 선택';
           }
           switchCpTab(cpState.tab || 'preset');
           renderCpPresetsAndRecent();
@@ -7480,7 +7482,7 @@
         document.getElementById('btn-tax-add-subject').addEventListener('click', () => {
           const name = document.getElementById('tax-new-subject-name').value.trim();
           const color = document.getElementById('tax-new-subject-color').value;
-          if (!name) { showToast('Zone 이름을 입력해 주세요.', 'error'); return; }
+          if (!name) { showToast('Base 이름을 입력해 주세요.', 'error'); return; }
           const newSub = {
             id: uid('sub'),
             name,
@@ -7493,7 +7495,7 @@
           saveState();
           renderTaxonomyModal();
           renderAll();
-          showToast(`"${name}" Zone이 추가되었습니다.`, 'success');
+          showToast(`"${name}" Base가 추가되었습니다.`, 'success');
         });
         document.getElementById('btn-tax-add-prof').addEventListener('click', () => {
           const subId = document.getElementById('tax-prof-subject').value;
@@ -7536,7 +7538,7 @@
             saveState();
             renderTaxonomyModal();
             renderAll();
-            showToast('Zone이 삭제되었습니다.');
+            showToast('Base가 삭제되었습니다.');
           }
         });
 
@@ -7911,7 +7913,7 @@
           if (!g) { showToast('먼저 스터디를 만들거나 참여해 주세요.', 'error'); return; }
           if (!state.cards.length) { showToast('올릴 카드가 없습니다. 먼저 카드를 만들거나 .apkg를 불러와 주세요.', 'error'); return; }
           document.getElementById('pd-target-desc').textContent = `선택한 Unit을 "${g.name}" (${g.inviteCode}) 스터디에 올립니다. 팀원들이 바로 보고 수정할 수 있습니다.`;
-          document.getElementById('pd-subject').innerHTML = `<option value="all">전체 Zone (${state.cards.length}장)</option>` +
+          document.getElementById('pd-subject').innerHTML = `<option value="all">전체 Base (${state.cards.length}장)</option>` +
             state.taxonomy.map(sub => `<option value="${sub.id}">${escapeHtml(sub.name)} (${state.cards.filter(c => c.subjectId === sub.id).length}장)</option>`).join('');
           document.getElementById('pd-prof').value = 'all';
           document.getElementById('pd-chapter').value = 'all';
