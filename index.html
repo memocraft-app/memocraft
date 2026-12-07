@@ -364,6 +364,11 @@
     #study-a-section.mc-answer-reveal {
       animation: mcAnswerReveal 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+    @media (max-width: 1023px) {
+      #hierarchy-sidebar {
+        padding-top: max(env(safe-area-inset-top), 38px) !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen antialiased selection:bg-indigo-200 dark:selection:bg-indigo-800">
@@ -1115,8 +1120,8 @@
     <footer class="shrink-0 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 sm:px-4 py-1 sm:py-1.5" style="padding-bottom: max(env(safe-area-inset-bottom), 4px);">
       <div class="max-w-[1600px] mx-auto flex flex-row items-center justify-between gap-2 text-[9px] sm:text-[11px] text-slate-400 dark:text-slate-500 leading-none">
         <p class="truncate min-w-0">
-          <span class="sm:hidden">모든 학습 자료의 저작권은 원 제작자에게 있습니다. · v2026.3.7</span>
-          <span class="hidden sm:inline">본 앱에 등록되는 모든 문제, 텍스트, 사진 등 학습 자료의 저작권은 원 제작자에게 있습니다. <span class="opacity-60 ml-1">· v2026.3.7</span></span>
+          <span class="sm:hidden">모든 학습 자료의 저작권은 원 제작자에게 있습니다. · v2026.3.8</span>
+          <span class="hidden sm:inline">본 앱에 등록되는 모든 문제, 텍스트, 사진 등 학습 자료의 저작권은 원 제작자에게 있습니다. <span class="opacity-60 ml-1">· v2026.3.8</span></span>
         </p>
         <button id="btn-open-feedback" type="button" class="inline-flex items-center gap-1 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950 text-slate-500 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-bold transition shrink-0 whitespace-nowrap">
           <i data-lucide="message-circle-warning" class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5"></i>
