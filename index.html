@@ -1132,8 +1132,8 @@
     <footer class="shrink-0 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 sm:px-4 py-1 sm:py-1.5" style="padding-bottom: max(env(safe-area-inset-bottom), 4px);">
       <div class="max-w-[1600px] mx-auto flex flex-row items-center justify-between gap-2 text-[9px] sm:text-[11px] text-slate-400 dark:text-slate-500 leading-none">
         <p class="truncate min-w-0">
-          <span class="sm:hidden">모든 학습 자료의 저작권은 원 제작자에게 있습니다. · v2026.4.2</span>
-          <span class="hidden sm:inline">본 앱에 등록되는 모든 문제, 텍스트, 사진 등 학습 자료의 저작권은 원 제작자에게 있습니다. <span class="opacity-60 ml-1">· v2026.4.2</span></span>
+          <span class="sm:hidden">모든 학습 자료의 저작권은 원 제작자에게 있습니다. · v2026.4.3</span>
+          <span class="hidden sm:inline">본 앱에 등록되는 모든 문제, 텍스트, 사진 등 학습 자료의 저작권은 원 제작자에게 있습니다. <span class="opacity-60 ml-1">· v2026.4.3</span></span>
         </p>
         <button id="btn-open-feedback" type="button" class="inline-flex items-center gap-1 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950 text-slate-500 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-bold transition shrink-0 whitespace-nowrap">
           <i data-lucide="message-circle-warning" class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5"></i>
@@ -2654,10 +2654,6 @@
                 <div class="space-y-2">
                   <div class="flex items-center justify-between">
                     <span class="text-xs font-bold text-slate-500">1단계 · Base 선택 (다중 선택 가능)</span>
-                    <div class="flex items-center gap-1.5">
-                      <button type="button" id="btn-test-base-all" class="px-2 py-1 bg-[#EFF1F4] hover:bg-slate-200 dark:bg-slate-800 text-[11px] font-bold text-slate-700 dark:text-slate-200">Base 전체</button>
-                      <button type="button" id="btn-test-base-clear" class="px-2 py-1 bg-[#EFF1F4] hover:bg-slate-200 dark:bg-slate-800 text-[11px] font-bold text-slate-700 dark:text-slate-200">해제</button>
-                    </div>
                   </div>
                   <div class="flex flex-wrap gap-1.5">${basePillsHtml}</div>
                 </div>
@@ -2665,10 +2661,6 @@
                 <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="text-xs font-bold text-slate-500">2단계 · Layer / Unit 선택 (단원별 비율 배분 미리보기)</span>
-                    <div class="flex items-center gap-1.5">
-                      <button type="button" id="btn-test-select-all" class="px-2 py-1 bg-[#EFF1F4] hover:bg-slate-200 dark:bg-slate-800 text-[11px] font-bold text-slate-700 dark:text-slate-200">단원 전체 선택</button>
-                      <button type="button" id="btn-test-clear-all" class="px-2 py-1 bg-[#EFF1F4] hover:bg-slate-200 dark:bg-slate-800 text-[11px] font-bold text-slate-700 dark:text-slate-200">전체 해제</button>
-                    </div>
                   </div>
 
                   <div class="flex flex-wrap items-center gap-1.5 pb-1">
@@ -3904,7 +3896,7 @@
               });
               card.lastEditedBy = CURRENT_USER;
             }
-            Object.assign(card, { subjectId, profId, chapterId, front, back, tags, sharedGroupId, starred });
+            Object.assign(card, { subjectId, profId, chapterId, front, back, tags, sharedGroupId, starred, updatedAt: new Date().toISOString() });
             showToast('카드가 수정되었습니다 (수정 이력 기록됨).', 'success');
           }
         } else {
@@ -3920,6 +3912,7 @@
             starred,
             sharedGroupId,
             author: CURRENT_USER,
+            updatedAt: new Date().toISOString(),
             likes: 0,
             srs: { reps: 0, intervalDays: 0, ease: 2.5, dueAt: nowMs(), lastResult: null },
             comments: []
@@ -3928,7 +3921,10 @@
         }
         const savedCard = ui.editingCardId ? state.cards.find(c => c.id === ui.editingCardId) : state.cards[0];
         saveState();
-        if (savedCard) syncUpsertCards([savedCard]);
+        if (savedCard) {
+          if (!savedCard.studyOnly) syncPersonalUpsert([savedCard]);
+          if (savedCard.sharedGroupId) syncUpsertCards([savedCard]);
+        }
         closeEditorModal();
         renderAll();
       }
@@ -5178,7 +5174,7 @@
           existing.front = row.front;
           existing.back = row.back || '';
           existing.tags = Array.isArray(row.tags) ? row.tags : [];
-          existing.starred = !!row.starred;
+          if (existing.studyOnly) existing.starred = !!row.starred;
           existing.comments = Array.isArray(row.comments) ? row.comments : [];
           existing.author = row.author || existing.author;
           const matchedGrp = ensureGroupForRoomCode(row.room_code || sbConfig.room); existing.sharedGroupId = matchedGrp.id;
@@ -5392,6 +5388,21 @@
             await client.from('mc_cards').upsert(rows.slice(i, i + chunkSize), { onConflict: 'id' });
           }
         } catch (e) {}
+      }
+
+      function syncCardStarChange(cardsArr) {
+        const nowIso = new Date().toISOString();
+        const personal = [];
+        const shared = [];
+        (cardsArr || []).forEach(c => {
+          if (!c) return;
+          c.updatedAt = nowIso;
+          if (!c.studyOnly) personal.push(c);
+          if (c.sharedGroupId) shared.push(c);
+        });
+        saveState();
+        if (personal.length) syncPersonalUpsert(personal);
+        if (shared.length) syncUpsertCards(shared);
       }
 
       async function syncPersonalDelete(localCardIds) {
@@ -7647,9 +7658,10 @@
           if (window.lucide) lucide.createIcons();
         });
         document.getElementById('btn-bulk-star').addEventListener('click', () => {
-          state.cards.forEach(c => { if (ui.selectedCardIds.has(c.id)) c.starred = true; });
+          const changed = [];
+          state.cards.forEach(c => { if (ui.selectedCardIds.has(c.id)) { c.starred = true; changed.push(c); } });
           ui.selectedCardIds.clear();
-          saveState();
+          syncCardStarChange(changed);
           renderAll();
           showToast('선택한 카드를 핵심 암기(⭐)로 표시했습니다.', 'success');
         });
@@ -7732,7 +7744,7 @@
           const star = e.target.closest('[data-star-card]');
           if (star) {
             const card = state.cards.find(c => c.id === star.dataset.starCard);
-            if (card) { card.starred = !card.starred; saveState(); renderAll(); }
+            if (card) { card.starred = !card.starred; syncCardStarChange([card]); renderAll(); }
             return;
           }
           const edit = e.target.closest('[data-edit-card]');
@@ -7817,7 +7829,7 @@
         });
         document.getElementById('btn-study-star').addEventListener('click', () => {
           const card = state.cards.find(c => c.id === ui.studyQueue[ui.studyIndex]);
-          if (card) { card.starred = !card.starred; saveState(); renderAll(); }
+          if (card) { card.starred = !card.starred; syncCardStarChange([card]); renderAll(); }
         });
         document.getElementById('btn-study-comments').addEventListener('click', () => {
           const cardId = ui.studyQueue[ui.studyIndex];
@@ -7852,7 +7864,7 @@
             openEditorModal(ui.studyQueue[ui.studyIndex]);
           } else if (e.key.toLowerCase() === 's') {
             const card = state.cards.find(c => c.id === ui.studyQueue[ui.studyIndex]);
-            if (card) { card.starred = !card.starred; saveState(); renderAll(); }
+            if (card) { card.starred = !card.starred; syncCardStarChange([card]); renderAll(); }
           }
         });
 
@@ -8749,28 +8761,6 @@
             }
             renderTestView(); return;
           }
-          if (e.target.closest('#btn-test-base-all')) {
-            state.taxonomy.forEach(s => testState.selectedBases.add(s.id));
-            renderTestView(); return;
-          }
-          if (e.target.closest('#btn-test-base-clear')) {
-            testState.selectedBases.clear();
-            renderTestView(); return;
-          }
-          if (e.target.closest('#btn-test-select-all')) {
-            state.taxonomy.forEach(s => {
-              if (!testState.selectedBases.has(s.id)) return;
-              (s.professors || []).forEach(p => (p.chapters || []).forEach(c => testState.selectedChaps.add(c.id)));
-            });
-            renderTestView(); return;
-          }
-          if (e.target.closest('#btn-test-clear-all')) {
-            state.taxonomy.forEach(s => {
-              if (!testState.selectedBases.has(s.id)) return;
-              (s.professors || []).forEach(p => (p.chapters || []).forEach(c => testState.selectedChaps.delete(c.id)));
-            });
-            renderTestView(); return;
-          }
           const poolBtn = e.target.closest('[data-test-pool]');
           if (poolBtn) {
             testState.poolFilter = poolBtn.dataset.testPool;
@@ -8837,8 +8827,7 @@
             state.cards.forEach(c => {
               if (!c.studyOnly && wrongIds.has(c.id) && !c.starred) { c.starred = true; changed.push(c); }
             });
-            saveState();
-            if (changed.length && typeof syncPersonalUpsert === 'function') syncPersonalUpsert(changed);
+            syncCardStarChange(changed);
             renderSidebar();
             showToast(`오답 ${wrongIds.size}장을 ★ 핵심 암기에 추가했습니다!`, 'success');
             return;
@@ -8879,8 +8868,7 @@
               state.cards.forEach(c => {
                 if (!c.studyOnly && wrongSet.has(c.id) && !c.starred) { c.starred = true; changed.push(c); }
               });
-              saveState();
-              if (changed.length && typeof syncPersonalUpsert === 'function') syncPersonalUpsert(changed);
+              syncCardStarChange(changed);
               renderSidebar();
               showToast(`해당 시험 오답 ${wrongSet.size}장을 ★ 핵심 암기에 추가했습니다!`, 'success');
             }
