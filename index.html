@@ -1002,8 +1002,17 @@
 
           <div id="admin-status-banner" class="hidden p-3.5 rounded-2xl text-xs font-semibold"></div>
 
+          <!-- Admin Sub-Tabs -->
+          <div id="admin-subtabs" class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+            <button type="button" data-admin-tab="overview" class="px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition bg-indigo-600 text-white">요약 · DB</button>
+            <button type="button" data-admin-tab="users" class="px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">인원 <span id="admin-tab-badge-users" class="ml-1 opacity-75">0</span></button>
+            <button type="button" data-admin-tab="rooms" class="px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">스터디 방 <span id="admin-tab-badge-rooms" class="ml-1 opacity-75">0</span></button>
+            <button type="button" data-admin-tab="decks" class="px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">덱 현황 <span id="admin-tab-badge-decks" class="ml-1 opacity-75">0</span></button>
+            <button type="button" data-admin-tab="inbox" class="px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">공지 · 제보 <span id="admin-tab-badge-inbox" class="ml-1 opacity-75">0</span></button>
+          </div>
+
           <!-- DB Storage Quota Monitor (500 MB Supabase Free Limit) -->
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
+          <div id="admin-panel-overview" class="admin-subpanel bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h2 class="text-sm font-extrabold flex items-center gap-1.5">
@@ -1033,7 +1042,7 @@
           </div>
 
           <!-- Section 1: Connected Members Table -->
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
+          <div id="admin-panel-users" class="admin-subpanel hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <h2 class="text-sm font-extrabold flex items-center gap-1.5">
                 <i data-lucide="users" class="w-4 h-4 text-indigo-500"></i> 접속 인원 목록 (실시간 차단 가능)
@@ -1062,10 +1071,11 @@
                 <tbody id="admin-users-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
               </table>
             </div>
+            <div id="admin-users-more" class="hidden pt-2 text-center"></div>
           </div>
 
           <!-- Section 2: Study Rooms & Members Management -->
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
+          <div id="admin-panel-rooms" class="admin-subpanel hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <h2 class="text-sm font-extrabold flex items-center gap-1.5">
                 <i data-lucide="door-open" class="w-4 h-4 text-violet-500"></i> 생성된 스터디 방 &amp; 참여 인원 관리
@@ -1074,10 +1084,11 @@
               <input id="admin-room-search" type="text" placeholder="방 이름, 초대 코드, 방장, 멤버 검색..." class="w-full sm:w-64 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-1.5 text-xs" />
             </div>
             <div id="admin-rooms-list" class="space-y-2.5"></div>
+            <div id="admin-rooms-more" class="hidden pt-2 text-center"></div>
           </div>
 
           <!-- Section 3: All Created Decks & Cards Monitor -->
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
+          <div id="admin-panel-decks" class="admin-subpanel hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <h2 class="text-sm font-extrabold flex items-center gap-1.5">
                 <i data-lucide="layers" class="w-4 h-4 text-emerald-500"></i> 생성된 전체 Unit 현황 (방 · Base · Layer · Unit별)
@@ -1093,8 +1104,10 @@
               </div>
             </div>
             <div id="admin-decks-list" class="space-y-2.5"></div>
+            <div id="admin-decks-more" class="hidden pt-2 text-center"></div>
           </div>
 
+          <div id="admin-panel-inbox" class="admin-subpanel hidden space-y-5">
           <!-- Section 4: Admin Notices & Patch Notes Publisher -->
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
@@ -1123,6 +1136,8 @@
               <span id="admin-feedback-count" class="text-xs font-bold text-slate-400">0건</span>
             </div>
             <div id="admin-feedback-list" class="space-y-2"></div>
+            <div id="admin-feedback-more" class="hidden pt-2 text-center"></div>
+          </div>
           </div>
         </section>
       </main>
@@ -1132,8 +1147,8 @@
     <footer class="shrink-0 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 sm:px-4 py-1 sm:py-1.5" style="padding-bottom: max(env(safe-area-inset-bottom), 4px);">
       <div class="max-w-[1600px] mx-auto flex flex-row items-center justify-between gap-2 text-[9px] sm:text-[11px] text-slate-400 dark:text-slate-500 leading-none">
         <p class="truncate min-w-0">
-          <span class="sm:hidden">모든 학습 자료의 저작권은 원 제작자에게 있습니다. · v2026.4.3</span>
-          <span class="hidden sm:inline">본 앱에 등록되는 모든 문제, 텍스트, 사진 등 학습 자료의 저작권은 원 제작자에게 있습니다. <span class="opacity-60 ml-1">· v2026.4.3</span></span>
+          <span class="sm:hidden">모든 학습 자료의 저작권은 원 제작자에게 있습니다. · v2026.4.4</span>
+          <span class="hidden sm:inline">본 앱에 등록되는 모든 문제, 텍스트, 사진 등 학습 자료의 저작권은 원 제작자에게 있습니다. <span class="opacity-60 ml-1">· v2026.4.4</span></span>
         </p>
         <button id="btn-open-feedback" type="button" class="inline-flex items-center gap-1 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950 text-slate-500 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-bold transition shrink-0 whitespace-nowrap">
           <i data-lucide="message-circle-warning" class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5"></i>
@@ -6221,6 +6236,7 @@
             loaded: true,
             deckPreviewCache: {}
           };
+          prepareAdminAggregates();
           renderAdminView();
         } catch (err) {
           banner.classList.remove('hidden');
@@ -6237,69 +6253,18 @@
         } catch (e) { return '-'; }
       }
 
-      function renderAdminView() {
-        const uQuery = (document.getElementById('admin-user-search')?.value || '').trim().toLowerCase();
-        const uStatus = document.getElementById('admin-user-status-filter')?.value || 'all';
-        const rQuery = (document.getElementById('admin-room-search')?.value || '').trim().toLowerCase();
-        const dQuery = (document.getElementById('admin-deck-search')?.value || '').trim().toLowerCase();
-        const dScope = document.getElementById('admin-deck-scope')?.value || 'all';
+      const adminUi = { tab: 'overview', userLimit: 30, roomLimit: 30, deckLimit: 30, feedbackLimit: 30, dbRendered: false };
 
+      function prepareAdminAggregates() {
         const members = adminData.members || [];
         const groups = adminData.groups || [];
         const cards = adminData.cards || [];
-        const blockedCount = members.filter(m => m.status === 'blocked').length;
-
         const sharedCards = cards.filter(c => c.room_code && !String(c.room_code).startsWith('PERSONAL::'));
         const personalCards = cards.filter(c => String(c.room_code || '').startsWith('PERSONAL::'));
         const sharedRoomCodes = new Set([
           ...groups.map(g => g.room_code).filter(Boolean),
           ...sharedCards.map(c => c.room_code).filter(Boolean)
         ]);
-
-        document.getElementById('admin-stat-users').textContent = `${members.length}명`;
-        document.getElementById('admin-stat-blocked').textContent = `${blockedCount}명`;
-        document.getElementById('admin-stat-rooms').textContent = `${sharedRoomCodes.size}개`;
-        document.getElementById('admin-stat-cards').textContent = `${cards.length.toLocaleString()}장`;
-        const subEl = document.getElementById('admin-stat-cards-sub');
-        if (subEl) subEl.textContent = `스터디 공유 ${sharedCards.length.toLocaleString()}장 · 개인 ${personalCards.length.toLocaleString()}장`;
-
-        // Render Members Table
-        const filteredMembers = members.filter(m => {
-          if (uStatus === 'blocked' && m.status !== 'blocked') return false;
-          if (uStatus === 'active' && m.status === 'blocked') return false;
-          return !uQuery || `${m.name} ${m.student_id} ${m.last_room}`.toLowerCase().includes(uQuery);
-        });
-        const tbody = document.getElementById('admin-users-tbody');
-        if (!filteredMembers.length) {
-          tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-400">접속 기록이 없습니다.</td></tr>';
-        } else {
-          tbody.innerHTML = filteredMembers.map(m => {
-            const isBlocked = m.status === 'blocked';
-            const isMe = m.student_id === sbConfig.studentId;
-            return `
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                <td class="py-2.5 pr-3 font-bold text-slate-900 dark:text-white">${escapeHtml(m.name)} ${isMe ? '<span class="text-[10px] px-1.5 py-0.2 rounded bg-indigo-100 text-indigo-700 ml-1">나</span>' : ''}</td>
-                <td class="py-2.5 pr-3 font-mono text-slate-600 dark:text-slate-300">${escapeHtml(m.student_id)}</td>
-                <td class="py-2.5 pr-3 font-mono text-[11px] text-slate-500">${escapeHtml(m.last_room || '-')}</td>
-                <td class="py-2.5 pr-3 text-slate-500">${formatShortTime(m.last_seen)}</td>
-                <td class="py-2.5 pr-3">
-                  ${isBlocked
-                    ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">차단됨</span>'
-                    : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">정상</span>'}
-                </td>
-                <td class="py-2.5 text-right whitespace-nowrap">
-                  ${isMe ? '<span class="text-[11px] text-slate-400">관리자</span>' : (
-                    isBlocked
-                      ? `<button type="button" data-admin-unblock="${escapeHtml(m.student_id)}" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-[11px] transition">차단 해제</button>`
-                      : `<button type="button" data-admin-block="${escapeHtml(m.student_id)}" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] transition">즉시 차단</button>`
-                  )}
-                </td>
-              </tr>
-            `;
-          }).join('');
-        }
-
-        // Build Study Rooms list (combining mc_groups + any legacy shared room_codes in mc_cards)
         const roomCardCounts = {};
         sharedCards.forEach(c => { roomCardCounts[c.room_code] = (roomCardCounts[c.room_code] || 0) + 1; });
         const groupMap = new Map();
@@ -6333,52 +6298,6 @@
             });
           }
         });
-        const allRoomsList = Array.from(groupMap.values()).filter(r => {
-          if (!rQuery) return true;
-          const memTxt = r.members.map(m => `${m.name || ''} ${m.studentId || ''}`).join(' ');
-          return `${r.name} ${r.room_code} ${r.owner_name} ${memTxt}`.toLowerCase().includes(rQuery);
-        });
-
-        const roomsBadge = document.getElementById('admin-rooms-count-badge');
-        if (roomsBadge) roomsBadge.textContent = `${allRoomsList.length}개`;
-        const roomsEl = document.getElementById('admin-rooms-list');
-        if (roomsEl) {
-          if (!allRoomsList.length) {
-            roomsEl.innerHTML = '<div class="py-6 text-center text-xs text-slate-400">생성된 스터디 방이 없습니다.</div>';
-          } else {
-            roomsEl.innerHTML = allRoomsList.map(r => `
-              <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 space-y-2.5">
-                <div class="flex flex-wrap items-start justify-between gap-2">
-                  <div class="space-y-0.5 min-w-0">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                      <span class="px-2 py-0.5 rounded-md bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300 font-mono text-[11px] font-extrabold">${escapeHtml(r.room_code)}</span>
-                      <span class="font-extrabold text-sm text-slate-900 dark:text-white">${escapeHtml(r.name)}</span>
-                      <span class="text-[11px] font-bold text-slate-500">· 멤버 ${r.members.length}명 · 공유 카드 ${r.cardCount.toLocaleString()}장</span>
-                    </div>
-                    <div class="text-[11px] text-slate-500">
-                      방장: <strong>${escapeHtml(r.owner_name)}</strong> · 최근 활동 ${formatShortTime(r.updated_at)}
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-1.5 shrink-0">
-                    <button type="button" data-admin-filter-room="${escapeHtml(r.room_code)}" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-bold hover:bg-indigo-50 transition">이 방 덱 보기</button>
-                    <button type="button" data-admin-del-room="${escapeHtml(r.room_code)}" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-bold transition">방 삭제</button>
-                  </div>
-                </div>
-                <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-200/70 dark:border-slate-800">
-                  ${r.members.length ? r.members.map(m => `
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200">
-                      ${m.role === '방장' ? '<span class="text-[10px] font-extrabold text-indigo-600">방장</span>' : ''}
-                      <span>${escapeHtml(m.name || m.studentId || '멤버')}</span>
-                      ${r.inGroupsTable && m.role !== '방장' ? `<button type="button" data-admin-kick-member="${escapeHtml(r.room_code)}||${escapeHtml(m.name || '')}" class="ml-0.5 text-slate-400 hover:text-rose-600 font-extrabold" title="방에서 강제 퇴장">×</button>` : ''}
-                    </span>
-                  `).join('') : '<span class="text-[11px] text-slate-400">등록된 참여 인원 없음</span>'}
-                </div>
-              </div>
-            `).join('');
-          }
-        }
-
-        // Group All Real Cards by Room -> Subject -> Professor -> Chapter
         const deckMap = new Map();
         cards.forEach(c => {
           const roomCode = c.room_code || '기본';
@@ -6405,47 +6324,187 @@
           if (c.updated_by) entry.authors.add(c.updated_by);
           if (c.updated_at && c.updated_at > entry.latestAt) entry.latestAt = c.updated_at;
         });
+        const allDecks = Array.from(deckMap.values())
+          .map(d => ({
+            ...d,
+            authorsText: Array.from(d.authors).join(', ') || '-',
+            searchHay: `${d.room} ${d.roomLabel} ${d.subject} ${d.prof} ${d.chapter} ${Array.from(d.authors).join(' ')}`.toLowerCase()
+          }))
+          .sort((a, b) => (b.latestAt || '').localeCompare(a.latestAt || ''));
 
-        const decks = Array.from(deckMap.values()).filter(d => {
-          if (dScope === 'shared' && d.isPersonal) return false;
-          if (dScope === 'personal' && !d.isPersonal) return false;
-          if (!dQuery) return true;
-          const hay = `${d.room} ${d.roomLabel} ${d.subject} ${d.prof} ${d.chapter} ${Array.from(d.authors).join(' ')}`.toLowerCase();
-          return hay.includes(dQuery);
-        }).sort((a, b) => (b.latestAt || '').localeCompare(a.latestAt || ''));
+        adminData._agg = {
+          blockedCount: members.filter(m => m.status === 'blocked').length,
+          sharedCount: sharedCards.length,
+          personalCount: personalCards.length,
+          roomsCount: sharedRoomCodes.size,
+          allRoomsList: Array.from(groupMap.values()),
+          allDecks
+        };
+      }
 
-        const decksBadge = document.getElementById('admin-decks-count-badge');
-        if (decksBadge) decksBadge.textContent = `${decks.length}개`;
+      function renderAdminUsersSection() {
+        const uQuery = (document.getElementById('admin-user-search')?.value || '').trim().toLowerCase();
+        const uStatus = document.getElementById('admin-user-status-filter')?.value || 'all';
+        const members = adminData.members || [];
+        const filtered = members.filter(m => {
+          if (uStatus === 'blocked' && m.status !== 'blocked') return false;
+          if (uStatus === 'active' && m.status === 'blocked') return false;
+          return !uQuery || `${m.name} ${m.student_id} ${m.last_room}`.toLowerCase().includes(uQuery);
+        });
+        const tbody = document.getElementById('admin-users-tbody');
+        const moreEl = document.getElementById('admin-users-more');
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-400">접속 기록이 없습니다.</td></tr>';
+          if (moreEl) moreEl.classList.add('hidden');
+          return;
+        }
+        const visible = filtered.slice(0, adminUi.userLimit);
+        tbody.innerHTML = visible.map(m => {
+          const isBlocked = m.status === 'blocked';
+          const isMe = m.student_id === sbConfig.studentId;
+          return `
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+              <td class="py-2.5 pr-3 font-bold text-slate-900 dark:text-white">${escapeHtml(m.name)} ${isMe ? '<span class="text-[10px] px-1.5 py-0.2 rounded bg-indigo-100 text-indigo-700 ml-1">나</span>' : ''}</td>
+              <td class="py-2.5 pr-3 font-mono text-slate-600 dark:text-slate-300">${escapeHtml(m.student_id)}</td>
+              <td class="py-2.5 pr-3 font-mono text-[11px] text-slate-500">${escapeHtml(m.last_room || '-')}</td>
+              <td class="py-2.5 pr-3 text-slate-500">${formatShortTime(m.last_seen)}</td>
+              <td class="py-2.5 pr-3">
+                ${isBlocked
+                  ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">차단됨</span>'
+                  : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">정상</span>'}
+              </td>
+              <td class="py-2.5 text-right whitespace-nowrap">
+                ${isMe ? '<span class="text-[11px] text-slate-400">관리자</span>' : (
+                  isBlocked
+                    ? `<button type="button" data-admin-unblock="${escapeHtml(m.student_id)}" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-[11px] transition">차단 해제</button>`
+                    : `<button type="button" data-admin-block="${escapeHtml(m.student_id)}" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] transition">즉시 차단</button>`
+                )}
+              </td>
+            </tr>
+          `;
+        }).join('');
+        if (moreEl) {
+          if (filtered.length > visible.length) {
+            moreEl.classList.remove('hidden');
+            moreEl.innerHTML = `<button type="button" data-admin-load-more="users" class="px-4 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-xs font-bold text-slate-700 dark:text-slate-200">더 보기 (${visible.length} / ${filtered.length}명)</button>`;
+          } else {
+            moreEl.classList.add('hidden');
+          }
+        }
+      }
 
-        const decksEl = document.getElementById('admin-decks-list');
-        if (!decks.length) {
-          decksEl.innerHTML = '<div class="py-8 text-center text-xs text-slate-400">조건에 맞는 덱이 없습니다.</div>';
-        } else {
-          decksEl.innerHTML = decks.map((d, idx) => `
-            <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 space-y-2">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="space-y-0.5 min-w-0">
-                  <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-                    <span class="px-2 py-0.5 rounded-md font-bold ${d.isPersonal ? 'bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300' : 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-mono'}">${escapeHtml(d.roomLabel)}</span>
-                    <span class="font-bold text-slate-800 dark:text-slate-100">${escapeHtml(d.subject)}</span>
-                    <span class="text-slate-400">›</span>
-                    <span class="font-semibold text-slate-600 dark:text-slate-300">${escapeHtml(d.prof)}</span>
-                    <span class="text-slate-400">›</span>
-                    <span class="text-slate-600 dark:text-slate-300">${escapeHtml(d.chapter)}</span>
-                  </div>
-                  <div class="text-[11px] text-slate-500">
-                    카드 <strong>${d.cardCount.toLocaleString()}장</strong> · 참여자: ${escapeHtml(Array.from(d.authors).join(', ') || '-')} · 최근 수정 ${formatShortTime(d.latestAt)}
-                  </div>
+      function renderAdminRoomsSection() {
+        const rQuery = (document.getElementById('admin-room-search')?.value || '').trim().toLowerCase();
+        const agg = adminData._agg || { allRoomsList: [] };
+        const filtered = agg.allRoomsList.filter(r => {
+          if (!rQuery) return true;
+          const memTxt = r.members.map(m => `${m.name || ''} ${m.studentId || ''}`).join(' ');
+          return `${r.name} ${r.room_code} ${r.owner_name} ${memTxt}`.toLowerCase().includes(rQuery);
+        });
+        const roomsBadge = document.getElementById('admin-rooms-count-badge');
+        if (roomsBadge) roomsBadge.textContent = `${filtered.length}개`;
+        const roomsEl = document.getElementById('admin-rooms-list');
+        const moreEl = document.getElementById('admin-rooms-more');
+        if (!roomsEl) return;
+        if (!filtered.length) {
+          roomsEl.innerHTML = '<div class="py-6 text-center text-xs text-slate-400">생성된 스터디 방이 없습니다.</div>';
+          if (moreEl) moreEl.classList.add('hidden');
+          return;
+        }
+        const visible = filtered.slice(0, adminUi.roomLimit);
+        roomsEl.innerHTML = visible.map(r => `
+          <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 space-y-2.5">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="space-y-0.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300 font-mono text-[11px] font-extrabold">${escapeHtml(r.room_code)}</span>
+                  <span class="font-extrabold text-sm text-slate-900 dark:text-white">${escapeHtml(r.name)}</span>
+                  <span class="text-[11px] font-bold text-slate-500">· 멤버 ${r.members.length}명 · 공유 카드 ${r.cardCount.toLocaleString()}장</span>
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" data-admin-toggle-deck="deck-prev-${idx}" data-admin-deck-key="${escapeHtml(d.key)}" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-bold hover:bg-slate-100 transition">카드 보기</button>
-                  <button type="button" data-admin-del-deck="${escapeHtml(d.key)}" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-bold transition">덱 삭제</button>
+                <div class="text-[11px] text-slate-500">
+                  방장: <strong>${escapeHtml(r.owner_name)}</strong> · 최근 활동 ${formatShortTime(r.updated_at)}
                 </div>
               </div>
-              <div id="deck-prev-${idx}" class="hidden pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1.5 max-h-72 overflow-y-auto custom-scroll"></div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-admin-filter-room="${escapeHtml(r.room_code)}" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-bold hover:bg-indigo-50 transition">이 방 덱 보기</button>
+                <button type="button" data-admin-del-room="${escapeHtml(r.room_code)}" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-bold transition">방 삭제</button>
+              </div>
             </div>
-          `).join('');
+            <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-200/70 dark:border-slate-800">
+              ${r.members.length ? r.members.map(m => `
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200">
+                  ${m.role === '방장' ? '<span class="text-[10px] font-extrabold text-indigo-600">방장</span>' : ''}
+                  <span>${escapeHtml(m.name || m.studentId || '멤버')}</span>
+                  ${r.inGroupsTable && m.role !== '방장' ? `<button type="button" data-admin-kick-member="${escapeHtml(r.room_code)}||${escapeHtml(m.name || '')}" class="ml-0.5 text-slate-400 hover:text-rose-600 font-extrabold" title="방에서 강제 퇴장">×</button>` : ''}
+                </span>
+              `).join('') : '<span class="text-[11px] text-slate-400">등록된 참여 인원 없음</span>'}
+            </div>
+          </div>
+        `).join('');
+        if (moreEl) {
+          if (filtered.length > visible.length) {
+            moreEl.classList.remove('hidden');
+            moreEl.innerHTML = `<button type="button" data-admin-load-more="rooms" class="px-4 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-xs font-bold text-slate-700 dark:text-slate-200">더 보기 (${visible.length} / ${filtered.length}개)</button>`;
+          } else {
+            moreEl.classList.add('hidden');
+          }
         }
+      }
+
+      function renderAdminDecksSection() {
+        const dQuery = (document.getElementById('admin-deck-search')?.value || '').trim().toLowerCase();
+        const dScope = document.getElementById('admin-deck-scope')?.value || 'all';
+        const agg = adminData._agg || { allDecks: [] };
+        const decks = agg.allDecks.filter(d => {
+          if (dScope === 'shared' && d.isPersonal) return false;
+          if (dScope === 'personal' && !d.isPersonal) return false;
+          return !dQuery || d.searchHay.includes(dQuery);
+        });
+        const decksBadge = document.getElementById('admin-decks-count-badge');
+        if (decksBadge) decksBadge.textContent = `${decks.length}개`;
+        const decksEl = document.getElementById('admin-decks-list');
+        const moreEl = document.getElementById('admin-decks-more');
+        if (!decks.length) {
+          decksEl.innerHTML = '<div class="py-8 text-center text-xs text-slate-400">조건에 맞는 덱이 없습니다.</div>';
+          if (moreEl) moreEl.classList.add('hidden');
+          return;
+        }
+        const visible = decks.slice(0, adminUi.deckLimit);
+        decksEl.innerHTML = visible.map((d, idx) => `
+          <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="space-y-0.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                  <span class="px-2 py-0.5 rounded-md font-bold ${d.isPersonal ? 'bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300' : 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-mono'}">${escapeHtml(d.roomLabel)}</span>
+                  <span class="font-bold text-slate-800 dark:text-slate-100">${escapeHtml(d.subject)}</span>
+                  <span class="text-slate-400">›</span>
+                  <span class="font-semibold text-slate-600 dark:text-slate-300">${escapeHtml(d.prof)}</span>
+                  <span class="text-slate-400">›</span>
+                  <span class="text-slate-600 dark:text-slate-300">${escapeHtml(d.chapter)}</span>
+                </div>
+                <div class="text-[11px] text-slate-500">
+                  카드 <strong>${d.cardCount.toLocaleString()}장</strong> · 참여자: ${escapeHtml(d.authorsText)} · 최근 수정 ${formatShortTime(d.latestAt)}
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-admin-toggle-deck="deck-prev-${idx}" data-admin-deck-key="${escapeHtml(d.key)}" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-bold hover:bg-slate-100 transition">카드 보기</button>
+                <button type="button" data-admin-del-deck="${escapeHtml(d.key)}" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-bold transition">덱 삭제</button>
+              </div>
+            </div>
+            <div id="deck-prev-${idx}" class="hidden pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1.5 max-h-72 overflow-y-auto custom-scroll"></div>
+          </div>
+        `).join('');
+        if (moreEl) {
+          if (decks.length > visible.length) {
+            moreEl.classList.remove('hidden');
+            moreEl.innerHTML = `<button type="button" data-admin-load-more="decks" class="px-4 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-xs font-bold text-slate-700 dark:text-slate-200">더 보기 (${visible.length} / ${decks.length}개)</button>`;
+          } else {
+            moreEl.classList.add('hidden');
+          }
+        }
+      }
+
+      function renderAdminInboxSection() {
         const adminNotices = adminData.notices || [];
         const nCountEl = document.getElementById('admin-notice-count');
         const nListEl = document.getElementById('admin-notices-list');
@@ -6474,12 +6533,15 @@
         const feedbacks = adminData.feedbacks || [];
         const fbCountEl = document.getElementById('admin-feedback-count');
         const fbListEl = document.getElementById('admin-feedback-list');
+        const fbMoreEl = document.getElementById('admin-feedback-more');
         if (fbCountEl) fbCountEl.textContent = `${feedbacks.length}건`;
         if (fbListEl) {
           if (!feedbacks.length) {
             fbListEl.innerHTML = '<div class="py-6 text-center text-xs text-slate-400">접수된 익명 제보가 아직 없습니다.</div>';
+            if (fbMoreEl) fbMoreEl.classList.add('hidden');
           } else {
-            fbListEl.innerHTML = feedbacks.map(fb => {
+            const visible = feedbacks.slice(0, adminUi.feedbackLimit);
+            fbListEl.innerHTML = visible.map(fb => {
               const isDone = fb.status === 'done';
               return `
                 <div class="p-3 rounded-2xl border ${isDone ? 'border-slate-200 dark:border-slate-800 opacity-65' : 'border-amber-200 dark:border-amber-800/70 bg-amber-50/40 dark:bg-amber-950/20'} flex flex-col sm:flex-row sm:items-start justify-between gap-2">
@@ -6498,10 +6560,64 @@
                 </div>
               `;
             }).join('');
+            if (fbMoreEl) {
+              if (feedbacks.length > visible.length) {
+                fbMoreEl.classList.remove('hidden');
+                fbMoreEl.innerHTML = `<button type="button" data-admin-load-more="feedback" class="px-4 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-xs font-bold text-slate-700 dark:text-slate-200">더 보기 (${visible.length} / ${feedbacks.length}건)</button>`;
+              } else {
+                fbMoreEl.classList.add('hidden');
+              }
+            }
           }
         }
-        try { const _cachedDb = JSON.parse(localStorage.getItem(ADMIN_DB_CACHE_KEY) || 'null'); if (_cachedDb) renderAdminDbUsage(_cachedDb); } catch (e) {}
-        if (window.lucide) lucide.createIcons();
+      }
+
+      function renderAdminView() {
+        if (!adminData._agg) prepareAdminAggregates();
+        const agg = adminData._agg;
+        const members = adminData.members || [];
+        const cards = adminData.cards || [];
+
+        document.getElementById('admin-stat-users').textContent = `${members.length}명`;
+        document.getElementById('admin-stat-blocked').textContent = `${agg.blockedCount}명`;
+        document.getElementById('admin-stat-rooms').textContent = `${agg.roomsCount}개`;
+        document.getElementById('admin-stat-cards').textContent = `${cards.length.toLocaleString()}장`;
+        const subEl = document.getElementById('admin-stat-cards-sub');
+        if (subEl) subEl.textContent = `스터디 공유 ${agg.sharedCount.toLocaleString()}장 · 개인 ${agg.personalCount.toLocaleString()}장`;
+
+        const bUsers = document.getElementById('admin-tab-badge-users');
+        if (bUsers) bUsers.textContent = members.length;
+        const bRooms = document.getElementById('admin-tab-badge-rooms');
+        if (bRooms) bRooms.textContent = agg.roomsCount;
+        const bDecks = document.getElementById('admin-tab-badge-decks');
+        if (bDecks) bDecks.textContent = agg.allDecks.length;
+        const bInbox = document.getElementById('admin-tab-badge-inbox');
+        if (bInbox) bInbox.textContent = (adminData.feedbacks || []).filter(f => f.status !== 'done').length;
+
+        document.querySelectorAll('[data-admin-tab]').forEach(btn => {
+          const active = btn.dataset.adminTab === adminUi.tab;
+          btn.className = active
+            ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition bg-indigo-600 text-white'
+            : 'px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300';
+        });
+        document.querySelectorAll('.admin-subpanel').forEach(p => {
+          p.classList.toggle('hidden', p.id !== `admin-panel-${adminUi.tab}`);
+        });
+
+        if (adminUi.tab === 'overview') {
+          if (!adminUi.dbRendered) {
+            adminUi.dbRendered = true;
+            try { const _cachedDb = JSON.parse(localStorage.getItem(ADMIN_DB_CACHE_KEY) || 'null'); if (_cachedDb) renderAdminDbUsage(_cachedDb); } catch (e) {}
+          }
+        } else if (adminUi.tab === 'users') {
+          renderAdminUsersSection();
+        } else if (adminUi.tab === 'rooms') {
+          renderAdminRoomsSection();
+        } else if (adminUi.tab === 'decks') {
+          renderAdminDecksSection();
+        } else if (adminUi.tab === 'inbox') {
+          renderAdminInboxSection();
+        }
       }
 
       async function submitAnonymousFeedback() {
@@ -7184,11 +7300,28 @@
           renderAll();
           showToast('관리자 페이지가 잠겼습니다.');
         });
-        document.getElementById('admin-user-search').addEventListener('input', renderAdminView);
-        document.getElementById('admin-user-status-filter')?.addEventListener('change', renderAdminView);
-        document.getElementById('admin-room-search')?.addEventListener('input', renderAdminView);
-        document.getElementById('admin-deck-search').addEventListener('input', renderAdminView);
-        document.getElementById('admin-deck-scope')?.addEventListener('change', renderAdminView);
+        let _adminSearchTimer = null;
+        const debounceAdmin = fn => { clearTimeout(_adminSearchTimer); _adminSearchTimer = setTimeout(fn, 200); };
+        document.getElementById('admin-subtabs')?.addEventListener('click', e => {
+          const tabBtn = e.target.closest('[data-admin-tab]');
+          if (!tabBtn) return;
+          adminUi.tab = tabBtn.dataset.adminTab;
+          renderAdminView();
+        });
+        document.getElementById('view-admin')?.addEventListener('click', e => {
+          const moreBtn = e.target.closest('[data-admin-load-more]');
+          if (!moreBtn) return;
+          const kind = moreBtn.dataset.adminLoadMore;
+          if (kind === 'users') { adminUi.userLimit += 30; renderAdminUsersSection(); }
+          else if (kind === 'rooms') { adminUi.roomLimit += 30; renderAdminRoomsSection(); }
+          else if (kind === 'decks') { adminUi.deckLimit += 30; renderAdminDecksSection(); }
+          else if (kind === 'feedback') { adminUi.feedbackLimit += 30; renderAdminInboxSection(); }
+        });
+        document.getElementById('admin-user-search').addEventListener('input', () => { adminUi.userLimit = 30; debounceAdmin(renderAdminUsersSection); });
+        document.getElementById('admin-user-status-filter')?.addEventListener('change', () => { adminUi.userLimit = 30; renderAdminUsersSection(); });
+        document.getElementById('admin-room-search')?.addEventListener('input', () => { adminUi.roomLimit = 30; debounceAdmin(renderAdminRoomsSection); });
+        document.getElementById('admin-deck-search').addEventListener('input', () => { adminUi.deckLimit = 30; debounceAdmin(renderAdminDecksSection); });
+        document.getElementById('admin-deck-scope')?.addEventListener('change', () => { adminUi.deckLimit = 30; renderAdminDecksSection(); });
         document.getElementById('admin-users-tbody').addEventListener('click', e => {
           const blk = e.target.closest('[data-admin-block]');
           if (blk) { setAdminMemberStatus(blk.dataset.adminBlock, 'blocked'); return; }
@@ -7202,8 +7335,9 @@
             const scopeEl = document.getElementById('admin-deck-scope');
             if (scopeEl) scopeEl.value = 'shared';
             if (searchEl) searchEl.value = filt.dataset.adminFilterRoom;
+            adminUi.tab = 'decks';
+            adminUi.deckLimit = 30;
             renderAdminView();
-            document.getElementById('admin-decks-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             return;
           }
           const delR = e.target.closest('[data-admin-del-room]');
