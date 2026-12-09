@@ -1119,8 +1119,8 @@
     <footer class="shrink-0 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 sm:px-4 py-1 sm:py-1.5" style="padding-bottom: max(env(safe-area-inset-bottom), 4px);">
       <div class="max-w-[1600px] mx-auto flex flex-row items-center justify-between gap-2 text-[9px] sm:text-[11px] text-slate-400 dark:text-slate-500 leading-none">
         <p class="truncate min-w-0">
-          <span class="sm:hidden">모든 학습 자료의 저작권은 원 제작자에게 있습니다. · v2026.3.15</span>
-          <span class="hidden sm:inline">본 앱에 등록되는 모든 문제, 텍스트, 사진 등 학습 자료의 저작권은 원 제작자에게 있습니다. <span class="opacity-60 ml-1">· v2026.3.15</span></span>
+          <span class="sm:hidden">모든 학습 자료의 저작권은 원 제작자에게 있습니다. · v2026.3.16</span>
+          <span class="hidden sm:inline">본 앱에 등록되는 모든 문제, 텍스트, 사진 등 학습 자료의 저작권은 원 제작자에게 있습니다. <span class="opacity-60 ml-1">· v2026.3.16</span></span>
         </p>
         <button id="btn-open-feedback" type="button" class="inline-flex items-center gap-1 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950 text-slate-500 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-bold transition shrink-0 whitespace-nowrap">
           <i data-lucide="message-circle-warning" class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5"></i>
@@ -1984,6 +1984,7 @@
             const parsed = JSON.parse(raw);
             if (parsed && Array.isArray(parsed.taxonomy) && Array.isArray(parsed.cards)) {
               parsed.groups = (parsed.groups || []).filter(g => g.id !== 'grp_default' && g.inviteCode !== 'MC-STUDY-2026');
+              parsed.cards.forEach(c => { if (!c.sharedGroupId && c.studyOnly) c.studyOnly = false; });
               return parsed;
             }
           }
@@ -7830,6 +7831,8 @@
               return;
             }
             toImport.forEach(orig => {
+              if (orig.subjectId) ui.expandedSubjects.add(orig.subjectId);
+              if (orig.profId) ui.expandedProfs.add(orig.profId);
               state.cards.unshift({
                 ...orig,
                 id: uid('c'),
@@ -7894,6 +7897,8 @@
           if (fork) {
             const orig = state.cards.find(x => x.id === fork.dataset.forkCard);
             if (orig) {
+              if (orig.subjectId) ui.expandedSubjects.add(orig.subjectId);
+              if (orig.profId) ui.expandedProfs.add(orig.profId);
               state.cards.unshift({
                 ...orig,
                 id: uid('c'),
@@ -8126,17 +8131,21 @@
           const gCards = state.cards.filter(c => c.sharedGroupId === ui.activeGroupId && c.author !== CURRENT_USER && !existingForks.has(c.id));
           if (!gCards.length) { showToast('새로 가져올 미보유 덱 카드가 없습니다.'); return; }
           gCards.forEach(orig => {
+            if (orig.subjectId) ui.expandedSubjects.add(orig.subjectId);
+            if (orig.profId) ui.expandedProfs.add(orig.profId);
             state.cards.unshift({
               ...orig,
               id: uid('c'),
               forkedFromId: orig.id,
               author: `${CURRENT_USER} (복사됨)`,
               sharedGroupId: '',
+              studyOnly: false,
               srs: { reps: 0, intervalDays: 0, ease: 2.5, dueAt: nowMs(), lastResult: null },
               comments: []
             });
           });
           saveState();
+          syncPersonalUpsert(state.cards.slice(0, gCards.length));
           renderAll();
           showToast(`미보유 카드 ${gCards.length}장을 내 덱으로 가져왔습니다!`, 'success');
         });
