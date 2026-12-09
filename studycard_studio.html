@@ -479,9 +479,13 @@
             <span>학습하기</span>
             <span id="nav-due-badge" class="ml-0.5 px-1.5 py-0.2 rounded-full text-[11px] bg-rose-500 text-white font-bold">0</span>
           </button>
+          <button type="button" data-tab="test" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+            <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+            <span>테스트</span>
+          </button>
           <button type="button" data-tab="studygroup" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
             <i data-lucide="users" class="w-4 h-4"></i>
-            <span>스터디 공유</span>
+            <span>스터디</span>
           </button>
         </nav>
 
@@ -508,21 +512,25 @@
           </button>
         </div>
       </div>
-      <!-- Mobile 3-Column Segmented Nav Bar -->
+      <!-- Mobile 4-Column Segmented Nav Bar -->
       <div class="md:hidden px-3 pb-2">
-        <nav class="grid grid-cols-3 gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl" aria-label="모바일 메뉴">
-          <button type="button" data-tab="library" class="nav-tab flex items-center justify-center gap-1 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition">
-            <i data-lucide="library" class="w-3.5 h-3.5"></i>
+        <nav class="grid grid-cols-4 gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl" aria-label="모바일 메뉴">
+          <button type="button" data-tab="library" class="nav-tab flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition">
+            <i data-lucide="library" class="w-3.5 h-3.5 shrink-0"></i>
             <span>내 카드</span>
           </button>
-          <button type="button" data-tab="study" class="nav-tab flex items-center justify-center gap-1 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition">
-            <i data-lucide="brain" class="w-3.5 h-3.5"></i>
-            <span>학습하기</span>
-            <span id="nav-due-badge-mobile" class="px-1.5 rounded-full text-[10px] bg-rose-500 text-white font-bold">0</span>
+          <button type="button" data-tab="study" class="nav-tab flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition">
+            <i data-lucide="brain" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>학습</span>
+            <span id="nav-due-badge-mobile" class="px-1 rounded-full text-[10px] bg-rose-500 text-white font-bold">0</span>
           </button>
-          <button type="button" data-tab="studygroup" class="nav-tab flex items-center justify-center gap-1 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition">
-            <i data-lucide="users" class="w-3.5 h-3.5"></i>
-            <span>스터디 공유</span>
+          <button type="button" data-tab="test" class="nav-tab flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition">
+            <i data-lucide="clipboard-check" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>테스트</span>
+          </button>
+          <button type="button" data-tab="studygroup" class="nav-tab flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition">
+            <i data-lucide="users" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>스터디</span>
           </button>
         </nav>
       </div>
@@ -834,6 +842,11 @@
           </div>
         </section>
 
+        <!-- VIEW 2.5: SELECTIVE TEST -->
+        <section id="view-test" class="hidden max-w-3xl mx-auto space-y-5">
+          <div id="test-container"></div>
+        </section>
+
         <!-- VIEW 3: STUDY GROUP COLLABORATION -->
         <section id="view-studygroup" class="hidden space-y-5">
           <!-- Group Banner & Switcher (Borderless Books Warm Taupe #7D635B) -->
@@ -1119,8 +1132,8 @@
     <footer class="shrink-0 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2.5 sm:px-4 py-1 sm:py-1.5" style="padding-bottom: max(env(safe-area-inset-bottom), 4px);">
       <div class="max-w-[1600px] mx-auto flex flex-row items-center justify-between gap-2 text-[9px] sm:text-[11px] text-slate-400 dark:text-slate-500 leading-none">
         <p class="truncate min-w-0">
-          <span class="sm:hidden">모든 학습 자료의 저작권은 원 제작자에게 있습니다. · v2026.3.16</span>
-          <span class="hidden sm:inline">본 앱에 등록되는 모든 문제, 텍스트, 사진 등 학습 자료의 저작권은 원 제작자에게 있습니다. <span class="opacity-60 ml-1">· v2026.3.16</span></span>
+          <span class="sm:hidden">모든 학습 자료의 저작권은 원 제작자에게 있습니다. · v2026.4.1</span>
+          <span class="hidden sm:inline">본 앱에 등록되는 모든 문제, 텍스트, 사진 등 학습 자료의 저작권은 원 제작자에게 있습니다. <span class="opacity-60 ml-1">· v2026.4.1</span></span>
         </p>
         <button id="btn-open-feedback" type="button" class="inline-flex items-center gap-1 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950 text-slate-500 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-bold transition shrink-0 whitespace-nowrap">
           <i data-lucide="message-circle-warning" class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5"></i>
@@ -1985,6 +1998,7 @@
             if (parsed && Array.isArray(parsed.taxonomy) && Array.isArray(parsed.cards)) {
               parsed.groups = (parsed.groups || []).filter(g => g.id !== 'grp_default' && g.inviteCode !== 'MC-STUDY-2026');
               parsed.cards.forEach(c => { if (!c.sharedGroupId && c.studyOnly) c.studyOnly = false; });
+              if (!Array.isArray(parsed.testHistory)) parsed.testHistory = [];
               return parsed;
             }
           }
@@ -2240,6 +2254,7 @@
         try { renderFilterSelects(); } catch (e) { console.error('renderFilterSelects error:', e); }
         try { if (ui.activeTab === 'library') renderLibrary(); } catch (e) { console.error('renderLibrary error:', e); }
         try { if (ui.activeTab === 'study') renderStudyView(); } catch (e) { console.error('renderStudyView error:', e); }
+        try { if (ui.activeTab === 'test') renderTestView(); } catch (e) { console.error('renderTestView error:', e); }
         try { if (ui.activeTab === 'studygroup') renderStudyGroupView(); } catch (e) { console.error('renderStudyGroupView error:', e); }
         try { if (ui.activeTab === 'admin') renderAdminView(); } catch (e) { console.error('renderAdminView error:', e); }
         try { if (window.lucide) lucide.createIcons(); } catch (e) {}
@@ -2259,10 +2274,579 @@
           }`;
         });
 
-        ['library', 'study', 'studygroup', 'admin'].forEach(t => {
+        ['library', 'study', 'test', 'studygroup', 'admin'].forEach(t => {
           const sec = document.getElementById('view-' + t);
           if (sec) sec.classList.toggle('hidden', t !== ui.activeTab);
         });
+      }
+
+
+      // ==================== SELECTIVE TEST MODULE (2-STEP + SINGLE/SHEET MODE) ====================
+      const testState = {
+        phase: 'setup', // 'setup' | 'running' | 'result'
+        selectedBases: new Set(),
+        selectedChaps: new Set(),
+        initializedScope: false,
+        poolFilter: 'all', // 'all' | 'due' | 'starred'
+        playMode: 'single', // 'single' | 'sheet'
+        questionCount: 30,
+        questions: [],
+        index: 0,
+        flipped: false,
+        answers: [], // { cardId, correct: boolean }
+        sheetRevealed: new Set(), // cardId set for sheet mode
+        sheetMarks: new Map(), // cardId -> boolean (true=O, false=X)
+        startedAt: 0,
+        elapsedSec: 0,
+        timerId: null,
+        expandedHistoryId: null,
+        lastScopeLabel: ''
+      };
+
+      function buildTestScopeLabel(cards) {
+        const baseIds = [...new Set(cards.map(c => c.subjectId).filter(Boolean))];
+        const chapIds = [...new Set(cards.map(c => c.chapterId).filter(Boolean))];
+        const firstSub = state.taxonomy.find(s => s.id === baseIds[0]);
+        const basePart = firstSub ? (baseIds.length > 1 ? `${firstSub.name} 외 ${baseIds.length - 1}개` : firstSub.name) : '전체';
+        return `${basePart} · ${chapIds.length || 1}개 단원`;
+      }
+
+      function saveTestHistoryRecord() {
+        if (!Array.isArray(state.testHistory)) state.testHistory = [];
+        const total = testState.answers.length;
+        if (!total) return;
+        const correct = testState.answers.filter(a => a.correct).length;
+        const wrongIds = new Set(testState.answers.filter(a => !a.correct).map(a => a.cardId));
+        const wrongCards = testState.questions.filter(q => wrongIds.has(q.id));
+        const rec = {
+          id: uid('th'),
+          createdAt: new Date().toISOString(),
+          mode: testState.playMode,
+          scopeLabel: testState.lastScopeLabel || buildTestScopeLabel(testState.questions),
+          total,
+          correct,
+          elapsedSec: testState.elapsedSec,
+          wrongCardIds: wrongCards.map(c => c.id),
+          wrongSnapshots: wrongCards.map(c => ({
+            id: c.id,
+            subjectId: c.subjectId || '',
+            profId: c.profId || '',
+            chapterId: c.chapterId || '',
+            front: c.front,
+            back: c.back || ''
+          }))
+        };
+        state.testHistory.unshift(rec);
+        if (state.testHistory.length > 50) state.testHistory = state.testHistory.slice(0, 50);
+        saveState();
+      }
+
+      function getTestEligibleCards() {
+        // 내 카드(Base·Layer·Unit)만 대상 (스터디에서 내 카드로 다운/담기한 카드 포함, 미복사 스터디 전용 제외)
+        const personal = state.cards.filter(c => !c.studyOnly);
+        if (testState.poolFilter === 'due') return personal.filter(isDue);
+        if (testState.poolFilter === 'starred') return personal.filter(c => c.starred);
+        return personal;
+      }
+
+      function initTestScopeIfNeeded() {
+        if (testState.initializedScope) return;
+        state.taxonomy.forEach(sub => {
+          testState.selectedBases.add(sub.id);
+          (sub.professors || []).forEach(prof => {
+            (prof.chapters || []).forEach(ch => {
+              testState.selectedChaps.add(ch.id);
+            });
+          });
+        });
+        testState.initializedScope = true;
+      }
+
+      function buildTestAllocation(eligibleCards) {
+        const chapEntries = [];
+        state.taxonomy.forEach(sub => {
+          if (!testState.selectedBases.has(sub.id)) return;
+          (sub.professors || []).forEach(prof => {
+            (prof.chapters || []).forEach(ch => {
+              if (!testState.selectedChaps.has(ch.id)) return;
+              const cards = eligibleCards.filter(c => c.subjectId === sub.id && c.profId === prof.id && c.chapterId === ch.id);
+              if (cards.length > 0) {
+                chapEntries.push({
+                  subId: sub.id,
+                  subName: sub.name,
+                  profId: prof.id,
+                  profName: prof.name,
+                  chapId: ch.id,
+                  chapName: ch.name,
+                  cards
+                });
+              }
+            });
+          });
+        });
+        const totalAvailable = chapEntries.reduce((s, x) => s + x.cards.length, 0);
+        const target = Math.min(Math.max(1, Number(testState.questionCount) || 1), totalAvailable || 1);
+        if (totalAvailable === 0) return { chapEntries: [], totalAvailable: 0, target: 0 };
+
+        // 카드 수 비율대로 자동 배분 (Largest Remainder Method)
+        const quotas = chapEntries.map(entry => {
+          const exact = (entry.cards.length / totalAvailable) * target;
+          const floorVal = Math.min(entry.cards.length, Math.floor(exact));
+          return { entry, floorVal, rem: exact - floorVal };
+        });
+        let assigned = quotas.reduce((s, q) => s + q.floorVal, 0);
+        quotas.sort((a, b) => b.rem - a.rem);
+        for (let i = 0; i < quotas.length && assigned < target; i++) {
+          if (quotas[i].floorVal < quotas[i].entry.cards.length) {
+            quotas[i].floorVal++;
+            assigned++;
+          }
+        }
+        quotas.forEach(q => { q.entry.alloc = q.floorVal; });
+        return { chapEntries, totalAvailable, target };
+      }
+
+      function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function formatDurationSec(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return `${m}:${s}`;
+      }
+
+      function startTestSession(overrideCards) {
+        if (testState.timerId) { clearInterval(testState.timerId); testState.timerId = null; }
+        let chosen = [];
+        if (Array.isArray(overrideCards) && overrideCards.length) {
+          chosen = shuffleArray(overrideCards);
+        } else {
+          const eligible = getTestEligibleCards();
+          const { chapEntries, totalAvailable } = buildTestAllocation(eligible);
+          if (totalAvailable === 0) {
+            showToast('선택한 범위에 출제 가능한 카드가 없습니다.', 'error');
+            return;
+          }
+          chapEntries.forEach(entry => {
+            if (entry.alloc > 0) {
+              chosen.push(...shuffleArray(entry.cards).slice(0, entry.alloc));
+            }
+          });
+          chosen = shuffleArray(chosen);
+        }
+        testState.questions = chosen;
+        testState.lastScopeLabel = Array.isArray(overrideCards) ? '오답 재시험' : buildTestScopeLabel(chosen);
+        testState.index = 0;
+        testState.flipped = false;
+        testState.answers = [];
+        testState.sheetRevealed = new Set();
+        testState.sheetMarks = new Map();
+        testState.startedAt = Date.now();
+        testState.elapsedSec = 0;
+        testState.phase = 'running';
+        testState.timerId = setInterval(() => {
+          if (testState.phase !== 'running') { clearInterval(testState.timerId); testState.timerId = null; return; }
+          testState.elapsedSec = Math.floor((Date.now() - testState.startedAt) / 1000);
+          const el = document.getElementById('test-timer-label');
+          if (el) el.textContent = formatDurationSec(testState.elapsedSec);
+        }, 1000);
+        renderTestView();
+      }
+
+      function answerSingleTestQuestion(isCorrect) {
+        const card = testState.questions[testState.index];
+        if (!card) return;
+        testState.answers.push({ cardId: card.id, correct: !!isCorrect });
+        if (testState.index + 1 >= testState.questions.length) {
+          if (testState.timerId) { clearInterval(testState.timerId); testState.timerId = null; }
+          testState.elapsedSec = Math.floor((Date.now() - testState.startedAt) / 1000);
+          saveTestHistoryRecord();
+          testState.phase = 'result';
+        } else {
+          testState.index++;
+          testState.flipped = false;
+        }
+        renderTestView();
+      }
+
+      function finishSheetTest() {
+        const unmarked = testState.questions.filter(q => !testState.sheetMarks.has(q.id));
+        if (unmarked.length > 0 && !confirm(`아직 O/X를 체크하지 않은 ${unmarked.length}문항이 있습니다. 미체크 문항은 오답(X)으로 채점할까요?`)) {
+          return;
+        }
+        if (testState.timerId) { clearInterval(testState.timerId); testState.timerId = null; }
+        testState.elapsedSec = Math.floor((Date.now() - testState.startedAt) / 1000);
+        testState.answers = testState.questions.map(q => ({
+          cardId: q.id,
+          correct: testState.sheetMarks.get(q.id) === true
+        }));
+        saveTestHistoryRecord();
+        testState.phase = 'result';
+        renderTestView();
+      }
+
+      function renderTestView() {
+        const root = document.getElementById('test-container');
+        if (!root) return;
+        initTestScopeIfNeeded();
+
+        if (testState.phase === 'setup') {
+          const eligible = getTestEligibleCards();
+          const { chapEntries, totalAvailable, target } = buildTestAllocation(eligible);
+          const safeCount = totalAvailable > 0 ? Math.min(Math.max(1, Number(testState.questionCount) || 1), totalAvailable) : 0;
+          const allocMap = new Map(chapEntries.map(e => [e.chapId, e.alloc]));
+
+          // Step 1: Base Pills
+          const basePillsHtml = state.taxonomy.length ? state.taxonomy.map(sub => {
+            const active = testState.selectedBases.has(sub.id);
+            const cnt = eligible.filter(c => c.subjectId === sub.id).length;
+            return `
+              <button type="button" data-test-base-pill="${sub.id}" class="inline-flex items-center gap-2 px-3 py-2 text-xs sm:text-sm font-extrabold transition ${
+                active
+                  ? 'bg-[#2B2523] text-white'
+                  : 'bg-[#EFF1F4] text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
+              }">
+                <span ${getDotAttrs(sub.color)}></span>
+                <span>${escapeHtml(sub.name)}</span>
+                <span class="text-[11px] opacity-75">${cnt}</span>
+              </button>
+            `;
+          }).join('') : `<p class="text-xs text-slate-500">등록된 Base가 없습니다.</p>`;
+
+          // Step 2: Layer & Unit checkboxes for selected Bases
+          const selectedBaseObjs = state.taxonomy.filter(s => testState.selectedBases.has(s.id));
+          const layerUnitHtml = selectedBaseObjs.length ? selectedBaseObjs.map(sub => {
+            const profs = Array.isArray(sub.professors) ? sub.professors : [];
+            const profBlocks = profs.map(prof => {
+              const chaps = Array.isArray(prof.chapters) ? prof.chapters : [];
+              const chapIds = chaps.map(c => c.id);
+              const checkedCnt = chapIds.filter(id => testState.selectedChaps.has(id)).length;
+              const allChecked = chapIds.length > 0 && checkedCnt === chapIds.length;
+              const partialChecked = checkedCnt > 0 && checkedCnt < chapIds.length;
+              const layerCardTotal = eligible.filter(c => c.subjectId === sub.id && c.profId === prof.id).length;
+
+              const unitRows = chaps.map(ch => {
+                const cnt = eligible.filter(c => c.subjectId === sub.id && c.profId === prof.id && c.chapterId === ch.id).length;
+                const checked = testState.selectedChaps.has(ch.id);
+                const alloc = allocMap.get(ch.id) || 0;
+                return `
+                  <label class="flex items-center justify-between pl-7 pr-3 py-2 border-t border-slate-100 dark:border-slate-800/80 hover:bg-[#F4F5F7] dark:hover:bg-slate-800/40 cursor-pointer text-xs">
+                    <span class="flex items-center gap-2 min-w-0">
+                      <input type="checkbox" data-test-chap="${ch.id}" ${checked ? 'checked' : ''} class="w-3.5 h-3.5 accent-[#2B2523] rounded-none shrink-0" />
+                      <span class="truncate font-medium text-slate-800 dark:text-slate-200">${escapeHtml(ch.name)}</span>
+                    </span>
+                    <span class="flex items-center gap-2 shrink-0 ml-2">
+                      <span class="text-[11px] text-slate-400">${cnt}장</span>
+                      ${checked && cnt > 0 ? `<span class="text-[11px] font-extrabold text-[#7D635B] dark:text-[#DFC3AC]">${alloc}문항</span>` : ''}
+                    </span>
+                  </label>
+                `;
+              }).join('');
+
+              return `
+                <div class="bg-[#F8F9FA] dark:bg-slate-800/40">
+                  <label class="flex items-center justify-between px-3 py-2.5 cursor-pointer">
+                    <span class="flex items-center gap-2 min-w-0">
+                      <input type="checkbox" data-test-layer="${sub.id}|${prof.id}" data-indet="${partialChecked ? '1' : '0'}" ${allChecked ? 'checked' : ''} class="w-4 h-4 accent-[#2B2523] rounded-none shrink-0" />
+                      <span class="text-xs font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(sub.name)} · ${escapeHtml(prof.name)}</span>
+                    </span>
+                    <span class="text-[11px] font-bold text-slate-500 shrink-0 ml-2">${layerCardTotal}장</span>
+                  </label>
+                  ${unitRows}
+                </div>
+              `;
+            }).join('');
+            return profBlocks;
+          }).join('') : `<p class="text-xs text-slate-400 py-4 text-center">위에서 Base를 1개 이상 선택해 주세요.</p>`;
+
+          root.innerHTML = `
+            <div class="space-y-4">
+              <!-- 01. 범위 선택 -->
+              <div class="bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div class="text-[11px] font-extrabold tracking-wider text-[#7D635B] uppercase">01 · 범위 선택</div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">어떤 Base · Layer · Unit을 풀까요?</h2>
+                  </div>
+                  <span class="text-xs font-extrabold text-[#7D635B] dark:text-[#DFC3AC]">내 카드만 대상 · 선택 가능 ${totalAvailable}장</span>
+                </div>
+
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-500">1단계 · Base 선택 (다중 선택 가능)</span>
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" id="btn-test-base-all" class="px-2 py-1 bg-[#EFF1F4] hover:bg-slate-200 dark:bg-slate-800 text-[11px] font-bold text-slate-700 dark:text-slate-200">Base 전체</button>
+                      <button type="button" id="btn-test-base-clear" class="px-2 py-1 bg-[#EFF1F4] hover:bg-slate-200 dark:bg-slate-800 text-[11px] font-bold text-slate-700 dark:text-slate-200">해제</button>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">${basePillsHtml}</div>
+                </div>
+
+                <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-slate-500">2단계 · Layer / Unit 선택 (단원별 비율 배분 미리보기)</span>
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" id="btn-test-select-all" class="px-2 py-1 bg-[#EFF1F4] hover:bg-slate-200 dark:bg-slate-800 text-[11px] font-bold text-slate-700 dark:text-slate-200">단원 전체 선택</button>
+                      <button type="button" id="btn-test-clear-all" class="px-2 py-1 bg-[#EFF1F4] hover:bg-slate-200 dark:bg-slate-800 text-[11px] font-bold text-slate-700 dark:text-slate-200">전체 해제</button>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-1.5 pb-1">
+                    ${[['all','전체 카드'],['due','복습 필요만'],['starred','★ 핵심 암기만']].map(([k, lbl]) => `
+                      <button type="button" data-test-pool="${k}" class="px-2.5 py-1 text-xs font-bold transition ${testState.poolFilter === k ? 'bg-[#2B2523] text-white' : 'bg-[#EFF1F4] text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'}">${lbl}</button>
+                    `).join('')}
+                  </div>
+
+                  <div class="space-y-2 max-h-[320px] overflow-y-auto custom-scroll pr-1">${layerUnitHtml}</div>
+                </div>
+              </div>
+
+              <!-- 02. 문항 수 및 풀이 방식 -->
+              <div class="bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-xs space-y-4">
+                <div>
+                  <div class="text-[11px] font-extrabold tracking-wider text-[#7D635B] uppercase">02 · 문항 수 및 방식</div>
+                  <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">총 몇 문제를 어떻게 풀까요?</h2>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <input id="input-test-count" type="number" min="1" max="${Math.max(1, totalAvailable)}" value="${testState.questionCount}" class="w-28 px-3 py-2 bg-[#EFF1F4] dark:bg-slate-800 text-base font-extrabold text-slate-900 dark:text-white focus:outline-none" />
+                  <span class="text-xs font-bold text-slate-500 mr-1">문항</span>
+                  <button type="button" data-test-preset="all" class="px-3 py-2 text-xs font-bold transition ${totalAvailable > 0 && Number(testState.questionCount) >= totalAvailable ? 'bg-[#2B2523] text-white' : 'bg-[#EFF1F4] text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'}">전체 (${totalAvailable})</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                  <button type="button" data-test-mode="single" class="p-3.5 text-left transition ${testState.playMode === 'single' ? 'bg-[#2B2523] text-white' : 'bg-[#EFF1F4] text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200'}">
+                    <div class="text-xs font-extrabold">한 장씩 풀기</div>
+                    <div class="text-[11px] opacity-75 mt-0.5">앞면 확인 → 정답 보기 → O/X 즉시 채점</div>
+                  </button>
+                  <button type="button" data-test-mode="sheet" class="p-3.5 text-left transition ${testState.playMode === 'sheet' ? 'bg-[#2B2523] text-white' : 'bg-[#EFF1F4] text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200'}">
+                    <div class="text-xs font-extrabold">시험지 모드 (전체 스크롤)</div>
+                    <div class="text-[11px] opacity-75 mt-0.5">전체 문항을 아래로 쭉 풀고 한 번에 채점</div>
+                  </button>
+                </div>
+
+                <button type="button" id="btn-start-test" ${totalAvailable === 0 ? 'disabled' : ''} class="w-full py-3.5 bg-[#2B2523] hover:bg-[#1E1A18] disabled:opacity-40 text-white text-sm font-extrabold tracking-tight transition">
+                  테스트 시작하기 (${safeCount}문항)
+                </button>
+              </div>
+
+              <!-- 03. 과거 테스트 이력 -->
+              <div class="bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-xs space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-[11px] font-extrabold tracking-wider text-[#7D635B] uppercase">03 · 과거 테스트 이력</div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">지난 시험 기록 및 오답 다시 보기</h2>
+                  </div>
+                  <span class="text-xs font-bold text-slate-400">총 ${(state.testHistory || []).length}회</span>
+                </div>
+                ${(state.testHistory && state.testHistory.length) ? `
+                  <div class="space-y-2">
+                    ${state.testHistory.map(h => {
+                      const pct = h.total > 0 ? Math.round((h.correct / h.total) * 100) : 0;
+                      const wrongSnaps = Array.isArray(h.wrongSnapshots) ? h.wrongSnapshots : [];
+                      const isOpen = testState.expandedHistoryId === h.id;
+                      const dt = h.createdAt ? new Date(h.createdAt) : null;
+                      const dtStr = dt && !isNaN(dt) ? `${dt.getMonth()+1}/${dt.getDate()} ${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}` : '';
+                      return `
+                        <div class="bg-[#F8F9FA] dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800">
+                          <div class="p-3.5 flex flex-wrap items-center justify-between gap-2">
+                            <div class="min-w-0 space-y-0.5">
+                              <div class="flex items-center gap-1.5 text-xs">
+                                <span class="px-1.5 py-0.5 bg-[#2B2523] text-white text-[10px] font-bold">${h.mode === 'sheet' ? '시험지' : '한 장씩'}</span>
+                                <span class="font-extrabold text-slate-900 dark:text-white">${h.correct} / ${h.total} (${pct}%)</span>
+                                <span class="text-[11px] text-slate-400">${dtStr} · ${formatDurationSec(h.elapsedSec || 0)}</span>
+                              </div>
+                              <div class="text-[11px] text-slate-500 truncate">${escapeHtml(h.scopeLabel || '')}</div>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                              ${wrongSnaps.length ? `
+                                <button type="button" data-test-hist-toggle="${h.id}" class="px-2.5 py-1.5 text-xs font-bold transition ${isOpen ? 'bg-[#7D635B] text-white' : 'bg-[#EFF1F4] hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200'}">
+                                  ${isOpen ? '오답 닫기' : `오답 보기 (${wrongSnaps.length})`}
+                                </button>
+                              ` : `<span class="px-2 py-1 text-[11px] font-bold text-[#3D5E51]">만점</span>`}
+                              <button type="button" data-test-hist-del="${h.id}" class="px-2 py-1.5 text-[11px] font-bold text-slate-400 hover:text-[#9C4954]" title="기록 삭제">삭제</button>
+                            </div>
+                          </div>
+                          ${isOpen && wrongSnaps.length ? `
+                            <div class="px-3.5 pb-3.5 pt-2 border-t border-slate-200/70 dark:border-slate-800 space-y-2.5">
+                              <div class="flex flex-wrap gap-1.5">
+                                <button type="button" data-test-hist-retest="${h.id}" class="px-3 py-1.5 bg-[#9C4954] hover:opacity-90 text-white text-xs font-extrabold transition">이 시험 오답만 다시 테스트 (${wrongSnaps.length}장)</button>
+                                <button type="button" data-test-hist-star="${h.id}" class="px-3 py-1.5 bg-[#EFF1F4] hover:bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs font-extrabold transition">오답에 ★ 핵심 암기 표시</button>
+                              </div>
+                              <div class="space-y-2 max-h-72 overflow-y-auto custom-scroll">
+                                ${wrongSnaps.map((w, idx) => `
+                                  <div class="p-3 bg-white dark:bg-slate-900 space-y-1.5">
+                                    <div class="text-[11px] font-extrabold text-[#7D635B]">오답 ${idx + 1}</div>
+                                    <div class="rich-content text-xs font-bold text-slate-900 dark:text-white leading-relaxed">${formatRichText(w.front, 'back')}</div>
+                                    <div class="pt-1.5 border-t border-slate-100 dark:border-slate-800 rich-content text-xs font-semibold text-[#344966] dark:text-[#DFC3AC] leading-relaxed">${formatRichText(w.back || '(뒷면 없음)', 'back')}</div>
+                                  </div>
+                                `).join('')}
+                              </div>
+                            </div>
+                          ` : ''}
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                ` : `<p class="text-xs text-slate-400 py-3 text-center">아직 완료한 테스트 기록이 없습니다.</p>`}
+              </div>
+            </div>
+          `;
+
+          root.querySelectorAll('input[data-indet="1"]').forEach(el => { el.indeterminate = true; });
+          return;
+        }
+
+        if (testState.phase === 'running') {
+          // MODE B: SHEET (SCROLL ALL QUESTIONS)
+          if (testState.playMode === 'sheet') {
+            const markedCount = testState.sheetMarks.size;
+            const sheetRows = testState.questions.map((card, idx) => {
+              const sub = state.taxonomy.find(s => s.id === card.subjectId);
+              const prof = sub?.professors?.find(p => p.id === card.profId);
+              const chap = prof?.chapters?.find(ch => ch.id === card.chapterId);
+              const isRev = testState.sheetRevealed.has(card.id);
+              const mark = testState.sheetMarks.get(card.id); // true | false | undefined
+              return `
+                <div class="bg-white dark:bg-slate-900 p-5 shadow-xs space-y-3">
+                  <div class="flex items-center justify-between gap-2 text-xs pb-2 border-b border-slate-100 dark:border-slate-800">
+                    <span class="font-extrabold text-[#7D635B] dark:text-[#DFC3AC]">Q${idx + 1}. <span class="text-slate-400 font-semibold ml-1">${escapeHtml(sub?.name || '')} · ${escapeHtml(chap?.name || '')}</span></span>
+                    <button type="button" data-sheet-reveal="${card.id}" class="px-2.5 py-1 bg-[#EFF1F4] hover:bg-slate-200 dark:bg-slate-800 text-[11px] font-bold text-slate-700 dark:text-slate-200 transition">${isRev ? '정답 숨기기' : '정답 보기'}</button>
+                  </div>
+                  <div class="rich-content text-base font-bold leading-relaxed text-slate-900 dark:text-white break-keep">${formatRichText(card.front, isRev ? 'back' : 'front')}</div>
+                  ${isRev ? `
+                    <div class="pt-3 border-t border-slate-100 dark:border-slate-800 rich-content text-sm font-semibold leading-relaxed text-[#344966] dark:text-[#DFC3AC] break-keep">${formatRichText(card.back || '(뒷면 없음)', 'back')}</div>
+                  ` : ''}
+                  <div class="grid grid-cols-2 gap-2 pt-2">
+                    <button type="button" data-sheet-mark="${card.id}|0" class="py-2 text-xs font-extrabold transition ${mark === false ? 'bg-[#9C4954] text-white' : 'bg-[#EFF1F4] text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'}">틀림 (X)</button>
+                    <button type="button" data-sheet-mark="${card.id}|1" class="py-2 text-xs font-extrabold transition ${mark === true ? 'bg-[#3D5E51] text-white' : 'bg-[#EFF1F4] text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'}">맞음 (O)</button>
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+            root.innerHTML = `
+              <div class="space-y-4">
+                <div class="bg-white dark:bg-slate-900 p-4 shadow-xs flex flex-wrap items-center justify-between gap-2 sticky top-0 z-10">
+                  <div class="flex items-center gap-3 text-xs font-bold">
+                    <span class="px-2 py-1 bg-[#2B2523] text-white">시험지</span>
+                    <span class="text-slate-700 dark:text-slate-200">채점 ${markedCount} / ${testState.questions.length}</span>
+                    <span id="test-timer-label" class="text-[#7D635B] dark:text-[#DFC3AC] font-extrabold">${formatDurationSec(testState.elapsedSec)}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" id="btn-sheet-reveal-all" class="px-3 py-1.5 bg-[#EFF1F4] hover:bg-slate-200 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 transition">전체 정답 펼치기</button>
+                    <button type="button" id="btn-quit-test" class="px-3 py-1.5 bg-[#EFF1F4] hover:bg-slate-200 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 transition">종료</button>
+                  </div>
+                </div>
+
+                <div class="space-y-3">${sheetRows}</div>
+
+                <button type="button" id="btn-finish-sheet" class="w-full py-4 bg-[#2B2523] hover:bg-[#1E1A18] text-white text-sm font-extrabold transition">
+                  채점 완료하고 결과 보기 (${markedCount}/${testState.questions.length} 체크됨)
+                </button>
+              </div>
+            `;
+            return;
+          }
+
+          // MODE A: SINGLE CARD
+          const card = testState.questions[testState.index];
+          if (!card) { testState.phase = 'setup'; renderTestView(); return; }
+          const sub = state.taxonomy.find(s => s.id === card.subjectId);
+          const prof = sub?.professors?.find(p => p.id === card.profId);
+          const chap = prof?.chapters?.find(ch => ch.id === card.chapterId);
+          const pct = Math.round(((testState.index + (testState.flipped ? 1 : 0)) / testState.questions.length) * 100);
+
+          root.innerHTML = `
+            <div class="space-y-4">
+              <div class="bg-white dark:bg-slate-900 p-4 shadow-xs flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3 text-xs font-bold">
+                  <span class="px-2 py-1 bg-[#2B2523] text-white">TEST</span>
+                  <span class="text-slate-700 dark:text-slate-200">${testState.index + 1} / ${testState.questions.length}</span>
+                  <span id="test-timer-label" class="text-[#7D635B] dark:text-[#DFC3AC] font-extrabold">${formatDurationSec(testState.elapsedSec)}</span>
+                </div>
+                <button type="button" id="btn-quit-test" class="px-3 py-1.5 bg-[#EFF1F4] hover:bg-slate-200 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 transition">시험 종료</button>
+              </div>
+
+              <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full bg-[#7D635B] transition-all duration-200" style="width:${pct}%"></div>
+              </div>
+
+              <div id="test-card-stage" class="bg-white dark:bg-slate-900 shadow-xs p-6 sm:p-10 min-h-[340px] flex flex-col justify-between cursor-pointer select-none">
+                <div class="flex items-center justify-between text-xs text-slate-500 pb-3 border-b border-slate-100 dark:border-slate-800">
+                  <span class="font-bold truncate">${escapeHtml(sub?.name || '')} · ${escapeHtml(prof?.name || '')} · ${escapeHtml(chap?.name || '')}</span>
+                  <span class="shrink-0 ml-2">${card.starred ? '★ 핵심 암기' : ''}</span>
+                </div>
+
+                <div class="my-auto py-8 text-center space-y-6">
+                  <div class="rich-content text-lg sm:text-2xl font-bold leading-relaxed text-slate-900 dark:text-white break-keep">${formatRichText(card.front, testState.flipped ? 'back' : 'front')}</div>
+                  ${testState.flipped ? `
+                    <div class="pt-5 border-t border-slate-100 dark:border-slate-800 rich-content text-base sm:text-xl font-semibold leading-relaxed text-[#344966] dark:text-[#DFC3AC] break-keep">${formatRichText(card.back || '(뒷면 없음)', 'back')}</div>
+                  ` : `<div class="text-xs font-semibold text-slate-400 pt-2">카드를 눌러 정답 확인</div>`}
+                </div>
+
+                <div class="text-[11px] text-slate-400 flex justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+                  <span>기존 복습 주기(SRS)에는 영향을 주지 않습니다</span>
+                  <span></span>
+                </div>
+              </div>
+
+              ${testState.flipped ? `
+                <div class="grid grid-cols-2 gap-3">
+                  <button type="button" id="btn-test-wrong" class="py-3.5 bg-[#9C4954] hover:opacity-90 text-white text-sm font-extrabold transition">틀림 (X)</button>
+                  <button type="button" id="btn-test-correct" class="py-3.5 bg-[#3D5E51] hover:opacity-90 text-white text-sm font-extrabold transition">맞음 (O)</button>
+                </div>
+              ` : `
+                <button type="button" id="btn-test-reveal" class="w-full py-3.5 bg-[#2B2523] hover:bg-[#1E1A18] text-white text-sm font-extrabold transition">정답 확인하기</button>
+              `}
+            </div>
+          `;
+          return;
+        }
+
+        if (testState.phase === 'result') {
+          const total = testState.answers.length;
+          const correctCount = testState.answers.filter(a => a.correct).length;
+          const wrongIds = new Set(testState.answers.filter(a => !a.correct).map(a => a.cardId));
+          const wrongCards = testState.questions.filter(q => wrongIds.has(q.id));
+          const scorePct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+          const wrongListHtml = wrongCards.length ? wrongCards.map(c => `
+            <div class="p-3.5 bg-[#F8F9FA] dark:bg-slate-800/40 space-y-1.5">
+              <div class="text-xs font-extrabold text-slate-900 dark:text-white">${escapeHtml(stripRichText(c.front)).slice(0, 120)}</div>
+              <div class="text-xs text-[#344966] dark:text-[#DFC3AC] font-semibold">${escapeHtml(stripRichText(c.back || '')).slice(0, 140)}</div>
+            </div>
+          `).join('') : `<p class="text-sm font-bold text-[#3D5E51] text-center py-4">모든 문항을 맞혔습니다!</p>`;
+
+          root.innerHTML = `
+            <div class="bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-xs space-y-6">
+              <div class="text-center space-y-2 pb-5 border-b border-slate-100 dark:border-slate-800">
+                <div class="text-[11px] font-extrabold tracking-widest text-[#7D635B] uppercase">TEST RESULT</div>
+                <div class="text-4xl font-extrabold text-slate-900 dark:text-white">${correctCount} / ${total} <span class="text-2xl text-[#7D635B]">(${scorePct}%)</span></div>
+                <div class="text-xs font-semibold text-slate-500">소요 시간 ${formatDurationSec(testState.elapsedSec)} · 오답 ${wrongCards.length}문항</div>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                ${wrongCards.length ? `
+                  <button type="button" id="btn-retest-wrong" class="flex-1 min-w-[150px] py-3 bg-[#9C4954] hover:opacity-90 text-white text-xs sm:text-sm font-extrabold transition">오답만 다시 테스트 (${wrongCards.length}장)</button>
+                  <button type="button" id="btn-star-wrong" class="flex-1 min-w-[150px] py-3 bg-[#EFF1F4] hover:bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-extrabold transition">오답에 ★ 핵심 암기 표시</button>
+                ` : ''}
+                <button type="button" id="btn-test-reset" class="flex-1 min-w-[150px] py-3 bg-[#2B2523] hover:bg-[#1E1A18] text-white text-xs sm:text-sm font-extrabold transition">마무리하기</button>
+              </div>
+
+              <div class="space-y-2">
+                <div class="text-xs font-extrabold text-slate-700 dark:text-slate-300">오답 노트 (${wrongCards.length}장)</div>
+                <div class="space-y-2 max-h-72 overflow-y-auto custom-scroll">${wrongListHtml}</div>
+              </div>
+            </div>
+          `;
+        }
       }
 
       function renderSidebar() {
@@ -8126,6 +8710,192 @@
           renderAll();
           showToast(`내가 올린 카드 ${ids.length}장을 스터디에서 모두 내렸습니다.`, 'success');
         });
+        // Selective Test Module Events
+        document.getElementById('view-test')?.addEventListener('click', e => {
+          const basePill = e.target.closest('[data-test-base-pill]');
+          if (basePill) {
+            const id = basePill.dataset.testBasePill;
+            if (testState.selectedBases.has(id)) {
+              testState.selectedBases.delete(id);
+            } else {
+              testState.selectedBases.add(id);
+              const sub = state.taxonomy.find(s => s.id === id);
+              if (sub) {
+                const subChaps = (sub.professors || []).flatMap(p => (p.chapters || []).map(c => c.id));
+                if (!subChaps.some(cid => testState.selectedChaps.has(cid))) {
+                  subChaps.forEach(cid => testState.selectedChaps.add(cid));
+                }
+              }
+            }
+            renderTestView(); return;
+          }
+          if (e.target.closest('#btn-test-base-all')) {
+            state.taxonomy.forEach(s => testState.selectedBases.add(s.id));
+            renderTestView(); return;
+          }
+          if (e.target.closest('#btn-test-base-clear')) {
+            testState.selectedBases.clear();
+            renderTestView(); return;
+          }
+          if (e.target.closest('#btn-test-select-all')) {
+            state.taxonomy.forEach(s => {
+              if (!testState.selectedBases.has(s.id)) return;
+              (s.professors || []).forEach(p => (p.chapters || []).forEach(c => testState.selectedChaps.add(c.id)));
+            });
+            renderTestView(); return;
+          }
+          if (e.target.closest('#btn-test-clear-all')) {
+            state.taxonomy.forEach(s => {
+              if (!testState.selectedBases.has(s.id)) return;
+              (s.professors || []).forEach(p => (p.chapters || []).forEach(c => testState.selectedChaps.delete(c.id)));
+            });
+            renderTestView(); return;
+          }
+          const poolBtn = e.target.closest('[data-test-pool]');
+          if (poolBtn) {
+            testState.poolFilter = poolBtn.dataset.testPool;
+            renderTestView(); return;
+          }
+          const modeBtn = e.target.closest('[data-test-mode]');
+          if (modeBtn) {
+            testState.playMode = modeBtn.dataset.testMode;
+            renderTestView(); return;
+          }
+          const presetBtn = e.target.closest('[data-test-preset]');
+          if (presetBtn) {
+            const val = presetBtn.dataset.testPreset;
+            if (val === 'all') {
+              const { totalAvailable } = buildTestAllocation(getTestEligibleCards());
+              testState.questionCount = Math.max(1, totalAvailable);
+            } else {
+              testState.questionCount = Number(val) || 30;
+            }
+            renderTestView(); return;
+          }
+          if (e.target.closest('#btn-start-test')) { startTestSession(); return; }
+          if (e.target.closest('#btn-quit-test')) {
+            if (testState.timerId) { clearInterval(testState.timerId); testState.timerId = null; }
+            testState.phase = 'setup';
+            renderTestView(); return;
+          }
+          if (e.target.closest('#btn-test-reveal') || (e.target.closest('#test-card-stage') && !testState.flipped)) {
+            testState.flipped = true;
+            renderTestView(); return;
+          }
+          if (e.target.closest('#btn-test-wrong')) { answerSingleTestQuestion(false); return; }
+          if (e.target.closest('#btn-test-correct')) { answerSingleTestQuestion(true); return; }
+
+          const sheetRev = e.target.closest('[data-sheet-reveal]');
+          if (sheetRev) {
+            const cid = sheetRev.dataset.sheetReveal;
+            if (testState.sheetRevealed.has(cid)) testState.sheetRevealed.delete(cid);
+            else testState.sheetRevealed.add(cid);
+            renderTestView(); return;
+          }
+          const sheetMark = e.target.closest('[data-sheet-mark]');
+          if (sheetMark) {
+            const [cid, val] = sheetMark.dataset.sheetMark.split('|');
+            testState.sheetMarks.set(cid, val === '1');
+            renderTestView(); return;
+          }
+          if (e.target.closest('#btn-sheet-reveal-all')) {
+            const allRev = testState.questions.every(q => testState.sheetRevealed.has(q.id));
+            if (allRev) testState.sheetRevealed.clear();
+            else testState.questions.forEach(q => testState.sheetRevealed.add(q.id));
+            renderTestView(); return;
+          }
+          if (e.target.closest('#btn-finish-sheet')) { finishSheetTest(); return; }
+
+          if (e.target.closest('#btn-retest-wrong')) {
+            const wrongIds = new Set(testState.answers.filter(a => !a.correct).map(a => a.cardId));
+            const wrongCards = testState.questions.filter(q => wrongIds.has(q.id));
+            startTestSession(wrongCards); return;
+          }
+          if (e.target.closest('#btn-star-wrong')) {
+            const wrongIds = new Set(testState.answers.filter(a => !a.correct).map(a => a.cardId));
+            const changed = [];
+            state.cards.forEach(c => {
+              if (!c.studyOnly && wrongIds.has(c.id) && !c.starred) { c.starred = true; changed.push(c); }
+            });
+            saveState();
+            if (changed.length && typeof syncPersonalUpsert === 'function') syncPersonalUpsert(changed);
+            renderSidebar();
+            showToast(`오답 ${wrongIds.size}장을 ★ 핵심 암기에 추가했습니다!`, 'success');
+            return;
+          }
+          if (e.target.closest('#btn-test-reset')) {
+            testState.phase = 'setup';
+            renderTestView(); return;
+          }
+          const histToggle = e.target.closest('[data-test-hist-toggle]');
+          if (histToggle) {
+            const hid = histToggle.dataset.testHistToggle;
+            testState.expandedHistoryId = (testState.expandedHistoryId === hid) ? null : hid;
+            renderTestView(); return;
+          }
+          const histDel = e.target.closest('[data-test-hist-del]');
+          if (histDel) {
+            const hid = histDel.dataset.testHistDel;
+            state.testHistory = (state.testHistory || []).filter(x => x.id !== hid);
+            if (testState.expandedHistoryId === hid) testState.expandedHistoryId = null;
+            saveState();
+            renderTestView(); return;
+          }
+          const histRetest = e.target.closest('[data-test-hist-retest]');
+          if (histRetest) {
+            const h = (state.testHistory || []).find(x => x.id === histRetest.dataset.testHistRetest);
+            if (h && Array.isArray(h.wrongSnapshots) && h.wrongSnapshots.length) {
+              const cards = h.wrongSnapshots.map(snap => state.cards.find(c => !c.studyOnly && c.id === snap.id) || snap);
+              startTestSession(cards);
+            }
+            return;
+          }
+          const histStar = e.target.closest('[data-test-hist-star]');
+          if (histStar) {
+            const h = (state.testHistory || []).find(x => x.id === histStar.dataset.testHistStar);
+            if (h && Array.isArray(h.wrongCardIds)) {
+              const wrongSet = new Set(h.wrongCardIds);
+              const changed = [];
+              state.cards.forEach(c => {
+                if (!c.studyOnly && wrongSet.has(c.id) && !c.starred) { c.starred = true; changed.push(c); }
+              });
+              saveState();
+              if (changed.length && typeof syncPersonalUpsert === 'function') syncPersonalUpsert(changed);
+              renderSidebar();
+              showToast(`해당 시험 오답 ${wrongSet.size}장을 ★ 핵심 암기에 추가했습니다!`, 'success');
+            }
+            return;
+          }
+        });
+
+        document.getElementById('view-test')?.addEventListener('change', e => {
+          const layerCb = e.target.closest('[data-test-layer]');
+          if (layerCb) {
+            const [subId, profId] = layerCb.dataset.testLayer.split('|');
+            const sub = state.taxonomy.find(s => s.id === subId);
+            const prof = sub?.professors?.find(p => p.id === profId);
+            if (prof) (prof.chapters || []).forEach(c => {
+              if (layerCb.checked) testState.selectedChaps.add(c.id); else testState.selectedChaps.delete(c.id);
+            });
+            renderTestView(); return;
+          }
+          const chapCb = e.target.closest('[data-test-chap]');
+          if (chapCb) {
+            const cid = chapCb.dataset.testChap;
+            if (chapCb.checked) testState.selectedChaps.add(cid); else testState.selectedChaps.delete(cid);
+            renderTestView(); return;
+          }
+        });
+
+        document.getElementById('view-test')?.addEventListener('input', e => {
+          if (e.target.id === 'input-test-count') {
+            testState.questionCount = Math.max(1, parseInt(e.target.value, 10) || 1);
+            const { target } = buildTestAllocation(getTestEligibleCards());
+            const btn = document.getElementById('btn-start-test');
+            if (btn) btn.textContent = `테스트 시작하기 (${target}문항)`;
+          }
+        });
+
         document.getElementById('btn-fork-all-group').addEventListener('click', () => {
           const existingForks = new Set(state.cards.filter(c => !c.sharedGroupId && c.forkedFromId).map(c => c.forkedFromId));
           const gCards = state.cards.filter(c => c.sharedGroupId === ui.activeGroupId && c.author !== CURRENT_USER && !existingForks.has(c.id));
